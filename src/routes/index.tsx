@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import {
   ArrowDown,
@@ -11,21 +11,25 @@ import {
   Instagram,
   Megaphone,
   Menu,
+  Phone,
   Play,
   Sparkles,
+  Volume2,
+  VolumeX,
   X,
   Zap,
 } from "lucide-react";
-import kindredDropImage from "@/assets/kindred-drop.png.asset.json";
-import rsTechnologiesImage from "@/assets/rs-technologies.png.asset.json";
-import vibeStayImage from "@/assets/vibestayy.png.asset.json";
-import kRamenImage from "@/assets/k-ramen.png.asset.json";
-import ghostNoodleImage from "@/assets/ghost-noodle.png.asset.json";
-import dharaniDatesImage from "@/assets/dharani-dates.png.asset.json";
-import reelOneCover from "@/assets/reel-01-cover.jpg.asset.json";
-import reelTwoCover from "@/assets/reel-02-cover.jpg.asset.json";
-import reelThreeCover from "@/assets/reel-03-cover.jpg.asset.json";
-import reelFourCover from "@/assets/reel-04-cover.jpg.asset.json";
+const kindredDropImage = { url: "/images/kindred-drop.png" };
+const rsTechnologiesImage = { url: "/images/rs-technologies.png" };
+const vibeStayImage = { url: "/images/vibestayy.png" };
+const kRamenImage = { url: "/images/k-ramen.png" };
+const ghostNoodleImage = { url: "/images/ghost-noodle.png" };
+const dharaniDatesImage = { url: "/images/dharani-dates.png" };
+const reelOneCover = { url: "/images/reel-01-cover.jpg" };
+const reelTwoCover = { url: "/images/reel-02-cover.jpg" };
+const reelThreeCover = { url: "/images/reel-03-cover.jpg" };
+const reelFourCover = { url: "/images/reel-04-cover.jpg" };
+const reelFiveCover = { url: "/images/reel-05-cover.jpg" };
 
 const websites = [
   {
@@ -91,6 +95,7 @@ const reels = [
     title: "Building Trust. Delivering Excellence.",
     category: "Construction",
     cover: reelOneCover.url,
+    video: "/videos/reel-01.mp4",
   },
   {
     id: "DckPcgsPGfm",
@@ -98,6 +103,7 @@ const reels = [
     title: "Bringing traditions to life",
     category: "Onam celebration",
     cover: reelTwoCover.url,
+    video: "/videos/reel-02.mp4",
   },
   {
     id: "DOlUswcAa6B",
@@ -105,6 +111,7 @@ const reels = [
     title: "First ever Modeling Workshop",
     category: "Fashion workshop",
     cover: reelThreeCover.url,
+    video: "/videos/reel-03.mp4",
   },
   {
     id: "DcBlCVWve80",
@@ -112,6 +119,15 @@ const reels = [
     title: "Discipline in every move",
     category: "Martial arts",
     cover: reelFourCover.url,
+    video: null,
+  },
+  {
+    id: "Dg2GA1QKtu5",
+    creator: "ChicLove Fashion",
+    title: "Style that turns every rack",
+    category: "Fashion boutique",
+    cover: reelFiveCover.url,
+    video: "/videos/reel-05.mp4",
   },
 ] as const;
 
@@ -145,13 +161,33 @@ const services = [
 const profiles = [
   {
     name: "Explore With Epaphra",
-    search: "Explore With Epaphra",
+    handle: "@explorewithepaphra",
+    url: "https://www.instagram.com/explorewithepaphra/",
     index: "01",
   },
   {
     name: "ChicLove Fashion",
-    search: "ChicLove Fashion",
+    handle: "@chiclovefashion_official__clf",
+    url: "https://www.instagram.com/chiclovefashion_official__clf/",
     index: "02",
+  },
+  {
+    name: "Lotus Grand Projects",
+    handle: "@lotusgrandprojects",
+    url: "https://www.instagram.com/lotusgrandprojects/",
+    index: "03",
+  },
+  {
+    name: "Brindhavan Vidyalaya",
+    handle: "@brindhavan_vidhyalaya",
+    url: "https://www.instagram.com/brindhavan_vidhyalaya/",
+    index: "04",
+  },
+  {
+    name: "Famewalk Modeling",
+    handle: "@ajmall_official",
+    url: "https://www.instagram.com/ajmall_official/",
+    index: "05",
   },
 ] as const;
 
@@ -183,6 +219,58 @@ export const Route = createFileRoute("/")({
 function Index() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [playingReel, setPlayingReel] = useState<string | null>(null);
+  const [unmutedReel, setUnmutedReel] = useState<string | null>(null);
+  const reelsSectionRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const targets = document.querySelectorAll<HTMLElement>("[data-reveal]");
+    if (!targets.length) return;
+
+    if (typeof IntersectionObserver === "undefined") {
+      targets.forEach((el) => el.setAttribute("data-revealed", "true"));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.setAttribute("data-revealed", "true");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.02, rootMargin: "0px 0px 60px 0px" },
+    );
+
+    targets.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const section = reelsSectionRef.current;
+    if (!section || typeof IntersectionObserver === "undefined") return;
+
+    const videos = section.querySelectorAll<HTMLVideoElement>("video[data-reel-video]");
+    if (!videos.length) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const video = entry.target as HTMLVideoElement;
+          if (entry.isIntersecting) {
+            video.play().catch(() => {});
+          } else {
+            video.pause();
+          }
+        });
+      },
+      { threshold: 0.45 },
+    );
+
+    videos.forEach((video) => observer.observe(video));
+    return () => observer.disconnect();
+  }, []);
 
   const closeMenu = () => setMenuOpen(false);
 
@@ -191,7 +279,7 @@ function Index() {
       <header className="site-header">
         <div className="site-header__inner">
           <a className="wordmark" href="#top" aria-label="BUILDICY, back to top">
-            <span className="wordmark__bolt"><Zap size={24} strokeWidth={3} fill="currentColor" /></span>
+            <img src="/buildicy-logo.png" alt="BUILDICY logo" className="wordmark__logo" />
             <span>BUILDICY<span className="wordmark__period">.</span></span>
           </a>
 
@@ -274,74 +362,40 @@ function Index() {
         <span className="hero-index">INDEPENDENT THINKING. BUILDICY ENERGY.</span>
       </section>
 
-      <div className="ticker" aria-label="What BUILDICY does">
+      <div className="ticker" aria-label="Client work focus">
         <div className="ticker__track">
           {[0, 1].map((copy) => (
             <div className="ticker__group" aria-hidden={copy === 1 ? "true" : undefined} key={copy}>
-              <span>MAKE SOME NOISE</span><Zap size={20} fill="currentColor" />
-              <span>BUILD THE THING</span><Sparkles size={19} />
-              <span>GROW WITH INTENT</span><Zap size={20} fill="currentColor" />
-              <span>DON&apos;T BLEND IN</span><Sparkles size={19} />
+              <span>SELECTED CLIENT WORK</span><span className="ticker__sep" aria-hidden="true">·</span>
+              <span>WEBSITES</span><span className="ticker__sep" aria-hidden="true">·</span>
+              <span>SOCIAL &amp; REELS</span><span className="ticker__sep" aria-hidden="true">·</span>
+              <span>BRAND SYSTEMS</span><span className="ticker__sep" aria-hidden="true">·</span>
             </div>
           ))}
         </div>
       </div>
 
-      <section className="intro-section" id="about">
-        <div className="section-shell intro-grid">
-          <p className="eyebrow intro-label"><span className="eyebrow__dot" /> GOOD WORK SHOULD BE HARD TO MISS</p>
-          <div className="intro-main">
-            <h2>Small scroll.<br /><span>Big main-character energy.</span></h2>
-            <div className="intro-detail">
-              <p>We bring sharp creative, digital craft and a healthy dislike of “just another” to the brands we build with.</p>
-              <a className="text-link" href="#services">MEET YOUR NEW CREATIVE TEAM <ArrowUpRight size={17} /></a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="services-section" id="services">
-        <div className="section-shell">
-          <div className="section-heading section-heading--light">
-            <div>
-              <p className="eyebrow"><span className="eyebrow__dot eyebrow__dot--pink" /> SERVICES, WITH A POINT OF VIEW</p>
-              <h2>THE RIGHT KIND<br />OF <span>EXTRA.</span></h2>
-            </div>
-            <p className="section-heading__aside">A bit of strategy.<br />A lot of intention.<br />No copy-paste.</p>
-          </div>
-
-          <div className="service-grid">
-            {services.map(({ number, icon: Icon, title, details, chips, className }) => (
-              <article className={`service-card ${className}`} key={number}>
-                <div className="service-card__topline"><span>{number} / WHAT WE DO</span><Icon size={28} strokeWidth={1.8} /></div>
-                <h3>{title.split("\n").map((line) => <span key={line}>{line}</span>)}</h3>
-                <p>{details}</p>
-                <div className="service-card__chips">
-                  {chips.map((chip) => <span key={chip}>{chip}</span>)}
-                </div>
-                <div className="service-card__arrow" aria-hidden="true"><ArrowUpRight size={21} /></div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <section className="work-section" id="work">
         <div className="section-shell">
-          <div className="section-heading work-heading">
+          <div className="section-heading work-heading" data-reveal>
             <div>
-              <p className="eyebrow"><span className="eyebrow__dot" /> A FEW THINGS WE PUT OUT INTO THE WORLD</p>
+              <p className="eyebrow"><span className="eyebrow__dot" /> CLIENT WORK</p>
               <h2>OPEN TABS.<br /><span>REAL WORK.</span></h2>
             </div>
-            <p className="section-heading__aside">Six live sites.<br />Go on, have a look.</p>
+            <p className="section-heading__aside">Six live client sites.<br />Go on, have a look.</p>
           </div>
 
           <div className="website-grid">
-            {websites.map((site) => (
-              <article className="website-card" key={site.number}>
+            {websites.map((site, index) => (
+              <article
+                className="website-card"
+                key={site.number}
+                data-reveal
+                data-reveal-delay={String(index % 3)}
+              >
                 <a className={`website-preview website-preview--${site.color}`} href={site.url} target="_blank" rel="noreferrer" aria-label={`Open ${site.name} website`}>
                   <img src={site.image} alt={site.alt} loading="lazy" />
-                  <span className="website-preview__corner">BUILDICY / {site.number}</span>
+                  <span className="website-preview__corner">CLIENT / {site.number}</span>
                   <span className="website-preview__open"><ExternalLink size={20} /></span>
                 </a>
                 <div className="website-card__caption">
@@ -357,46 +411,55 @@ function Index() {
               </article>
             ))}
           </div>
-          <p className="work-footnote">ACTUAL SITES. OPEN THE PREVIEW TO STEP INSIDE ↗</p>
+          <p className="work-footnote">ACTUAL CLIENT SITES. OPEN THE PREVIEW TO STEP INSIDE ↗</p>
         </div>
       </section>
 
-      <section className="cafe-section">
-        <div className="section-shell cafe-layout">
-          <div className="cafe-art" aria-hidden="true">
-            <div className="cafe-ring cafe-ring--outer" />
-            <div className="cafe-ring cafe-ring--inner" />
-            <div className="cafe-stamp"><Coffee size={61} strokeWidth={1.4} /><span>BREWED<br />WITH INTENT</span></div>
-            <span className="cafe-star cafe-star--one">✳</span>
-            <span className="cafe-star cafe-star--two">✳</span>
-            <span className="cafe-tape">NO COOKIE-CUTTERS</span>
-          </div>
-          <div className="cafe-copy">
-            <p className="eyebrow"><span className="eyebrow__dot" /> HOSPITALITY HAS OUR HEART</p>
-            <h2>CAFÉ CULTURE.<br /><span>BUILT TO GROW.</span></h2>
-            <p className="cafe-copy__body">We’ve worked with 30+ café businesses—helping good places find their people, show up with personality and make every first impression count.</p>
-            <div className="cafe-stat"><strong>30<span>+</span></strong><span>CAFÉ BUSINESSES<br />AND COUNTING</span></div>
-          </div>
-        </div>
-      </section>
-
-      <section className="reels-section" id="reels">
+      <section className="reels-section" id="reels" ref={reelsSectionRef}>
         <div className="section-shell">
-          <div className="section-heading reels-heading">
+          <div className="section-heading reels-heading" data-reveal>
             <div>
-              <p className="eyebrow"><span className="eyebrow__dot eyebrow__dot--ink" /> SCROLL-STOPPERS, IN THEIR NATURAL HABITAT</p>
+              <p className="eyebrow"><span className="eyebrow__dot eyebrow__dot--ink" /> CLIENT SOCIAL &amp; REELS</p>
               <h2>HIT PLAY.<br /><span>FEEL THE FEED.</span></h2>
             </div>
-            <p className="section-heading__aside">Four real Instagram Reels.<br />Tap a cover to play.</p>
+            <p className="section-heading__aside">Five real client Reels.<br />All pages handled by us.</p>
           </div>
 
           <div className="reel-grid">
             {reels.map((reel, index) => {
               const isPlaying = playingReel === reel.id;
+              const isUnmuted = unmutedReel === reel.id;
               return (
-                <article className={`reel-card reel-card--${index + 1}`} key={reel.id}>
+                <article
+                  className={`reel-card reel-card--${index + 1}`}
+                  key={reel.id}
+                  data-reveal
+                  data-reveal-delay={String(index)}
+                >
                   <div className="reel-card__visual">
-                    {isPlaying ? (
+                    {reel.video ? (
+                      <>
+                        <video
+                          data-reel-video
+                          src={reel.video}
+                          poster={reel.cover}
+                          muted={!isUnmuted}
+                          loop
+                          playsInline
+                          preload="metadata"
+                          onClick={() => setUnmutedReel(isUnmuted ? null : reel.id)}
+                        />
+                        <button
+                          className="reel-sound"
+                          type="button"
+                          onClick={() => setUnmutedReel(isUnmuted ? null : reel.id)}
+                          aria-label={isUnmuted ? `Mute ${reel.title}` : `Unmute ${reel.title}`}
+                        >
+                          {isUnmuted ? <Volume2 size={15} /> : <VolumeX size={15} />}
+                        </button>
+                        <span className="reel-mark"><Instagram size={15} /> REAL REEL</span>
+                      </>
+                    ) : isPlaying ? (
                       <iframe
                         title={`${reel.title} — Instagram Reel`}
                         src={`https://www.instagram.com/reel/${reel.id}/embed/`}
@@ -426,36 +489,112 @@ function Index() {
             })}
           </div>
 
-          <div className="profile-row">
+          <div className="profile-row" data-reveal>
             <div className="profile-row__intro">
-              <span>FEATURED ON THE FEED</span>
+              <span><Instagram size={13} /> CLIENT PAGES WE HANDLE</span>
               <p>GOOD PEOPLE.<br />GOOD STORIES.</p>
             </div>
             {profiles.map((profile) => (
               <a
                 className="profile-card"
-                href={`https://www.instagram.com/explore/search/keyword/?q=${encodeURIComponent(profile.search)}`}
+                href={profile.url}
                 target="_blank"
                 rel="noreferrer"
                 key={profile.name}
               >
-                <span className="profile-card__number">{profile.index}</span>
+                <div className="profile-card__top">
+                  <span className="profile-card__ig-badge" aria-hidden="true">
+                    <Instagram size={18} />
+                  </span>
+                  <span className="profile-card__number">{profile.index} · {profile.handle}</span>
+                </div>
                 <span className="profile-card__name">{profile.name}</span>
-                <span className="profile-card__link">SEARCH INSTAGRAM <ArrowUpRight size={15} /></span>
+                <span className="profile-card__link">
+                  <Instagram size={13} /> OPEN INSTAGRAM <ArrowUpRight size={15} />
+                </span>
               </a>
             ))}
           </div>
-          <p className="profile-note">Profile names are shown as supplied; the buttons open Instagram search while direct profile links are being confirmed.</p>
+        </div>
+      </section>
+
+      <section className="intro-section" id="about">
+        <div className="section-shell intro-grid" data-reveal>
+          <p className="eyebrow intro-label"><span className="eyebrow__dot" /> GOOD WORK SHOULD BE HARD TO MISS</p>
+          <div className="intro-main">
+            <h2>Small scroll.<br /><span>Big main-character energy.</span></h2>
+            <div className="intro-detail">
+              <p>We bring sharp creative, digital craft and a healthy dislike of “just another” to the brands we build with.</p>
+              <a className="text-link" href="#services">MEET YOUR NEW CREATIVE TEAM <ArrowUpRight size={17} /></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="services-section" id="services">
+        <div className="section-shell">
+          <div className="section-heading section-heading--light" data-reveal>
+            <div>
+              <p className="eyebrow"><span className="eyebrow__dot eyebrow__dot--pink" /> SERVICES, WITH A POINT OF VIEW</p>
+              <h2>THE RIGHT KIND<br />OF <span>EXTRA.</span></h2>
+            </div>
+            <p className="section-heading__aside">A bit of strategy.<br />A lot of intention.<br />No copy-paste.</p>
+          </div>
+
+          <div className="service-grid">
+            {services.map(({ number, icon: Icon, title, details, chips, className }, index) => (
+              <article
+                className={`service-card ${className}`}
+                key={number}
+                data-reveal
+                data-reveal-delay={String(index)}
+              >
+                <div className="service-card__topline"><span>{number} / WHAT WE DO</span><Icon size={28} strokeWidth={1.8} /></div>
+                <h3>{title.split("\n").map((line) => <span key={line}>{line}</span>)}</h3>
+                <p>{details}</p>
+                <div className="service-card__chips">
+                  {chips.map((chip) => <span key={chip}>{chip}</span>)}
+                </div>
+                <div className="service-card__arrow" aria-hidden="true"><ArrowUpRight size={21} /></div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="cafe-section">
+        <div className="section-shell cafe-layout">
+          <div className="cafe-art" aria-hidden="true" data-reveal>
+            <div className="cafe-ring cafe-ring--outer" />
+            <div className="cafe-ring cafe-ring--inner" />
+            <div className="cafe-stamp"><Coffee size={61} strokeWidth={1.4} /><span>BREWED<br />WITH INTENT</span></div>
+            <span className="cafe-star cafe-star--one">✳</span>
+            <span className="cafe-star cafe-star--two">✳</span>
+            <span className="cafe-tape">NO COOKIE-CUTTERS</span>
+          </div>
+          <div className="cafe-copy" data-reveal data-reveal-delay="1">
+            <p className="eyebrow"><span className="eyebrow__dot" /> HOSPITALITY HAS OUR HEART</p>
+            <h2>CAFÉ CULTURE.<br /><span>BUILT TO GROW.</span></h2>
+            <p className="cafe-copy__body">We’ve worked with 30+ café businesses—helping good places find their people, show up with personality and make every first impression count.</p>
+            <div className="cafe-stat"><strong>30<span>+</span></strong><span>CAFÉ BUSINESSES<br />AND COUNTING</span></div>
+          </div>
         </div>
       </section>
 
       <section className="final-cta" id="final-cta">
-        <div className="final-cta__inner">
-          <p className="eyebrow"><span className="eyebrow__dot eyebrow__dot--pink" /> THIS IS YOUR SIGN</p>
+        <div className="final-cta__inner" data-reveal>
+          <p className="eyebrow"><span className="eyebrow__dot eyebrow__dot--pink" /> WORK WITH US</p>
           <h2>LET&apos;S MAKE<br />SOMETHING <span>IMPOSSIBLE</span><br />TO IGNORE<span className="final-cta__period">.</span></h2>
           <div className="final-cta__bottom">
-            <p>CREATIVE THAT<br />GETS A REACTION.</p>
-            <a className="button button--pink" href="#work">TAKE ANOTHER LOOK <ArrowRight size={18} /></a>
+            <p>GOT A PROJECT IN MIND?<br />GET A QUOTE DIRECTLY.</p>
+            <div className="final-cta__actions">
+              <a className="button button--pink" href="tel:+919150890205">
+                <Phone size={17} /> GET QUOTE · 9150890205
+              </a>
+              <a className="button button--outline-light" href="https://wa.me/919150890205" target="_blank" rel="noreferrer">
+                WHATSAPP US <ArrowUpRight size={17} />
+              </a>
+            </div>
           </div>
           <span className="final-spark final-spark--one" aria-hidden="true">✳</span>
           <span className="final-spark final-spark--two" aria-hidden="true">✴</span>
@@ -464,10 +603,15 @@ function Index() {
 
       <footer className="site-footer">
         <a className="wordmark wordmark--footer" href="#top" aria-label="BUILDICY, back to top">
-          <span className="wordmark__bolt"><Zap size={22} strokeWidth={3} fill="currentColor" /></span>
+          <img src="/buildicy-logo.png" alt="BUILDICY logo" className="wordmark__logo" />
           <span>BUILDICY<span className="wordmark__period">.</span></span>
         </a>
-        <p>CREATIVE DIGITAL MARKETING × TECHNOLOGY</p>
+        <div className="footer-contact">
+          <span>WORK WITH US / GET A QUOTE</span>
+          <a href="tel:+919150890205">
+            <Phone size={13} /> +91 91508 90205
+          </a>
+        </div>
         <a className="footer-up" href="#top">BACK TO THE TOP <ArrowUpRight size={16} /></a>
       </footer>
     </main>
