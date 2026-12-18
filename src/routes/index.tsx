@@ -312,41 +312,50 @@ function Index() {
       </header>
 
       <section className="hero" id="top" aria-labelledby="hero-title">
-        <div className="hero-editorial">
-          <div className="hero-top-meta">
-            <p className="eyebrow hero-eyebrow"><span className="eyebrow__dot" /> CREATIVE DIGITAL MARKETING × TECHNOLOGY</p>
-            <span className="hero-meta-tag">SITE · SOCIAL · STRATEGY</span>
-          </div>
-
+        <div className="hero-center">
           <div className="hero-copy-block">
-            <h1 className="hero-title hero-title--wide" id="hero-title">
-              <span>WE MAKE BUSINESSES</span>
-              <span>
-                <span className="hero-title__pink">IMPOSSIBLE</span> TO IGNORE<span className="hero-title__dot">.</span>
-              </span>
+            <h1 className="hero-title" id="hero-title">
+              WE MAKE BUSINESSES{" "}
+              <span className="hero-title__pink">IMPOSSIBLE</span>{" "}
+              TO IGNORE<span className="hero-title__dot">.</span>
             </h1>
+            <p className="hero-sub">
+              Websites, social reels, and brand systems built for businesses that refuse to blend in.
+            </p>
+            <div className="hero-bottomline">
+              <a className="button button--black" href="#work">
+                SEE WHAT WE MAKE <ArrowRight size={18} />
+              </a>
+              <a className="hero-secondary-btn" href="#final-cta">
+                START A PROJECT <ArrowUpRight size={16} />
+              </a>
+            </div>
           </div>
 
-          <div className="hero-footer-bar">
-            <p className="hero-lead">BIG IDEAS FOR THE<br />VERY REAL WORLD.</p>
-
-            <div className="hero-stats" aria-label="Agency highlights">
-              <div className="hero-stat">
-                <strong>30+</strong>
-                <span>CAFÉ &amp; BRAND CLIENTS</span>
+          <div className="hero-pillars" aria-label="Core studio capabilities">
+            <a className="hero-pillar" href="#services">
+              <div className="hero-pillar__top">
+                <span>01 / WEB &amp; TECH</span>
+                <ArrowUpRight size={15} />
               </div>
-              <div className="hero-stat">
-                <strong>{String(allWebsites.length).padStart(2, "0")}</strong>
-                <span>LIVE WEBSITES</span>
+              <strong>Websites &amp; Custom Builds</strong>
+              <p>Fast, high-converting digital storefronts &amp; web experiences.</p>
+            </a>
+            <a className="hero-pillar" href="#reels">
+              <div className="hero-pillar__top">
+                <span>02 / SOCIAL &amp; REELS</span>
+                <ArrowUpRight size={15} />
               </div>
-              <div className="hero-stat">
-                <strong>360°</strong>
-                <span>FULL-STACK DIGITAL</span>
+              <strong>Reels &amp; Page Growth</strong>
+              <p>Short-form storytelling that turns scrollers into regulars.</p>
+            </a>
+            <a className="hero-pillar" href="#about">
+              <div className="hero-pillar__top">
+                <span>03 / BRAND SYSTEMS</span>
+                <ArrowUpRight size={15} />
               </div>
-            </div>
-
-            <a className="button button--black" href="#work">
-              SEE WHAT WE MAKE <ArrowRight size={18} />
+              <strong>Identity &amp; Strategy</strong>
+              <p>Sharp positioning and visual systems built to stand out.</p>
             </a>
           </div>
         </div>
@@ -434,7 +443,7 @@ function Index() {
               <p className="eyebrow"><span className="eyebrow__dot eyebrow__dot--ink" /> CLIENT SOCIAL &amp; REELS</p>
               <h2>HIT PLAY.<br /><span>FEEL THE FEED.</span></h2>
             </div>
-            <p className="section-heading__aside">Five real client Reels.<br />All pages handled by us.</p>
+            <p className="section-heading__aside">Four real client Reels.<br />All pages handled by us.</p>
           </div>
 
           <div className="reel-grid">
