@@ -407,12 +407,12 @@ function Index() {
             {allWebsites.map((site, index) => (
               <article
                 className="website-card"
-                key={site.number}
+                key={`${site.number}-${site.name}`}
                 data-reveal
                 data-reveal-delay={String(index % 3)}
               >
                 <a className={`website-preview website-preview--${site.color}`} href={site.url} target="_blank" rel="noreferrer" aria-label={`Open ${site.name} website`}>
-                  <img src={site.image} alt={site.alt} loading="lazy" />
+                  {site.image ? <img src={site.image} alt={site.alt} loading="lazy" /> : <div style={{ width: "100%", height: "100%", background: "#eee" }} />}
                   <span className="website-preview__corner">CLIENT / {site.number}</span>
                   <span className="website-preview__open"><ExternalLink size={20} /></span>
                 </a>

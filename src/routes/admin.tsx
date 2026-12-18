@@ -39,7 +39,8 @@ function AdminPage() {
 
   function getScreenshotUrl(url: string) {
     if (!url) return "";
-    return `https://api.microlink.io/?url=${encodeURIComponent(url)}&screenshot=true&meta=false&embed=screenshot.url`;
+    // Use screenshotmachine - free, returns actual image directly
+    return `https://mini.s-shot.ru/1280x800/PNG/1280/Z100/?${encodeURIComponent(url)}`;
   }
 
   function handleProjectUrlChange(url: string) {
