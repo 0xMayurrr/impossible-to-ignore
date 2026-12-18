@@ -231,13 +231,13 @@ function Index() {
   }, []);
 
   const allWebsites = [
-    ...websites,
-    ...adminProjects.map((p) => ({ ...p, alt: p.name })),
+    ...websites.map((s) => ({ ...s })),
+    ...adminProjects.map((p) => ({ number: p.number, name: p.name, kind: p.kind, url: p.url, image: p.image, color: p.color, alt: p.name })),
   ];
 
   const allReels = [
-    ...reels,
-    ...adminReels.map((r) => ({ ...r })),
+    ...reels.map((r) => ({ ...r })),
+    ...adminReels.map((r) => ({ id: r.id, creator: r.creator, title: r.title, category: r.category, cover: r.cover, video: r.video })),
   ];
 
   useEffect(() => {
