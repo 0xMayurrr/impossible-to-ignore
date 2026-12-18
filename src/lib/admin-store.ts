@@ -1,3 +1,5 @@
+import { supabase } from "./supabase";
+
 export interface AdminProject {
   id: string;
   number: string;
@@ -17,39 +19,33 @@ export interface AdminReel {
   video: string | null;
 }
 
-const PROJECTS_KEY = "buildicy_admin_projects";
-const REELS_KEY = "buildicy_admin_reels";
-const DISPATCH = "buildicy_admin_update";
-
-export function getAdminProjects(): AdminProject[] {
-  try {
-    return JSON.parse(localStorage.getItem(PROJECTS_KEY) || "[]");
-  } catch {
-    return [];
-  }
+export async function getAdminProjects(): Promise<AdminProject[]> {
+  const { data } = await supabase.from("admin_projects").select("*").order("created_at", { ascending: true });
+  return data ?? [];
 }
 
-export function saveAdminProjects(projects: AdminProject[]) {
-  localStorage.setItem(PROJECTS_KEY, JSON.stringify(projects));
-  window.dispatchEvent(new Event(DISPATCH));
+export async function addAdminProject(project: Omit<AdminProject, "id">): Promise<void> {
+  await supabase.from("admin_projects").insert([project]);
 }
 
-export function getAdminReels(): AdminReel[] {
-  try {
-    return JSON.parse(localStorage.getItem(REELS_KEY) || "[]");
-  } catch {
-    return [];
-  }
+export async function deleteAdminProject(id: string): Promise<void> {
+  await supabase.from("admin_projects").delete().eq("id", id);
 }
 
-export function saveAdminReels(reels: AdminReel[]) {
-  localStorage.setItem(REELS_KEY, JSON.stringify(reels));
-  window.dispatchEvent(new Event(DISPATCH));
+export async function getAdminReels(): Promise<AdminReel[]> {
+  const { data } = await supabase.from("admin_reels").select("*").order("created_at", { ascending: true });
+  return data ?? [];
+}
+
+export async function addAdminReel(reel: AdminReel): Promise<void> {
+  await supabase.from("admin_reels").insert([reel]);
+}
+
+export async function deleteAdminReel(id: string): Promise<void> {
+  await supabase.from("admin_reels").delete().eq("id", id);
 }
 
 export function extractReelId(input: string): string {
   const match = input.match(/reel\/([A-Za-z0-9_-]+)/);
   return match ? match[1] : input.trim();
 }
-
-export const ADMIN_UPDATE_EVENT = DISPATCH;

@@ -1,11 +1,13 @@
 import { useState, useEffect } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowUpRight, LogOut, Plus, Trash2, Globe, Instagram, Eye, EyeOff } from "lucide-react";
+import { ArrowUpRight, LogOut, Plus, Trash2, Globe, Instagram, Eye, EyeOff, RefreshCw } from "lucide-react";
 import {
   getAdminProjects,
-  saveAdminProjects,
+  addAdminProject,
+  deleteAdminProject,
   getAdminReels,
-  saveAdminReels,
+  addAdminReel,
+  deleteAdminReel,
   extractReelId,
   type AdminProject,
   type AdminReel,
@@ -17,7 +19,6 @@ export const Route = createFileRoute("/admin")({
 });
 
 const ADMIN_PASSWORD = "buildicy2025";
-
 const COLOR_OPTIONS = ["peach", "blue", "green", "red", "lilac", "cream", "yellow", "pink"];
 
 function AdminPage() {
@@ -29,9 +30,12 @@ function AdminPage() {
 
   const [projects, setProjects] = useState<AdminProject[]>([]);
   const [reels, setReels] = useState<AdminReel[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [saving, setSaving] = useState(false);
 
   const [projectForm, setProjectForm] = useState({ name: "", kind: "", url: "", image: "", color: "blue" });
   const [screenshotStatus, setScreenshotStatus] = useState<"idle" | "loading" | "ok" | "err">("idle");
+  const [reelForm, setReelForm] = useState({ urlOrId: "", creator: "", title: "", category: "", cover: "" });
 
   function getScreenshotUrl(url: string) {
     if (!url) return "";
@@ -40,19 +44,19 @@ function AdminPage() {
 
   function handleProjectUrlChange(url: string) {
     setProjectForm((f) => ({ ...f, url, image: url ? getScreenshotUrl(url) : "" }));
-    if (url) {
-      setScreenshotStatus("loading");
-    } else {
-      setScreenshotStatus("idle");
-    }
+    setScreenshotStatus(url ? "loading" : "idle");
   }
-  const [reelForm, setReelForm] = useState({ urlOrId: "", creator: "", title: "", category: "", cover: "" });
+
+  async function fetchData() {
+    setLoading(true);
+    const [p, r] = await Promise.all([getAdminProjects(), getAdminReels()]);
+    setProjects(p);
+    setReels(r);
+    setLoading(false);
+  }
 
   useEffect(() => {
-    if (authed) {
-      setProjects(getAdminProjects());
-      setReels(getAdminReels());
-    }
+    if (authed) fetchData();
   }, [authed]);
 
   function login() {
@@ -70,55 +74,48 @@ function AdminPage() {
     setAuthed(false);
   }
 
-  function addProject() {
+  async function handleAddProject() {
     if (!projectForm.name || !projectForm.url) return;
-    const updated: AdminProject[] = [
-      ...projects,
-      {
-        id: Date.now().toString(),
-        number: String(projects.length + 1).padStart(2, "0"),
-        name: projectForm.name,
-        kind: projectForm.kind,
-        url: projectForm.url,
-        image: projectForm.image,
-        color: projectForm.color,
-      },
-    ];
-    saveAdminProjects(updated);
-    setProjects(updated);
+    setSaving(true);
+    await addAdminProject({
+      number: String(projects.length + 1).padStart(2, "0"),
+      name: projectForm.name,
+      kind: projectForm.kind,
+      url: projectForm.url,
+      image: projectForm.image,
+      color: projectForm.color,
+    });
+    await fetchData();
     setProjectForm({ name: "", kind: "", url: "", image: "", color: "blue" });
     setScreenshotStatus("idle");
+    setSaving(false);
   }
 
-  function removeProject(id: string) {
-    const updated = projects.filter((p) => p.id !== id);
-    saveAdminProjects(updated);
-    setProjects(updated);
+  async function handleDeleteProject(id: string) {
+    await deleteAdminProject(id);
+    setProjects((p) => p.filter((x) => x.id !== id));
   }
 
-  function addReel() {
+  async function handleAddReel() {
     if (!reelForm.urlOrId || !reelForm.creator) return;
+    setSaving(true);
     const reelId = extractReelId(reelForm.urlOrId);
-    const updated: AdminReel[] = [
-      ...reels,
-      {
-        id: reelId,
-        creator: reelForm.creator,
-        title: reelForm.title,
-        category: reelForm.category,
-        cover: reelForm.cover,
-        video: null,
-      },
-    ];
-    saveAdminReels(updated);
-    setReels(updated);
+    await addAdminReel({
+      id: reelId,
+      creator: reelForm.creator,
+      title: reelForm.title,
+      category: reelForm.category,
+      cover: reelForm.cover,
+      video: null,
+    });
+    await fetchData();
     setReelForm({ urlOrId: "", creator: "", title: "", category: "", cover: "" });
+    setSaving(false);
   }
 
-  function removeReel(id: string) {
-    const updated = reels.filter((r) => r.id !== id);
-    saveAdminReels(updated);
-    setReels(updated);
+  async function handleDeleteReel(id: string) {
+    await deleteAdminReel(id);
+    setReels((r) => r.filter((x) => x.id !== id));
   }
 
   if (!authed) {
@@ -153,6 +150,7 @@ function AdminPage() {
       <header style={styles.header}>
         <span style={styles.headerLogo}>BUILDICY<span style={{ color: "#f72585" }}>.</span> ADMIN</span>
         <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
+          <button onClick={fetchData} style={styles.refreshBtn} title="Refresh data"><RefreshCw size={14} /></button>
           <a href="/" target="_blank" rel="noreferrer" style={styles.viewSiteBtn}>
             VIEW SITE <ArrowUpRight size={14} />
           </a>
@@ -170,7 +168,9 @@ function AdminPage() {
       </div>
 
       <div style={styles.content}>
-        {tab === "projects" && (
+        {loading && <p style={styles.hint}>Loading...</p>}
+
+        {tab === "projects" && !loading && (
           <>
             <div style={styles.formCard}>
               <h2 style={styles.formTitle}><Plus size={16} /> ADD NEW PROJECT</h2>
@@ -194,7 +194,7 @@ function AdminPage() {
                   <p style={styles.hint}>
                     {screenshotStatus === "loading" && "⏳ Extracting screenshot..."}
                     {screenshotStatus === "ok" && "✅ Screenshot extracted — looks good!"}
-                    {screenshotStatus === "err" && "⚠️ Couldn't load screenshot. The image field will be blank — you can still add the project."}
+                    {screenshotStatus === "err" && "⚠️ Couldn't load screenshot. You can still add the project."}
                   </p>
                   <img
                     src={projectForm.image}
@@ -205,7 +205,9 @@ function AdminPage() {
                   />
                 </div>
               )}
-              <button onClick={addProject} style={styles.addBtn}><Plus size={15} /> ADD PROJECT</button>
+              <button onClick={handleAddProject} disabled={saving} style={styles.addBtn}>
+                <Plus size={15} /> {saving ? "SAVING..." : "ADD PROJECT"}
+              </button>
             </div>
 
             <div style={styles.listSection}>
@@ -213,33 +215,33 @@ function AdminPage() {
               {projects.length === 0 && <p style={styles.empty}>No projects added yet. They'll appear on the homepage once added.</p>}
               {projects.map((p) => (
                 <div key={p.id} style={styles.listItem}>
-                  {p.image && <img src={p.image} alt={p.name} style={styles.thumb} />}
+                  {p.image && <img src={p.image} alt={p.name} style={styles.thumb} onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }} />}
                   <div style={{ flex: 1 }}>
                     <strong style={{ color: "#fff" }}>{p.name}</strong>
                     <span style={styles.listMeta}>{p.kind}</span>
                     <a href={p.url} target="_blank" rel="noreferrer" style={styles.listLink}>{p.url} <ArrowUpRight size={12} /></a>
                   </div>
-                  <button onClick={() => removeProject(p.id)} style={styles.deleteBtn}><Trash2 size={15} /></button>
+                  <button onClick={() => handleDeleteProject(p.id)} style={styles.deleteBtn}><Trash2 size={15} /></button>
                 </div>
               ))}
             </div>
           </>
         )}
 
-        {tab === "reels" && (
+        {tab === "reels" && !loading && (
           <>
             <div style={styles.formCard}>
               <h2 style={styles.formTitle}><Plus size={16} /> ADD NEW REEL</h2>
               <p style={styles.hint}>Paste the full Instagram reel URL or just the reel ID — it auto-extracts.</p>
               <div style={styles.formGrid}>
-                <input placeholder="Instagram Reel URL or ID * (e.g. https://www.instagram.com/reel/Dc7ojqTTwpo/)" value={reelForm.urlOrId} onChange={(e) => setReelForm((f) => ({ ...f, urlOrId: e.target.value }))} style={{ ...styles.field, gridColumn: "1 / -1" }} />
+                <input placeholder="Instagram Reel URL or ID *" value={reelForm.urlOrId} onChange={(e) => setReelForm((f) => ({ ...f, urlOrId: e.target.value }))} style={{ ...styles.field, gridColumn: "1 / -1" }} />
                 <input placeholder="Creator / Client name *" value={reelForm.creator} onChange={(e) => setReelForm((f) => ({ ...f, creator: e.target.value }))} style={styles.field} />
                 <input placeholder="Category (e.g. Fashion boutique)" value={reelForm.category} onChange={(e) => setReelForm((f) => ({ ...f, category: e.target.value }))} style={styles.field} />
                 <input placeholder="Reel title / caption" value={reelForm.title} onChange={(e) => setReelForm((f) => ({ ...f, title: e.target.value }))} style={{ ...styles.field, gridColumn: "1 / -1" }} />
                 <input placeholder="Cover image URL (optional)" value={reelForm.cover} onChange={(e) => setReelForm((f) => ({ ...f, cover: e.target.value }))} style={{ ...styles.field, gridColumn: "1 / -1" }} />
               </div>
               {reelForm.urlOrId && (
-                <div style={styles.reelPreview}>
+                <div style={{ marginBottom: 20 }}>
                   <p style={styles.hint}>PREVIEW — Reel ID: <strong style={{ color: "#f0e040" }}>{extractReelId(reelForm.urlOrId)}</strong></p>
                   <iframe
                     title="Reel preview"
@@ -249,7 +251,9 @@ function AdminPage() {
                   />
                 </div>
               )}
-              <button onClick={addReel} style={styles.addBtn}><Plus size={15} /> ADD REEL</button>
+              <button onClick={handleAddReel} disabled={saving} style={styles.addBtn}>
+                <Plus size={15} /> {saving ? "SAVING..." : "ADD REEL"}
+              </button>
             </div>
 
             <div style={styles.listSection}>
@@ -257,12 +261,10 @@ function AdminPage() {
               {reels.length === 0 && <p style={styles.empty}>No reels added yet. They'll appear in the Reels section once added.</p>}
               {reels.map((r) => (
                 <div key={r.id} style={styles.listItem}>
-                  {r.cover && <img src={r.cover} alt={r.creator} style={styles.thumb} />}
-                  {!r.cover && (
-                    <div style={{ ...styles.thumb, background: "#1a1a1a", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                      <Instagram size={20} color="#f72585" />
-                    </div>
-                  )}
+                  {r.cover
+                    ? <img src={r.cover} alt={r.creator} style={styles.thumb} />
+                    : <div style={{ ...styles.thumb, background: "#1a1a1a", display: "flex", alignItems: "center", justifyContent: "center" }}><Instagram size={20} color="#f72585" /></div>
+                  }
                   <div style={{ flex: 1 }}>
                     <strong style={{ color: "#fff" }}>{r.creator}</strong>
                     <span style={styles.listMeta}>{r.category}</span>
@@ -271,7 +273,7 @@ function AdminPage() {
                       instagram.com/reel/{r.id} <ArrowUpRight size={12} />
                     </a>
                   </div>
-                  <button onClick={() => removeReel(r.id)} style={styles.deleteBtn}><Trash2 size={15} /></button>
+                  <button onClick={() => handleDeleteReel(r.id)} style={styles.deleteBtn}><Trash2 size={15} /></button>
                 </div>
               ))}
             </div>
@@ -295,6 +297,7 @@ const styles: Record<string, React.CSSProperties> = {
   shell: { minHeight: "100vh", background: "#0a0a0a", fontFamily: "'Space Grotesk', sans-serif", color: "#fff" },
   header: { display: "flex", alignItems: "center", justifyContent: "space-between", padding: "18px 32px", borderBottom: "1px solid #1a1a1a", position: "sticky", top: 0, background: "#0a0a0a", zIndex: 100 },
   headerLogo: { fontSize: 22, fontWeight: 900, letterSpacing: "-0.5px", fontFamily: "'Barlow Condensed', sans-serif" },
+  refreshBtn: { background: "none", border: "1px solid #2a2a2a", color: "#555", borderRadius: 6, padding: "6px 8px", cursor: "pointer" },
   viewSiteBtn: { display: "flex", alignItems: "center", gap: 5, color: "#f0e040", fontSize: 12, fontWeight: 700, letterSpacing: 1, textDecoration: "none", border: "1px solid #f0e040", borderRadius: 6, padding: "6px 12px" },
   logoutBtn: { display: "flex", alignItems: "center", gap: 6, background: "none", border: "1px solid #333", color: "#888", borderRadius: 6, padding: "6px 12px", fontSize: 12, fontWeight: 600, cursor: "pointer", letterSpacing: 0.5 },
   tabs: { display: "flex", gap: 0, borderBottom: "1px solid #1a1a1a", padding: "0 32px" },
@@ -307,7 +310,6 @@ const styles: Record<string, React.CSSProperties> = {
   formGrid: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 20 },
   field: { background: "#0a0a0a", border: "1px solid #2a2a2a", borderRadius: 8, padding: "11px 14px", color: "#fff", fontSize: 13, outline: "none", width: "100%", boxSizing: "border-box" as const },
   addBtn: { display: "flex", alignItems: "center", gap: 7, background: "#f72585", color: "#fff", border: "none", borderRadius: 8, padding: "11px 22px", fontWeight: 700, fontSize: 12, letterSpacing: 1.5, cursor: "pointer" },
-  reelPreview: { marginBottom: 20 },
   listSection: { marginTop: 32 },
   listTitle: { fontSize: 11, fontWeight: 700, letterSpacing: 2.5, color: "#555", marginBottom: 16 },
   empty: { color: "#333", fontSize: 13, padding: "24px 0" },

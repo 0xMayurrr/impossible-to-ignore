@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { getAdminProjects, getAdminReels, ADMIN_UPDATE_EVENT } from "../lib/admin-store";
+import { getAdminProjects, getAdminReels } from "../lib/admin-store";
 import {
   ArrowDown,
   ArrowRight,
@@ -222,14 +222,12 @@ function Index() {
   const [playingReel, setPlayingReel] = useState<string | null>(null);
   const [unmutedReel, setUnmutedReel] = useState<string | null>(null);
   const reelsSectionRef = useRef<HTMLElement | null>(null);
-  const [adminProjects, setAdminProjects] = useState(getAdminProjects);
-  const [adminReels, setAdminReels] = useState(getAdminReels);
+  const [adminProjects, setAdminProjects] = useState<Awaited<ReturnType<typeof getAdminProjects>>>([]);
+  const [adminReels, setAdminReels] = useState<Awaited<ReturnType<typeof getAdminReels>>>([]);
 
   useEffect(() => {
-    const sync = () => { setAdminProjects(getAdminProjects()); setAdminReels(getAdminReels()); };
-    window.addEventListener(ADMIN_UPDATE_EVENT, sync);
-    window.addEventListener("storage", sync);
-    return () => { window.removeEventListener(ADMIN_UPDATE_EVENT, sync); window.removeEventListener("storage", sync); };
+    getAdminProjects().then(setAdminProjects);
+    getAdminReels().then(setAdminReels);
   }, []);
 
   const allWebsites = [
