@@ -53,5 +53,5 @@ export async function deleteAdminReel(id: string): Promise<void> {
 
 export function extractReelId(input: string): string {
   const match = input.match(/reel\/([A-Za-z0-9_-]+)/);
-  return match ? match[1] : input.trim();
+  return match ? match[1] : input.trim().split(/[/?]/)[0];
 }
