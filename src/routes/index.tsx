@@ -483,10 +483,12 @@ function Index() {
                     ) : isPlaying || !reel.cover ? (
                       <iframe
                         title={`${reel.title} — Instagram Reel`}
-                        src={`https://www.instagram.com/reel/${reel.id}/embed/`}
+                        src={`https://www.instagram.com/p/${reel.id}/embed/captioned/`}
                         allow="autoplay; encrypted-media; picture-in-picture; web-share"
                         allowFullScreen
                         loading="lazy"
+                        scrolling="no"
+                        style={{ border: 0, display: "block", width: "100%", height: "100%" }}
                       />
                     ) : (
                       <>
