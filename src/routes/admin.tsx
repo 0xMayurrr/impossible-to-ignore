@@ -36,7 +36,33 @@ function AdminPage() {
 
   const [projectForm, setProjectForm] = useState({ name: "", kind: "", url: "", image: "", color: "blue" });
   const [screenshotStatus, setScreenshotStatus] = useState<"idle" | "loading" | "ok" | "err">("idle");
-  const [reelForm, setReelForm] = useState({ urlOrId: "", creator: "", title: "", category: "", cover: "" });
+  const [reelForm, setReelForm] = useState({ urlOrId: "", creator: "", title: "", category: "", cover: "", video: "" });
+  const [videoFetching, setVideoFetching] = useState(false);
+  const [videoStatus, setVideoStatus] = useState<"idle" | "ok" | "err">("idle");
+
+  async function fetchMp4FromInsta(url: string) {
+    if (!url) return;
+    setVideoFetching(true);
+    setVideoStatus("idle");
+    try {
+      const res = await fetch("https://co.wuk.sh/api/json", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ url, vCodec: "h264", vQuality: "720", filenamePattern: "basic", isAudioOnly: false }),
+      });
+      const data = await res.json();
+      if (data.url) {
+        setReelForm((f) => ({ ...f, video: data.url }));
+        setVideoStatus("ok");
+      } else {
+        setVideoStatus("err");
+      }
+    } catch {
+      setVideoStatus("err");
+    } finally {
+      setVideoFetching(false);
+    }
+  }
 
   function getScreenshotUrl(url: string) {
     if (!url) return "";
@@ -126,10 +152,10 @@ function AdminPage() {
         title: reelForm.title,
         category: reelForm.category,
         cover: reelForm.cover,
-        video: null,
+        video: reelForm.video || null,
       });
       await fetchData();
-      setReelForm({ urlOrId: "", creator: "", title: "", category: "", cover: "" });
+      setReelForm({ urlOrId: "", creator: "", title: "", category: "", cover: "", video: "" });
     } catch (err) {
       setActionError(err instanceof Error ? err.message : "Failed to save reel to Supabase.");
     } finally {
@@ -267,7 +293,31 @@ function AdminPage() {
               <h2 style={styles.formTitle}><Plus size={16} /> ADD NEW REEL</h2>
               <p style={styles.hint}>Paste the full Instagram reel URL or just the reel ID — it auto-extracts.</p>
               <div style={styles.formGrid}>
-                <input placeholder="Instagram Reel URL or ID *" value={reelForm.urlOrId} onChange={(e) => setReelForm((f) => ({ ...f, urlOrId: e.target.value }))} style={{ ...styles.field, gridColumn: "1 / -1" }} />
+                <div style={{ gridColumn: "1 / -1", display: "flex", gap: 10 }}>
+                  <input
+                    placeholder="Instagram Reel URL * (https://www.instagram.com/reel/...)"
+                    value={reelForm.urlOrId}
+                    onChange={(e) => { setReelForm((f) => ({ ...f, urlOrId: e.target.value, video: "" })); setVideoStatus("idle"); }}
+                    style={{ ...styles.field, flex: 1 }}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => fetchMp4FromInsta(reelForm.urlOrId)}
+                    disabled={!reelForm.urlOrId || videoFetching}
+                    style={{ ...styles.addBtn, whiteSpace: "nowrap", opacity: !reelForm.urlOrId ? 0.5 : 1 }}
+                  >
+                    {videoFetching ? "⏳ CONVERTING..." : "⚡ CONVERT TO MP4"}
+                  </button>
+                </div>
+                {videoStatus === "ok" && reelForm.video && (
+                  <div style={{ gridColumn: "1 / -1" }}>
+                    <p style={{ ...styles.hint, color: "#4ade80" }}>✅ MP4 extracted! Video will play directly inside the site.</p>
+                    <video src={reelForm.video} controls style={{ width: "100%", maxWidth: 220, borderRadius: 10, marginTop: 4 }} />
+                  </div>
+                )}
+                {videoStatus === "err" && (
+                  <p style={{ ...styles.hint, color: "#f72585", gridColumn: "1 / -1" }}>❌ Couldn't convert. Instagram may have blocked it. The reel will use the Instagram embed instead.</p>
+                )}
                 <input placeholder="Creator / Client name *" value={reelForm.creator} onChange={(e) => setReelForm((f) => ({ ...f, creator: e.target.value }))} style={styles.field} />
                 <input placeholder="Category (e.g. Fashion boutique)" value={reelForm.category} onChange={(e) => setReelForm((f) => ({ ...f, category: e.target.value }))} style={styles.field} />
                 <input placeholder="Reel title / caption" value={reelForm.title} onChange={(e) => setReelForm((f) => ({ ...f, title: e.target.value }))} style={{ ...styles.field, gridColumn: "1 / -1" }} />
