@@ -20,29 +20,35 @@ export interface AdminReel {
 }
 
 export async function getAdminProjects(): Promise<AdminProject[]> {
-  const { data } = await supabase.from("admin_projects").select("*").order("created_at", { ascending: true });
+  const { data, error } = await supabase.from("admin_projects").select("*").order("created_at", { ascending: true });
+  if (error) throw new Error(error.message);
   return data ?? [];
 }
 
 export async function addAdminProject(project: Omit<AdminProject, "id">): Promise<void> {
-  await supabase.from("admin_projects").insert([project]);
+  const { error } = await supabase.from("admin_projects").insert([project]);
+  if (error) throw new Error(error.message);
 }
 
 export async function deleteAdminProject(id: string): Promise<void> {
-  await supabase.from("admin_projects").delete().eq("id", id);
+  const { error } = await supabase.from("admin_projects").delete().eq("id", id);
+  if (error) throw new Error(error.message);
 }
 
 export async function getAdminReels(): Promise<AdminReel[]> {
-  const { data } = await supabase.from("admin_reels").select("*").order("created_at", { ascending: true });
+  const { data, error } = await supabase.from("admin_reels").select("*").order("created_at", { ascending: true });
+  if (error) throw new Error(error.message);
   return data ?? [];
 }
 
 export async function addAdminReel(reel: AdminReel): Promise<void> {
-  await supabase.from("admin_reels").insert([reel]);
+  const { error } = await supabase.from("admin_reels").insert([reel]);
+  if (error) throw new Error(error.message);
 }
 
 export async function deleteAdminReel(id: string): Promise<void> {
-  await supabase.from("admin_reels").delete().eq("id", id);
+  const { error } = await supabase.from("admin_reels").delete().eq("id", id);
+  if (error) throw new Error(error.message);
 }
 
 export function extractReelId(input: string): string {

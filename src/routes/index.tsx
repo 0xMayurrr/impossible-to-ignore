@@ -14,11 +14,9 @@ import {
   Menu,
   Phone,
   Play,
-  Sparkles,
   Volume2,
   VolumeX,
   X,
-  Zap,
 } from "lucide-react";
 const kindredDropImage = { url: "/images/kindred-drop.png" };
 const rsTechnologiesImage = { url: "/images/rs-technologies.png" };
@@ -161,34 +159,28 @@ const services = [
 
 const profiles = [
   {
-    name: "Explore With Epaphra",
-    handle: "@explorewithepaphra",
-    url: "https://www.instagram.com/explorewithepaphra/",
-    index: "01",
-  },
-  {
     name: "ChicLove Fashion",
     handle: "@chiclovefashion_official__clf",
     url: "https://www.instagram.com/chiclovefashion_official__clf/",
-    index: "02",
+    index: "01",
   },
   {
     name: "Lotus Grand Projects",
     handle: "@lotusgrandprojects",
     url: "https://www.instagram.com/lotusgrandprojects/",
-    index: "03",
+    index: "02",
   },
   {
     name: "Brindhavan Vidyalaya",
     handle: "@brindhavan_vidhyalaya",
     url: "https://www.instagram.com/brindhavan_vidhyalaya/",
-    index: "04",
+    index: "03",
   },
   {
     name: "Famewalk Modeling",
     handle: "@ajmall_official",
     url: "https://www.instagram.com/ajmall_official/",
-    index: "05",
+    index: "04",
   },
 ] as const;
 
@@ -241,7 +233,7 @@ function Index() {
   ];
 
   useEffect(() => {
-    const targets = document.querySelectorAll<HTMLElement>("[data-reveal]");
+    const targets = document.querySelectorAll<HTMLElement>('[data-reveal]:not([data-revealed="true"])');
     if (!targets.length) return;
 
     if (typeof IntersectionObserver === "undefined") {
@@ -263,7 +255,7 @@ function Index() {
 
     targets.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, []);
+  }, [adminProjects, adminReels]);
 
   useEffect(() => {
     const section = reelsSectionRef.current;
@@ -288,7 +280,7 @@ function Index() {
 
     videos.forEach((video) => observer.observe(video));
     return () => observer.disconnect();
-  }, []);
+  }, [adminReels]);
 
   const closeMenu = () => setMenuOpen(false);
 
@@ -329,49 +321,42 @@ function Index() {
       </header>
 
       <section className="hero" id="top" aria-labelledby="hero-title">
-        <div className="hero-grid">
-          <div className="hero-copy-block">
+        <div className="hero-editorial">
+          <div className="hero-top-meta">
             <p className="eyebrow hero-eyebrow"><span className="eyebrow__dot" /> CREATIVE DIGITAL MARKETING × TECHNOLOGY</p>
-            <h1 className="hero-title" id="hero-title">
-              <span>WE MAKE</span>
-              <span>BUSINESSES</span>
-              <span className="hero-title__pink">IMPOSSIBLE</span>
-              <span>TO IGNORE<span className="hero-title__dot">.</span></span>
-            </h1>
-            <div className="hero-bottomline">
-              <a className="button button--black" href="#work">
-                SEE WHAT WE MAKE <ArrowRight size={18} />
-              </a>
-              <p>BIG IDEAS FOR THE<br />VERY REAL WORLD.</p>
-            </div>
+            <span className="hero-meta-tag">SITE · SOCIAL · STRATEGY</span>
           </div>
 
-          <div className="hero-art" aria-label="A collage of recent live website projects">
-            <div className="hero-paper-card hero-paper-card--back">
-              <img src={kindredDropImage.url} alt="KindredWear website, one of BUILDICY’s live projects" loading="eager" />
-              <span className="browser-caption">FRESH ON THE WEB ↗</span>
-            </div>
-            <div className="hero-paper-card hero-paper-card--front">
-              <div className="browser-bar">
-                <span className="browser-dots"><i /><i /><i /></span>
-                <span>k-ramen.vercel.app</span>
-                <ArrowUpRight size={14} />
+          <div className="hero-copy-block">
+            <h1 className="hero-title hero-title--wide" id="hero-title">
+              <span>WE MAKE BUSINESSES</span>
+              <span>
+                <span className="hero-title__pink">IMPOSSIBLE</span> TO IGNORE<span className="hero-title__dot">.</span>
+              </span>
+            </h1>
+          </div>
+
+          <div className="hero-footer-bar">
+            <p className="hero-lead">BIG IDEAS FOR THE<br />VERY REAL WORLD.</p>
+
+            <div className="hero-stats" aria-label="Agency highlights">
+              <div className="hero-stat">
+                <strong>30+</strong>
+                <span>CAFÉ &amp; BRAND CLIENTS</span>
               </div>
-              <img
-                src={kRamenImage.url}
-                alt="K Ramen restaurant website preview"
-                loading="eager"
-                fetchPriority="high"
-              />
+              <div className="hero-stat">
+                <strong>{String(allWebsites.length).padStart(2, "0")}</strong>
+                <span>LIVE WEBSITES</span>
+              </div>
+              <div className="hero-stat">
+                <strong>360°</strong>
+                <span>FULL-STACK DIGITAL</span>
+              </div>
             </div>
-            <div className="hero-scribble hero-scribble--star" aria-hidden="true">✳</div>
-            <div className="hero-scribble hero-scribble--spark" aria-hidden="true"><Sparkles size={34} /></div>
-            <div className="hero-sticker">
-              <Coffee size={29} strokeWidth={2.2} />
-              <strong>30+</strong>
-              <span>CAFÉ<br />BUSINESSES</span>
-            </div>
-            <div className="hero-note"><Zap size={15} fill="currentColor" /> SITE, SOCIAL, STRATEGY</div>
+
+            <a className="button button--black" href="#work">
+              SEE WHAT WE MAKE <ArrowRight size={18} />
+            </a>
           </div>
         </div>
         <a className="scroll-cue" href="#about" aria-label="Scroll to learn more">
@@ -404,30 +389,48 @@ function Index() {
           </div>
 
           <div className="website-grid">
-            {allWebsites.map((site, index) => (
-              <article
-                className="website-card"
-                key={`${site.number}-${site.name}`}
-                data-reveal
-                data-reveal-delay={String(index % 3)}
-              >
-                <a className={`website-preview website-preview--${site.color}`} href={site.url} target="_blank" rel="noreferrer" aria-label={`Open ${site.name} website`}>
-                  {site.image ? <img src={site.image} alt={site.alt} loading="lazy" /> : <div style={{ width: "100%", height: "100%", background: "#eee" }} />}
-                  <span className="website-preview__corner">CLIENT / {site.number}</span>
-                  <span className="website-preview__open"><ExternalLink size={20} /></span>
-                </a>
-                <div className="website-card__caption">
-                  <div className="website-card__title-row">
-                    <span className="website-card__number">{site.number}</span>
-                    <h3>{site.name}</h3>
-                  </div>
-                  <span className="website-card__kind">{site.kind}</span>
-                  <a className="live-link" href={site.url} target="_blank" rel="noreferrer">
-                    LIVE WEBSITE <ArrowUpRight size={16} />
+            {allWebsites.map((site, index) => {
+              const displayNumber = String(index + 1).padStart(2, "0");
+              const fallbackShot = `https://s0.wp.com/mshots/v1/${encodeURIComponent(site.url)}?w=1280`;
+              const imageSrc = site.image?.includes("mini.s-shot.ru") ? fallbackShot : site.image || fallbackShot;
+              return (
+                <article
+                  className="website-card"
+                  key={`${displayNumber}-${site.name}-${site.url}`}
+                  data-reveal
+                  data-reveal-delay={String(index % 3)}
+                >
+                  <a className={`website-preview website-preview--${site.color}`} href={site.url} target="_blank" rel="noreferrer" aria-label={`Open ${site.name} website`}>
+                    <img
+                      src={imageSrc}
+                      alt={site.alt}
+                      loading="lazy"
+                      onError={(e) => {
+                        const img = e.currentTarget;
+                        if (img.dataset.fallbackApplied) {
+                          img.style.display = "none";
+                          return;
+                        }
+                        img.dataset.fallbackApplied = "1";
+                        img.src = fallbackShot;
+                      }}
+                    />
+                    <span className="website-preview__corner">CLIENT / {displayNumber}</span>
+                    <span className="website-preview__open"><ExternalLink size={20} /></span>
                   </a>
-                </div>
-              </article>
-            ))}
+                  <div className="website-card__caption">
+                    <div className="website-card__title-row">
+                      <span className="website-card__number">{displayNumber}</span>
+                      <h3>{site.name}</h3>
+                    </div>
+                    <span className="website-card__kind">{site.kind}</span>
+                    <a className="live-link" href={site.url} target="_blank" rel="noreferrer">
+                      LIVE WEBSITE <ArrowUpRight size={16} />
+                    </a>
+                  </div>
+                </article>
+              );
+            })}
           </div>
           <p className="work-footnote">ACTUAL CLIENT SITES. OPEN THE PREVIEW TO STEP INSIDE ↗</p>
         </div>
@@ -477,7 +480,7 @@ function Index() {
                         </button>
                         <span className="reel-mark"><Instagram size={15} /> REAL REEL</span>
                       </>
-                    ) : isPlaying ? (
+                    ) : isPlaying || !reel.cover ? (
                       <iframe
                         title={`${reel.title} — Instagram Reel`}
                         src={`https://www.instagram.com/reel/${reel.id}/embed/`}

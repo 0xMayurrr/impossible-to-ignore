@@ -32,6 +32,7 @@ function AdminPage() {
   const [reels, setReels] = useState<AdminReel[]>([]);
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [actionError, setActionError] = useState<string | null>(null);
 
   const [projectForm, setProjectForm] = useState({ name: "", kind: "", url: "", image: "", color: "blue" });
   const [screenshotStatus, setScreenshotStatus] = useState<"idle" | "loading" | "ok" | "err">("idle");
@@ -39,8 +40,7 @@ function AdminPage() {
 
   function getScreenshotUrl(url: string) {
     if (!url) return "";
-    // Use screenshotmachine - free, returns actual image directly
-    return `https://mini.s-shot.ru/1280x800/PNG/1280/Z100/?${encodeURIComponent(url)}`;
+    return `https://s0.wp.com/mshots/v1/${encodeURIComponent(url)}?w=1280`;
   }
 
   function handleProjectUrlChange(url: string) {
@@ -50,10 +50,16 @@ function AdminPage() {
 
   async function fetchData() {
     setLoading(true);
-    const [p, r] = await Promise.all([getAdminProjects(), getAdminReels()]);
-    setProjects(p);
-    setReels(r);
-    setLoading(false);
+    setActionError(null);
+    try {
+      const [p, r] = await Promise.all([getAdminProjects(), getAdminReels()]);
+      setProjects(p);
+      setReels(r);
+    } catch (err) {
+      setActionError(err instanceof Error ? err.message : "Failed to load data from Supabase.");
+    } finally {
+      setLoading(false);
+    }
   }
 
   useEffect(() => {
@@ -78,45 +84,67 @@ function AdminPage() {
   async function handleAddProject() {
     if (!projectForm.name || !projectForm.url) return;
     setSaving(true);
-    await addAdminProject({
-      number: String(projects.length + 1).padStart(2, "0"),
-      name: projectForm.name,
-      kind: projectForm.kind,
-      url: projectForm.url,
-      image: projectForm.image,
-      color: projectForm.color,
-    });
-    await fetchData();
-    setProjectForm({ name: "", kind: "", url: "", image: "", color: "blue" });
-    setScreenshotStatus("idle");
-    setSaving(false);
+    setActionError(null);
+    try {
+      await addAdminProject({
+        number: String(6 + projects.length + 1).padStart(2, "0"),
+        name: projectForm.name,
+        kind: projectForm.kind,
+        url: projectForm.url,
+        image: projectForm.image || getScreenshotUrl(projectForm.url),
+        color: projectForm.color,
+      });
+      await fetchData();
+      setProjectForm({ name: "", kind: "", url: "", image: "", color: "blue" });
+      setScreenshotStatus("idle");
+    } catch (err) {
+      setActionError(err instanceof Error ? err.message : "Failed to save project to Supabase.");
+    } finally {
+      setSaving(false);
+    }
   }
 
   async function handleDeleteProject(id: string) {
-    await deleteAdminProject(id);
-    setProjects((p) => p.filter((x) => x.id !== id));
+    setActionError(null);
+    try {
+      await deleteAdminProject(id);
+      setProjects((p) => p.filter((x) => x.id !== id));
+    } catch (err) {
+      setActionError(err instanceof Error ? err.message : "Failed to delete project from Supabase.");
+    }
   }
 
   async function handleAddReel() {
     if (!reelForm.urlOrId || !reelForm.creator) return;
     setSaving(true);
-    const reelId = extractReelId(reelForm.urlOrId);
-    await addAdminReel({
-      id: reelId,
-      creator: reelForm.creator,
-      title: reelForm.title,
-      category: reelForm.category,
-      cover: reelForm.cover,
-      video: null,
-    });
-    await fetchData();
-    setReelForm({ urlOrId: "", creator: "", title: "", category: "", cover: "" });
-    setSaving(false);
+    setActionError(null);
+    try {
+      const reelId = extractReelId(reelForm.urlOrId);
+      await addAdminReel({
+        id: reelId,
+        creator: reelForm.creator,
+        title: reelForm.title,
+        category: reelForm.category,
+        cover: reelForm.cover,
+        video: null,
+      });
+      await fetchData();
+      setReelForm({ urlOrId: "", creator: "", title: "", category: "", cover: "" });
+    } catch (err) {
+      setActionError(err instanceof Error ? err.message : "Failed to save reel to Supabase.");
+    } finally {
+      setSaving(false);
+    }
   }
 
   async function handleDeleteReel(id: string) {
-    await deleteAdminReel(id);
-    setReels((r) => r.filter((x) => x.id !== id));
+    setActionError(null);
+    try {
+      await deleteAdminReel(id);
+      setReels((r) => r.filter((x) => x.id !== id));
+    } catch (err) {
+      setActionError(err instanceof Error ? err.message : "Failed to delete reel from Supabase.");
+    }
   }
 
   if (!authed) {
@@ -169,6 +197,7 @@ function AdminPage() {
       </div>
 
       <div style={styles.content}>
+        {actionError && <p style={{ ...styles.error, marginBottom: 16, textAlign: "left" }}>{actionError}</p>}
         {loading && <p style={styles.hint}>Loading...</p>}
 
         {tab === "projects" && !loading && (
@@ -214,17 +243,20 @@ function AdminPage() {
             <div style={styles.listSection}>
               <h3 style={styles.listTitle}>ADDED PROJECTS ({projects.length})</h3>
               {projects.length === 0 && <p style={styles.empty}>No projects added yet. They'll appear on the homepage once added.</p>}
-              {projects.map((p) => (
-                <div key={p.id} style={styles.listItem}>
-                  {p.image && <img src={p.image} alt={p.name} style={styles.thumb} onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }} />}
-                  <div style={{ flex: 1 }}>
-                    <strong style={{ color: "#fff" }}>{p.name}</strong>
-                    <span style={styles.listMeta}>{p.kind}</span>
-                    <a href={p.url} target="_blank" rel="noreferrer" style={styles.listLink}>{p.url} <ArrowUpRight size={12} /></a>
+              {projects.map((p) => {
+                const thumbSrc = p.image?.includes("mini.s-shot.ru") ? getScreenshotUrl(p.url) : p.image;
+                return (
+                  <div key={p.id} style={styles.listItem}>
+                    {thumbSrc && <img src={thumbSrc} alt={p.name} style={styles.thumb} onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }} />}
+                    <div style={{ flex: 1 }}>
+                      <strong style={{ color: "#fff" }}>{p.name}</strong>
+                      <span style={styles.listMeta}>{p.kind}</span>
+                      <a href={p.url} target="_blank" rel="noreferrer" style={styles.listLink}>{p.url} <ArrowUpRight size={12} /></a>
+                    </div>
+                    <button onClick={() => handleDeleteProject(p.id)} style={styles.deleteBtn}><Trash2 size={15} /></button>
                   </div>
-                  <button onClick={() => handleDeleteProject(p.id)} style={styles.deleteBtn}><Trash2 size={15} /></button>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </>
         )}
