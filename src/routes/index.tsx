@@ -27,7 +27,6 @@ const dharaniDatesImage = { url: "/images/dharani-dates.png" };
 const reelOneCover = { url: "/images/reel-01-cover.jpg" };
 const reelTwoCover = { url: "/images/reel-02-cover.jpg" };
 const reelThreeCover = { url: "/images/reel-03-cover.jpg" };
-const reelFourCover = { url: "/images/reel-04-cover.jpg" };
 const reelFiveCover = { url: "/images/reel-05-cover.jpg" };
 
 const websites = [
@@ -111,14 +110,6 @@ const reels = [
     category: "Fashion workshop",
     cover: reelThreeCover.url,
     video: "/videos/reel-03.mp4",
-  },
-  {
-    id: "DcBlCVWve80",
-    creator: "Brindhavan Vidyalaya",
-    title: "Discipline in every move",
-    category: "Martial arts",
-    cover: reelFourCover.url,
-    video: null,
   },
   {
     id: "Dg2GA1QKtu5",
