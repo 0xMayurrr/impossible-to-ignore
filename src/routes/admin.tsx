@@ -1,0 +1,319 @@
+import { useState, useEffect } from "react";
+import { createFileRoute } from "@tanstack/react-router";
+import { ArrowUpRight, LogOut, Plus, Trash2, Globe, Instagram, Eye, EyeOff } from "lucide-react";
+import {
+  getAdminProjects,
+  saveAdminProjects,
+  getAdminReels,
+  saveAdminReels,
+  extractReelId,
+  type AdminProject,
+  type AdminReel,
+} from "../lib/admin-store";
+
+export const Route = createFileRoute("/admin")({
+  head: () => ({ meta: [{ title: "Admin — BUILDICY" }, { name: "robots", content: "noindex,nofollow" }] }),
+  component: AdminPage,
+});
+
+const ADMIN_PASSWORD = "buildicy2025";
+
+const COLOR_OPTIONS = ["peach", "blue", "green", "red", "lilac", "cream", "yellow", "pink"];
+
+function AdminPage() {
+  const [authed, setAuthed] = useState(() => sessionStorage.getItem("buildicy_admin") === "1");
+  const [pw, setPw] = useState("");
+  const [showPw, setShowPw] = useState(false);
+  const [pwError, setPwError] = useState(false);
+  const [tab, setTab] = useState<"projects" | "reels">("projects");
+
+  const [projects, setProjects] = useState<AdminProject[]>([]);
+  const [reels, setReels] = useState<AdminReel[]>([]);
+
+  const [projectForm, setProjectForm] = useState({ name: "", kind: "", url: "", image: "", color: "blue" });
+  const [screenshotStatus, setScreenshotStatus] = useState<"idle" | "loading" | "ok" | "err">("idle");
+
+  function getScreenshotUrl(url: string) {
+    if (!url) return "";
+    return `https://api.microlink.io/?url=${encodeURIComponent(url)}&screenshot=true&meta=false&embed=screenshot.url`;
+  }
+
+  function handleProjectUrlChange(url: string) {
+    setProjectForm((f) => ({ ...f, url, image: url ? getScreenshotUrl(url) : "" }));
+    if (url) {
+      setScreenshotStatus("loading");
+    } else {
+      setScreenshotStatus("idle");
+    }
+  }
+  const [reelForm, setReelForm] = useState({ urlOrId: "", creator: "", title: "", category: "", cover: "" });
+
+  useEffect(() => {
+    if (authed) {
+      setProjects(getAdminProjects());
+      setReels(getAdminReels());
+    }
+  }, [authed]);
+
+  function login() {
+    if (pw === ADMIN_PASSWORD) {
+      sessionStorage.setItem("buildicy_admin", "1");
+      setAuthed(true);
+      setPwError(false);
+    } else {
+      setPwError(true);
+    }
+  }
+
+  function logout() {
+    sessionStorage.removeItem("buildicy_admin");
+    setAuthed(false);
+  }
+
+  function addProject() {
+    if (!projectForm.name || !projectForm.url) return;
+    const updated: AdminProject[] = [
+      ...projects,
+      {
+        id: Date.now().toString(),
+        number: String(projects.length + 1).padStart(2, "0"),
+        name: projectForm.name,
+        kind: projectForm.kind,
+        url: projectForm.url,
+        image: projectForm.image,
+        color: projectForm.color,
+      },
+    ];
+    saveAdminProjects(updated);
+    setProjects(updated);
+    setProjectForm({ name: "", kind: "", url: "", image: "", color: "blue" });
+    setScreenshotStatus("idle");
+  }
+
+  function removeProject(id: string) {
+    const updated = projects.filter((p) => p.id !== id);
+    saveAdminProjects(updated);
+    setProjects(updated);
+  }
+
+  function addReel() {
+    if (!reelForm.urlOrId || !reelForm.creator) return;
+    const reelId = extractReelId(reelForm.urlOrId);
+    const updated: AdminReel[] = [
+      ...reels,
+      {
+        id: reelId,
+        creator: reelForm.creator,
+        title: reelForm.title,
+        category: reelForm.category,
+        cover: reelForm.cover,
+        video: null,
+      },
+    ];
+    saveAdminReels(updated);
+    setReels(updated);
+    setReelForm({ urlOrId: "", creator: "", title: "", category: "", cover: "" });
+  }
+
+  function removeReel(id: string) {
+    const updated = reels.filter((r) => r.id !== id);
+    saveAdminReels(updated);
+    setReels(updated);
+  }
+
+  if (!authed) {
+    return (
+      <div style={styles.loginWrap}>
+        <div style={styles.loginBox}>
+          <div style={styles.loginLogo}>BUILDICY<span style={{ color: "#f72585" }}>.</span></div>
+          <p style={styles.loginSub}>ADMIN PORTAL</p>
+          <div style={styles.inputWrap}>
+            <input
+              type={showPw ? "text" : "password"}
+              placeholder="Enter password"
+              value={pw}
+              onChange={(e) => { setPw(e.target.value); setPwError(false); }}
+              onKeyDown={(e) => e.key === "Enter" && login()}
+              style={{ ...styles.input, borderColor: pwError ? "#f72585" : "#333" }}
+              autoFocus
+            />
+            <button type="button" onClick={() => setShowPw((v) => !v)} style={styles.eyeBtn}>
+              {showPw ? <EyeOff size={16} /> : <Eye size={16} />}
+            </button>
+          </div>
+          {pwError && <p style={styles.error}>Wrong password.</p>}
+          <button onClick={login} style={styles.loginBtn}>ENTER DASHBOARD</button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div style={styles.shell}>
+      <header style={styles.header}>
+        <span style={styles.headerLogo}>BUILDICY<span style={{ color: "#f72585" }}>.</span> ADMIN</span>
+        <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
+          <a href="/" target="_blank" rel="noreferrer" style={styles.viewSiteBtn}>
+            VIEW SITE <ArrowUpRight size={14} />
+          </a>
+          <button onClick={logout} style={styles.logoutBtn}><LogOut size={15} /> LOGOUT</button>
+        </div>
+      </header>
+
+      <div style={styles.tabs}>
+        <button onClick={() => setTab("projects")} style={{ ...styles.tab, ...(tab === "projects" ? styles.tabActive : {}) }}>
+          <Globe size={15} /> WEBSITE PROJECTS
+        </button>
+        <button onClick={() => setTab("reels")} style={{ ...styles.tab, ...(tab === "reels" ? styles.tabActive : {}) }}>
+          <Instagram size={15} /> REELS
+        </button>
+      </div>
+
+      <div style={styles.content}>
+        {tab === "projects" && (
+          <>
+            <div style={styles.formCard}>
+              <h2 style={styles.formTitle}><Plus size={16} /> ADD NEW PROJECT</h2>
+              <div style={styles.formGrid}>
+                <input placeholder="Project name *" value={projectForm.name} onChange={(e) => setProjectForm((f) => ({ ...f, name: e.target.value }))} style={styles.field} />
+                <input placeholder="Category (e.g. Food / E-commerce)" value={projectForm.kind} onChange={(e) => setProjectForm((f) => ({ ...f, kind: e.target.value }))} style={styles.field} />
+                <div style={{ gridColumn: "1 / -1" }}>
+                  <input
+                    placeholder="Live URL * (https://...) — screenshot auto-extracts"
+                    value={projectForm.url}
+                    onChange={(e) => handleProjectUrlChange(e.target.value)}
+                    style={styles.field}
+                  />
+                </div>
+                <select value={projectForm.color} onChange={(e) => setProjectForm((f) => ({ ...f, color: e.target.value }))} style={styles.field}>
+                  {COLOR_OPTIONS.map((c) => <option key={c} value={c}>{c}</option>)}
+                </select>
+              </div>
+              {projectForm.url && (
+                <div style={{ marginBottom: 20 }}>
+                  <p style={styles.hint}>
+                    {screenshotStatus === "loading" && "⏳ Extracting screenshot..."}
+                    {screenshotStatus === "ok" && "✅ Screenshot extracted — looks good!"}
+                    {screenshotStatus === "err" && "⚠️ Couldn't load screenshot. The image field will be blank — you can still add the project."}
+                  </p>
+                  <img
+                    src={projectForm.image}
+                    alt="Website screenshot preview"
+                    onLoad={() => setScreenshotStatus("ok")}
+                    onError={() => setScreenshotStatus("err")}
+                    style={{ width: "100%", maxWidth: 480, height: 280, objectFit: "cover", borderRadius: 10, border: "1px solid #2a2a2a", display: "block" }}
+                  />
+                </div>
+              )}
+              <button onClick={addProject} style={styles.addBtn}><Plus size={15} /> ADD PROJECT</button>
+            </div>
+
+            <div style={styles.listSection}>
+              <h3 style={styles.listTitle}>ADDED PROJECTS ({projects.length})</h3>
+              {projects.length === 0 && <p style={styles.empty}>No projects added yet. They'll appear on the homepage once added.</p>}
+              {projects.map((p) => (
+                <div key={p.id} style={styles.listItem}>
+                  {p.image && <img src={p.image} alt={p.name} style={styles.thumb} />}
+                  <div style={{ flex: 1 }}>
+                    <strong style={{ color: "#fff" }}>{p.name}</strong>
+                    <span style={styles.listMeta}>{p.kind}</span>
+                    <a href={p.url} target="_blank" rel="noreferrer" style={styles.listLink}>{p.url} <ArrowUpRight size={12} /></a>
+                  </div>
+                  <button onClick={() => removeProject(p.id)} style={styles.deleteBtn}><Trash2 size={15} /></button>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+
+        {tab === "reels" && (
+          <>
+            <div style={styles.formCard}>
+              <h2 style={styles.formTitle}><Plus size={16} /> ADD NEW REEL</h2>
+              <p style={styles.hint}>Paste the full Instagram reel URL or just the reel ID — it auto-extracts.</p>
+              <div style={styles.formGrid}>
+                <input placeholder="Instagram Reel URL or ID * (e.g. https://www.instagram.com/reel/Dc7ojqTTwpo/)" value={reelForm.urlOrId} onChange={(e) => setReelForm((f) => ({ ...f, urlOrId: e.target.value }))} style={{ ...styles.field, gridColumn: "1 / -1" }} />
+                <input placeholder="Creator / Client name *" value={reelForm.creator} onChange={(e) => setReelForm((f) => ({ ...f, creator: e.target.value }))} style={styles.field} />
+                <input placeholder="Category (e.g. Fashion boutique)" value={reelForm.category} onChange={(e) => setReelForm((f) => ({ ...f, category: e.target.value }))} style={styles.field} />
+                <input placeholder="Reel title / caption" value={reelForm.title} onChange={(e) => setReelForm((f) => ({ ...f, title: e.target.value }))} style={{ ...styles.field, gridColumn: "1 / -1" }} />
+                <input placeholder="Cover image URL (optional)" value={reelForm.cover} onChange={(e) => setReelForm((f) => ({ ...f, cover: e.target.value }))} style={{ ...styles.field, gridColumn: "1 / -1" }} />
+              </div>
+              {reelForm.urlOrId && (
+                <div style={styles.reelPreview}>
+                  <p style={styles.hint}>PREVIEW — Reel ID: <strong style={{ color: "#f0e040" }}>{extractReelId(reelForm.urlOrId)}</strong></p>
+                  <iframe
+                    title="Reel preview"
+                    src={`https://www.instagram.com/reel/${extractReelId(reelForm.urlOrId)}/embed/`}
+                    style={{ width: 220, height: 380, border: "none", borderRadius: 12 }}
+                    loading="lazy"
+                  />
+                </div>
+              )}
+              <button onClick={addReel} style={styles.addBtn}><Plus size={15} /> ADD REEL</button>
+            </div>
+
+            <div style={styles.listSection}>
+              <h3 style={styles.listTitle}>ADDED REELS ({reels.length})</h3>
+              {reels.length === 0 && <p style={styles.empty}>No reels added yet. They'll appear in the Reels section once added.</p>}
+              {reels.map((r) => (
+                <div key={r.id} style={styles.listItem}>
+                  {r.cover && <img src={r.cover} alt={r.creator} style={styles.thumb} />}
+                  {!r.cover && (
+                    <div style={{ ...styles.thumb, background: "#1a1a1a", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                      <Instagram size={20} color="#f72585" />
+                    </div>
+                  )}
+                  <div style={{ flex: 1 }}>
+                    <strong style={{ color: "#fff" }}>{r.creator}</strong>
+                    <span style={styles.listMeta}>{r.category}</span>
+                    <span style={styles.listMeta}>{r.title}</span>
+                    <a href={`https://www.instagram.com/reel/${r.id}/`} target="_blank" rel="noreferrer" style={styles.listLink}>
+                      instagram.com/reel/{r.id} <ArrowUpRight size={12} />
+                    </a>
+                  </div>
+                  <button onClick={() => removeReel(r.id)} style={styles.deleteBtn}><Trash2 size={15} /></button>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
+const styles: Record<string, React.CSSProperties> = {
+  loginWrap: { minHeight: "100vh", background: "#0a0a0a", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'Space Grotesk', sans-serif" },
+  loginBox: { background: "#111", border: "1px solid #222", borderRadius: 16, padding: "48px 40px", width: "100%", maxWidth: 380, textAlign: "center" },
+  loginLogo: { fontSize: 32, fontWeight: 900, color: "#fff", letterSpacing: "-1px", fontFamily: "'Barlow Condensed', sans-serif" },
+  loginSub: { color: "#555", fontSize: 11, letterSpacing: 3, marginTop: 4, marginBottom: 32 },
+  inputWrap: { position: "relative", marginBottom: 8 },
+  input: { width: "100%", background: "#0a0a0a", border: "1px solid #333", borderRadius: 8, padding: "12px 40px 12px 14px", color: "#fff", fontSize: 14, outline: "none", boxSizing: "border-box" },
+  eyeBtn: { position: "absolute", right: 12, top: "50%", transform: "translateY(-50%)", background: "none", border: "none", color: "#555", cursor: "pointer", padding: 0 },
+  error: { color: "#f72585", fontSize: 12, marginBottom: 12 },
+  loginBtn: { width: "100%", background: "#f0e040", color: "#0a0a0a", border: "none", borderRadius: 8, padding: "13px 0", fontWeight: 700, fontSize: 13, letterSpacing: 1.5, cursor: "pointer", marginTop: 8 },
+  shell: { minHeight: "100vh", background: "#0a0a0a", fontFamily: "'Space Grotesk', sans-serif", color: "#fff" },
+  header: { display: "flex", alignItems: "center", justifyContent: "space-between", padding: "18px 32px", borderBottom: "1px solid #1a1a1a", position: "sticky", top: 0, background: "#0a0a0a", zIndex: 100 },
+  headerLogo: { fontSize: 22, fontWeight: 900, letterSpacing: "-0.5px", fontFamily: "'Barlow Condensed', sans-serif" },
+  viewSiteBtn: { display: "flex", alignItems: "center", gap: 5, color: "#f0e040", fontSize: 12, fontWeight: 700, letterSpacing: 1, textDecoration: "none", border: "1px solid #f0e040", borderRadius: 6, padding: "6px 12px" },
+  logoutBtn: { display: "flex", alignItems: "center", gap: 6, background: "none", border: "1px solid #333", color: "#888", borderRadius: 6, padding: "6px 12px", fontSize: 12, fontWeight: 600, cursor: "pointer", letterSpacing: 0.5 },
+  tabs: { display: "flex", gap: 0, borderBottom: "1px solid #1a1a1a", padding: "0 32px" },
+  tab: { display: "flex", alignItems: "center", gap: 7, background: "none", border: "none", borderBottom: "2px solid transparent", color: "#555", padding: "16px 20px", fontSize: 12, fontWeight: 700, letterSpacing: 1.5, cursor: "pointer", transition: "color 0.2s" },
+  tabActive: { color: "#f0e040", borderBottomColor: "#f0e040" },
+  content: { maxWidth: 860, margin: "0 auto", padding: "32px 24px" },
+  formCard: { background: "#111", border: "1px solid #1e1e1e", borderRadius: 14, padding: "28px 28px 24px" },
+  formTitle: { display: "flex", alignItems: "center", gap: 8, fontSize: 13, fontWeight: 700, letterSpacing: 2, color: "#f0e040", marginBottom: 20 },
+  hint: { color: "#555", fontSize: 12, marginBottom: 16 },
+  formGrid: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 20 },
+  field: { background: "#0a0a0a", border: "1px solid #2a2a2a", borderRadius: 8, padding: "11px 14px", color: "#fff", fontSize: 13, outline: "none", width: "100%", boxSizing: "border-box" as const },
+  addBtn: { display: "flex", alignItems: "center", gap: 7, background: "#f72585", color: "#fff", border: "none", borderRadius: 8, padding: "11px 22px", fontWeight: 700, fontSize: 12, letterSpacing: 1.5, cursor: "pointer" },
+  reelPreview: { marginBottom: 20 },
+  listSection: { marginTop: 32 },
+  listTitle: { fontSize: 11, fontWeight: 700, letterSpacing: 2.5, color: "#555", marginBottom: 16 },
+  empty: { color: "#333", fontSize: 13, padding: "24px 0" },
+  listItem: { display: "flex", alignItems: "flex-start", gap: 14, padding: "16px 0", borderBottom: "1px solid #1a1a1a" },
+  thumb: { width: 64, height: 64, objectFit: "cover" as const, borderRadius: 8, flexShrink: 0 },
+  listMeta: { display: "block", color: "#555", fontSize: 12, marginTop: 2 },
+  listLink: { display: "flex", alignItems: "center", gap: 3, color: "#f0e040", fontSize: 11, marginTop: 4, textDecoration: "none" },
+  deleteBtn: { background: "none", border: "1px solid #2a2a2a", color: "#555", borderRadius: 6, padding: "6px 8px", cursor: "pointer", flexShrink: 0 },
+};
