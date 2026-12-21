@@ -15,7 +15,7 @@ import {
 import { supabase } from "../lib/supabase";
 
 export const Route = createFileRoute("/admin")({
-  head: () => ({ meta: [{ title: "Admin — BUILDICY" }, { name: "robots", content: "noindex,nofollow" }] }),
+  head: () => ({ meta: [{ title: "Admin — ORU BOX by BUILDICY" }, { name: "robots", content: "noindex,nofollow" }] }),
   component: AdminPage,
 });
 
@@ -167,8 +167,8 @@ function AdminPage() {
     return (
       <div style={styles.loginWrap}>
         <div style={styles.loginBox}>
-          <div style={styles.loginLogo}>BUILDICY<span style={{ color: "#f72585" }}>.</span></div>
-          <p style={styles.loginSub}>ADMIN PORTAL</p>
+          <div style={styles.loginLogo}>ORU BOX<span style={{ color: "#f72585" }}>.</span></div>
+          <p style={styles.loginSub}>BY BUILDICY · ADMIN PORTAL</p>
           <div style={styles.inputWrap}>
             <input
               type={showPw ? "text" : "password"}
@@ -193,7 +193,7 @@ function AdminPage() {
   return (
     <div style={styles.shell}>
       <header style={styles.header}>
-        <span style={styles.headerLogo}>BUILDICY<span style={{ color: "#f72585" }}>.</span> ADMIN</span>
+        <span style={styles.headerLogo}>ORU BOX<span style={{ color: "#f72585" }}>.</span> ADMIN</span>
         <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
           <button onClick={fetchData} style={styles.refreshBtn} title="Refresh data"><RefreshCw size={14} /></button>
           <a href="/" target="_blank" rel="noreferrer" style={styles.viewSiteBtn}>

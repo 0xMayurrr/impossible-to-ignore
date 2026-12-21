@@ -79,13 +79,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "BUILDICY — Creative Digital Marketing & Technology" },
+      { title: "ORU BOX by BUILDICY — Creative Digital Marketing & Technology" },
       {
         name: "description",
         content: "Creative digital marketing, web development, and AI automation for businesses ready to stand out.",
       },
-      { name: "author", content: "BUILDICY" },
-      { property: "og:title", content: "BUILDICY — Make your business impossible to ignore" },
+      { name: "author", content: "ORU BOX by BUILDICY" },
+      { property: "og:title", content: "ORU BOX by BUILDICY — Make your business impossible to ignore" },
       {
         property: "og:description",
         content: "Digital marketing, websites, and intelligent workflows with a creative point of view.",
@@ -105,8 +105,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Bricolage+Grotesque:wght@600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap",
       },
-      { rel: "icon", href: "/buildicy-logo.png", type: "image/png" },
-      { rel: "apple-touch-icon", href: "/buildicy-logo.png" },
+      { rel: "icon", href: "/images/oru-box-icon.png", type: "image/png" },
+      { rel: "apple-touch-icon", href: "/images/oru-box-icon.png" },
     ],
   }),
   shellComponent: RootShell,

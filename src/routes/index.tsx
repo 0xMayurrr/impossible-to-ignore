@@ -214,7 +214,7 @@ const packages = [
       "Basic chatbot maintenance",
       "1 website edit / month",
     ],
-    quoteUrl: "https://wa.me/919150890205?text=Hi%20BUILDICY%2C%20I%27d%20like%20a%20quote%20for%20the%20Starter%20package.",
+    quoteUrl: "https://wa.me/919150890205?text=Hi%20ORU%20BOX%20by%20BUILDICY%2C%20I%27d%20like%20a%20quote%20for%20the%20Starter%20package.",
   },
   {
     number: "02",
@@ -237,7 +237,7 @@ const packages = [
       "Standard chatbot maintenance",
       "2 website edits / month",
     ],
-    quoteUrl: "https://wa.me/919150890205?text=Hi%20BUILDICY%2C%20I%27d%20like%20a%20quote%20for%20the%20Growth%20package.",
+    quoteUrl: "https://wa.me/919150890205?text=Hi%20ORU%20BOX%20by%20BUILDICY%2C%20I%27d%20like%20a%20quote%20for%20the%20Growth%20package.",
   },
   {
     number: "03",
@@ -259,7 +259,7 @@ const packages = [
       "Advanced chatbot maintenance",
       "4 website edits / month",
     ],
-    quoteUrl: "https://wa.me/919150890205?text=Hi%20BUILDICY%2C%20I%27d%20like%20a%20quote%20for%20the%20Pro%20package.",
+    quoteUrl: "https://wa.me/919150890205?text=Hi%20ORU%20BOX%20by%20BUILDICY%2C%20I%27d%20like%20a%20quote%20for%20the%20Pro%20package.",
   },
 ] as const;
 
@@ -293,15 +293,15 @@ const profiles = [
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "BUILDICY — Creative Digital Marketing & Technology" },
+      { title: "ORU BOX by BUILDICY — Creative Digital Marketing & Technology" },
       {
         name: "description",
         content:
-          "BUILDICY makes businesses impossible to ignore with digital marketing, standout websites, and intelligent automation.",
+          "ORU BOX by BUILDICY makes businesses impossible to ignore with digital marketing, standout websites, and intelligent automation.",
       },
       {
         property: "og:title",
-        content: "BUILDICY — Make your business impossible to ignore",
+        content: "ORU BOX by BUILDICY — Make your business impossible to ignore",
       },
       {
         property: "og:description",
@@ -391,6 +391,8 @@ function JellyText({ text, highlight = false }: { text: string; highlight?: bool
 
 function Index() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const [playingReel, setPlayingReel] = useState<string | null>(null);
   const [unmutedReel, setUnmutedReel] = useState<string | null>(null);
   const [introSlide, setIntroSlide] = useState(0);
@@ -493,15 +495,41 @@ function Index() {
     setIntroSlide((prev) => (prev + dir + introSlides.length) % introSlides.length);
   };
 
+  useEffect(() => {
+    const onScroll = () => {
+      const y = window.scrollY;
+      const isScrolled = y > 80;
+      setScrolled(isScrolled);
+      if (isScrolled) setMenuOpen(false);
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(maxScroll > 0 ? Math.min(1, Math.max(0, y / maxScroll)) : 0);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   const closeMenu = () => setMenuOpen(false);
 
   return (
     <main className="page-shell">
-      <header className="site-header">
+      <div
+        className="scroll-progress"
+        aria-hidden="true"
+        style={{ transform: `scaleX(${scrollProgress.toFixed(4)})` }}
+      />
+      <header className={scrolled ? "site-header site-header--scrolled" : "site-header"}>
         <div className="site-header__inner">
-          <a className="wordmark" href="#top" aria-label="BUILDICY, back to top">
-            <img src="/buildicy-logo.png" alt="BUILDICY logo" className="wordmark__logo" />
-            <span>BUILDICY<span className="wordmark__period">.</span></span>
+          <a className="brand-lockup" href="#top" aria-label="ORU BOX by BUILDICY, back to top">
+            <img src="/images/oru-box-icon.png" alt="ORU BOX logo" className="brand-lockup__icon" />
+            <div className="brand-lockup__text">
+              <img src="/images/oru-box-wordmark.png" alt="oru box" className="brand-lockup__wordmark" />
+              <span className="brand-lockup__by">
+                <span>by</span>
+                <img src="/buildicy-logo.png" alt="BUILDICY" className="brand-lockup__by-logo" />
+                <strong>BUILDICY</strong>
+              </span>
+            </div>
           </a>
 
           <nav
@@ -567,7 +595,7 @@ function Index() {
         <a className="scroll-cue" href="#about" aria-label="Scroll to learn more">
           <span>SCROLL FOR THE GOOD STUFF</span><ArrowDown size={16} />
         </a>
-        <span className="hero-index">INDEPENDENT THINKING. BUILDICY ENERGY.</span>
+        <span className="hero-index">INDEPENDENT THINKING. ORU BOX ENERGY.</span>
       </section>
 
       <section className="work-section" id="work">
@@ -627,7 +655,7 @@ function Index() {
               );
             })}
           </div>
-          <p className="work-footnote">ACTUAL CLIENT SITES. OPEN THE PREVIEW TO STEP INSIDE ↗</p>
+          <p className="work-footnote" data-reveal>ACTUAL CLIENT SITES. OPEN THE PREVIEW TO STEP INSIDE ↗</p>
         </div>
       </section>
 
@@ -715,13 +743,15 @@ function Index() {
               <span><Instagram size={13} /> CLIENT PAGES WE HANDLE</span>
               <p>GOOD PEOPLE.<br />GOOD STORIES.</p>
             </div>
-            {profiles.map((profile) => (
+            {profiles.map((profile, idx) => (
               <a
                 className="profile-card"
                 href={profile.url}
                 target="_blank"
                 rel="noreferrer"
                 key={profile.name}
+                data-reveal
+                data-reveal-delay={String(idx % 4)}
               >
                 <div className="profile-card__top">
                   <span className="profile-card__ig-badge" aria-hidden="true">
@@ -757,6 +787,17 @@ function Index() {
         <div className="section-shell intro-grid" data-reveal>
           <div className="intro-side">
             <p className="eyebrow intro-label"><span className="eyebrow__dot" /> GOOD WORK SHOULD BE HARD TO MISS</p>
+            <div className="brand-lockup brand-lockup--intro" onClick={(e) => e.stopPropagation()}>
+              <img src="/images/oru-box-icon.png" alt="ORU BOX logo" className="brand-lockup__icon" />
+              <div className="brand-lockup__text">
+                <img src="/images/oru-box-wordmark.png" alt="oru box" className="brand-lockup__wordmark" />
+                <span className="brand-lockup__by">
+                  <span>by</span>
+                  <img src="/buildicy-logo.png" alt="BUILDICY" className="brand-lockup__by-logo" />
+                  <strong>BUILDICY</strong>
+                </span>
+              </div>
+            </div>
             <div className="intro-controls" aria-label="Story slide indicator">
               <span>0{introSlide + 1} / 0{introSlides.length} · CLICK OR SWIPE</span>
               <div className="intro-dots">
@@ -901,7 +942,7 @@ function Index() {
             </div>
             <a
               className="button button--black package-custom__cta"
-              href="https://wa.me/919150890205?text=Hi%20BUILDICY%2C%20I%27d%20like%20a%20customised%20package%20quote."
+              href="https://wa.me/919150890205?text=Hi%20ORU%20BOX%20by%20BUILDICY%2C%20I%27d%20like%20a%20customised%20package%20quote."
               target="_blank"
               rel="noreferrer"
             >
@@ -932,9 +973,16 @@ function Index() {
       </section>
 
       <footer className="site-footer">
-        <a className="wordmark wordmark--footer" href="#top" aria-label="BUILDICY, back to top">
-          <img src="/buildicy-logo.png" alt="BUILDICY logo" className="wordmark__logo" />
-          <span>BUILDICY<span className="wordmark__period">.</span></span>
+        <a className="brand-lockup brand-lockup--dark brand-lockup--footer" href="#top" aria-label="ORU BOX by BUILDICY, back to top">
+          <img src="/images/oru-box-icon.png" alt="ORU BOX logo" className="brand-lockup__icon" />
+          <div className="brand-lockup__text">
+            <img src="/images/oru-box-wordmark.png" alt="oru box" className="brand-lockup__wordmark" />
+            <span className="brand-lockup__by">
+              <span>by</span>
+              <img src="/buildicy-logo.png" alt="BUILDICY" className="brand-lockup__by-logo" />
+              <strong>BUILDICY</strong>
+            </span>
+          </div>
         </a>
         <div className="footer-contact">
           <span>WORK WITH US / GET A QUOTE</span>

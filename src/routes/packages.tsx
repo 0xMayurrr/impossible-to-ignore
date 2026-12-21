@@ -4,7 +4,7 @@ import { ArrowUpRight, Check, Phone } from "lucide-react";
 export const Route = createFileRoute("/packages")({
   head: () => ({
     meta: [
-      { title: "Packages — BUILDICY" },
+      { title: "Packages — ORU BOX by BUILDICY" },
       { name: "robots", content: "noindex,nofollow" },
     ],
   }),
@@ -35,7 +35,7 @@ const CLIENT_PACKAGES = [
       "1 website edit / month",
     ],
     quoteUrl:
-      "https://wa.me/919150890205?text=Hi%20BUILDICY%2C%20I%27d%20like%20to%20go%20with%20the%20Starter%20package%20(%E2%82%B917%2C999%20setup%20%2B%20%E2%82%B98%2C999%2Fmo).",
+      "https://wa.me/919150890205?text=Hi%20ORU%20BOX%20by%20BUILDICY%2C%20I%27d%20like%20to%20go%20with%20the%20Starter%20package%20(%E2%82%B917%2C999%20setup%20%2B%20%E2%82%B98%2C999%2Fmo).",
   },
   {
     number: "02",
@@ -61,7 +61,7 @@ const CLIENT_PACKAGES = [
       "2 website edits / month",
     ],
     quoteUrl:
-      "https://wa.me/919150890205?text=Hi%20BUILDICY%2C%20I%27d%20like%20to%20go%20with%20the%20Growth%20package%20(%E2%82%B923%2C999%20setup%20%2B%20%E2%82%B911%2C999%2Fmo).",
+      "https://wa.me/919150890205?text=Hi%20ORU%20BOX%20by%20BUILDICY%2C%20I%27d%20like%20to%20go%20with%20the%20Growth%20package%20(%E2%82%B923%2C999%20setup%20%2B%20%E2%82%B911%2C999%2Fmo).",
   },
   {
     number: "03",
@@ -86,7 +86,7 @@ const CLIENT_PACKAGES = [
       "4 website edits / month",
     ],
     quoteUrl:
-      "https://wa.me/919150890205?text=Hi%20BUILDICY%2C%20I%27d%20like%20to%20go%20with%20the%20Pro%20package%20(%E2%82%B927%2C999%20setup%20%2B%20%E2%82%B913%2C999%2Fmo).",
+      "https://wa.me/919150890205?text=Hi%20ORU%20BOX%20by%20BUILDICY%2C%20I%27d%20like%20to%20go%20with%20the%20Pro%20package%20(%E2%82%B927%2C999%20setup%20%2B%20%E2%82%B913%2C999%2Fmo).",
   },
 ] as const;
 
@@ -111,14 +111,18 @@ function PackagesPage() {
         >
           <a
             href="/"
-            className="wordmark"
-            style={{ color: "var(--ink)" }}
-            aria-label="BUILDICY home"
+            className="brand-lockup"
+            aria-label="ORU BOX by BUILDICY home"
           >
-            <img src="/buildicy-logo.png" alt="BUILDICY logo" className="wordmark__logo" />
-            <span>
-              BUILDICY<span className="wordmark__period">.</span>
-            </span>
+            <img src="/images/oru-box-icon.png" alt="ORU BOX logo" className="brand-lockup__icon" />
+            <div className="brand-lockup__text">
+              <img src="/images/oru-box-wordmark.png" alt="oru box" className="brand-lockup__wordmark" />
+              <span className="brand-lockup__by">
+                <span>by</span>
+                <img src="/buildicy-logo.png" alt="BUILDICY" className="brand-lockup__by-logo" />
+                <strong>BUILDICY</strong>
+              </span>
+            </div>
           </a>
           <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
             <a
@@ -284,7 +288,7 @@ function PackagesPage() {
             </div>
             <a
               className="button button--black package-custom__cta"
-              href="https://wa.me/919150890205?text=Hi%20BUILDICY%2C%20I%27d%20like%20a%20customised%20package%20quote."
+              href="https://wa.me/919150890205?text=Hi%20ORU%20BOX%20by%20BUILDICY%2C%20I%27d%20like%20a%20customised%20package%20quote."
               target="_blank"
               rel="noreferrer"
             >
