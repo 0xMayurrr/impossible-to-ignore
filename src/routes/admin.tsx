@@ -12,6 +12,7 @@ import {
   type AdminProject,
   type AdminReel,
 } from "../lib/admin-store";
+import { supabase } from "../lib/supabase";
 
 export const Route = createFileRoute("/admin")({
   head: () => ({ meta: [{ title: "Admin — BUILDICY" }, { name: "robots", content: "noindex,nofollow" }] }),
@@ -37,30 +38,19 @@ function AdminPage() {
   const [projectForm, setProjectForm] = useState({ name: "", kind: "", url: "", image: "", color: "blue" });
   const [screenshotStatus, setScreenshotStatus] = useState<"idle" | "loading" | "ok" | "err">("idle");
   const [reelForm, setReelForm] = useState({ urlOrId: "", creator: "", title: "", category: "", cover: "", video: "" });
-  const [videoFetching, setVideoFetching] = useState(false);
-  const [videoStatus, setVideoStatus] = useState<"idle" | "ok" | "err">("idle");
+  const [videoStatus, setVideoStatus] = useState<"idle" | "ok" | "err" | "uploading">("idle");
 
-  async function fetchMp4FromInsta(url: string) {
-    if (!url) return;
-    setVideoFetching(true);
-    setVideoStatus("idle");
+  async function handleVideoUpload(file: File) {
+    setVideoStatus("uploading");
     try {
-      const res = await fetch("https://co.wuk.sh/api/json", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ url, vCodec: "h264", vQuality: "720", filenamePattern: "basic", isAudioOnly: false }),
-      });
-      const data = await res.json();
-      if (data.url) {
-        setReelForm((f) => ({ ...f, video: data.url }));
-        setVideoStatus("ok");
-      } else {
-        setVideoStatus("err");
-      }
+      const fileName = `reel-${Date.now()}.mp4`;
+      const { error } = await supabase.storage.from("reels").upload(fileName, file, { upsert: true, contentType: "video/mp4" });
+      if (error) throw error;
+      const { data } = supabase.storage.from("reels").getPublicUrl(fileName);
+      setReelForm((f) => ({ ...f, video: data.publicUrl }));
+      setVideoStatus("ok");
     } catch {
       setVideoStatus("err");
-    } finally {
-      setVideoFetching(false);
     }
   }
 
@@ -241,6 +231,17 @@ function AdminPage() {
                     style={styles.field}
                   />
                 </div>
+                <div style={{ gridColumn: "1 / -1" }}>
+                  <input
+                    placeholder="Custom screenshot image URL (optional override)"
+                    value={projectForm.image}
+                    onChange={(e) => {
+                      setProjectForm((f) => ({ ...f, image: e.target.value }));
+                      setScreenshotStatus(e.target.value ? "loading" : "idle");
+                    }}
+                    style={styles.field}
+                  />
+                </div>
                 <select value={projectForm.color} onChange={(e) => setProjectForm((f) => ({ ...f, color: e.target.value }))} style={styles.field}>
                   {COLOR_OPTIONS.map((c) => <option key={c} value={c}>{c}</option>)}
                 </select>
@@ -270,7 +271,10 @@ function AdminPage() {
               <h3 style={styles.listTitle}>ADDED PROJECTS ({projects.length})</h3>
               {projects.length === 0 && <p style={styles.empty}>No projects added yet. They'll appear on the homepage once added.</p>}
               {projects.map((p) => {
-                const thumbSrc = p.image?.includes("mini.s-shot.ru") ? getScreenshotUrl(p.url) : p.image;
+                const thumbSrc =
+                  !p.image || p.image.includes("mini.s-shot.ru") || p.image.includes("thum.io")
+                    ? getScreenshotUrl(p.url)
+                    : p.image;
                 return (
                   <div key={p.id} style={styles.listItem}>
                     {thumbSrc && <img src={thumbSrc} alt={p.name} style={styles.thumb} onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }} />}
@@ -293,31 +297,28 @@ function AdminPage() {
               <h2 style={styles.formTitle}><Plus size={16} /> ADD NEW REEL</h2>
               <p style={styles.hint}>Paste the full Instagram reel URL or just the reel ID — it auto-extracts.</p>
               <div style={styles.formGrid}>
-                <div style={{ gridColumn: "1 / -1", display: "flex", gap: 10 }}>
+                <div style={{ gridColumn: "1 / -1" }}>
                   <input
                     placeholder="Instagram Reel URL * (https://www.instagram.com/reel/...)"
                     value={reelForm.urlOrId}
-                    onChange={(e) => { setReelForm((f) => ({ ...f, urlOrId: e.target.value, video: "" })); setVideoStatus("idle"); }}
-                    style={{ ...styles.field, flex: 1 }}
+                    onChange={(e) => { setReelForm((f) => ({ ...f, urlOrId: e.target.value })); }}
+                    style={styles.field}
                   />
-                  <button
-                    type="button"
-                    onClick={() => fetchMp4FromInsta(reelForm.urlOrId)}
-                    disabled={!reelForm.urlOrId || videoFetching}
-                    style={{ ...styles.addBtn, whiteSpace: "nowrap", opacity: !reelForm.urlOrId ? 0.5 : 1 }}
-                  >
-                    {videoFetching ? "⏳ CONVERTING..." : "⚡ CONVERT TO MP4"}
-                  </button>
                 </div>
-                {videoStatus === "ok" && reelForm.video && (
-                  <div style={{ gridColumn: "1 / -1" }}>
-                    <p style={{ ...styles.hint, color: "#4ade80" }}>✅ MP4 extracted! Video will play directly inside the site.</p>
-                    <video src={reelForm.video} controls style={{ width: "100%", maxWidth: 220, borderRadius: 10, marginTop: 4 }} />
-                  </div>
-                )}
-                {videoStatus === "err" && (
-                  <p style={{ ...styles.hint, color: "#f72585", gridColumn: "1 / -1" }}>❌ Couldn't convert. Instagram may have blocked it. The reel will use the Instagram embed instead.</p>
-                )}
+                <div style={{ gridColumn: "1 / -1" }}>
+                  <p style={styles.hint}>Upload the MP4 from your device — video will play natively on the site 🎬</p>
+                  <label style={videoStatus === "ok" ? { ...styles.uploadBtn, borderColor: "#4ade80", color: "#4ade80" } : styles.uploadBtn}>
+                    {videoStatus === "uploading" ? "⏳ UPLOADING..." : videoStatus === "ok" ? "✅ VIDEO READY — change file" : "⬆ UPLOAD MP4"}
+                    <input type="file" accept="video/mp4,video/*" style={{ display: "none" }}
+                      onChange={(e) => { const f = e.target.files?.[0]; if (f) handleVideoUpload(f); }} />
+                  </label>
+                  {videoStatus === "ok" && reelForm.video && (
+                    <video src={reelForm.video} controls style={{ width: 200, borderRadius: 10, marginTop: 10, display: "block" }} />
+                  )}
+                  {videoStatus === "err" && (
+                    <p style={{ ...styles.hint, color: "#f72585", marginTop: 6 }}>❌ Upload failed — make sure the "reels" bucket exists in Supabase Storage and is set to Public.</p>
+                  )}
+                </div>
                 <input placeholder="Creator / Client name *" value={reelForm.creator} onChange={(e) => setReelForm((f) => ({ ...f, creator: e.target.value }))} style={styles.field} />
                 <input placeholder="Category (e.g. Fashion boutique)" value={reelForm.category} onChange={(e) => setReelForm((f) => ({ ...f, category: e.target.value }))} style={styles.field} />
                 <input placeholder="Reel title / caption" value={reelForm.title} onChange={(e) => setReelForm((f) => ({ ...f, title: e.target.value }))} style={{ ...styles.field, gridColumn: "1 / -1" }} />
@@ -393,6 +394,7 @@ const styles: Record<string, React.CSSProperties> = {
   formGrid: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 20 },
   field: { background: "#0a0a0a", border: "1px solid #2a2a2a", borderRadius: 8, padding: "11px 14px", color: "#fff", fontSize: 13, outline: "none", width: "100%", boxSizing: "border-box" as const },
   addBtn: { display: "flex", alignItems: "center", gap: 7, background: "#f72585", color: "#fff", border: "none", borderRadius: 8, padding: "11px 22px", fontWeight: 700, fontSize: 12, letterSpacing: 1.5, cursor: "pointer" },
+  uploadBtn: { display: "inline-block", background: "#111", border: "1px dashed #f0e040", color: "#f0e040", borderRadius: 8, padding: "11px 22px", fontWeight: 700, fontSize: 12, letterSpacing: 1.5, cursor: "pointer", marginTop: 8 },
   listSection: { marginTop: 32 },
   listTitle: { fontSize: 11, fontWeight: 700, letterSpacing: 2.5, color: "#555", marginBottom: 16 },
   empty: { color: "#333", fontSize: 13, padding: "24px 0" },

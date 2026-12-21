@@ -6,7 +6,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   Bot,
-  Coffee,
+  Check,
   ExternalLink,
   Globe,
   Instagram,
@@ -28,6 +28,9 @@ const reelOneCover = { url: "/images/reel-01-cover.jpg" };
 const reelTwoCover = { url: "/images/reel-02-cover.jpg" };
 const reelThreeCover = { url: "/images/reel-03-cover.jpg" };
 const reelFiveCover = { url: "/images/reel-05-cover.jpg" };
+const reelSixCover = { url: "/images/reel-06-cover.jpg" };
+const reelSevenCover = { url: "/images/reel-07-cover.jpg" };
+const reelEightCover = { url: "/images/reel-08-cover.jpg" };
 
 const websites = [
   {
@@ -119,6 +122,30 @@ const reels = [
     cover: reelFiveCover.url,
     video: "/videos/reel-05.mp4",
   },
+  {
+    id: "Dg-EizekjpR",
+    creator: "Lotus Hyundai",
+    title: "Hyundai VERNA — Drive the story",
+    category: "Automotive",
+    cover: reelSixCover.url,
+    video: "/videos/reel-06.mp4",
+  },
+  {
+    id: "DgVDCGPt-6o",
+    creator: "The Surprise Makers",
+    title: "Celebrations made unforgettable",
+    category: "Events & Celebrations",
+    cover: reelSevenCover.url,
+    video: "/videos/reel-07.mp4",
+  },
+  {
+    id: "Dg9Q3Dpx87T",
+    creator: "Prolife Fitness",
+    title: "Power, sweat, and momentum",
+    category: "Fitness",
+    cover: reelEightCover.url,
+    video: "/videos/reel-08.mp4",
+  },
 ] as const;
 
 const services = [
@@ -145,6 +172,94 @@ const services = [
     details: "AI agents and intelligent business workflows that take repetitive work off your plate.",
     chips: ["AI AGENTS", "WORKFLOWS", "AUTOMATION"],
     className: "service-card--paper",
+  },
+] as const;
+
+const introSlides = [
+  {
+    line1: "Small scroll.",
+    line2: "Big main-character energy.",
+    body: "We bring sharp creative, digital craft and a healthy dislike of “just another” to the brands we build with.",
+  },
+  {
+    line1: "Zero templates.",
+    line2: "Built to own the feed.",
+    body: "Every website, reel, and campaign is engineered from scratch to stop the thumb and drive real growth.",
+  },
+  {
+    line1: "Fast ships.",
+    line2: "Impossible to ignore.",
+    body: "Strategy, production, and AI automation under one roof—moving at the speed your brand deserves.",
+  },
+] as const;
+
+const packages = [
+  {
+    number: "01",
+    name: "Starter",
+    tagline: "Essential web & social launch for growing brands.",
+    featured: false,
+    setup: [
+      "5-page custom website",
+      "Domain + hosting (Year 1 included)",
+      "FAQ chatbot setup",
+      "Basic Google Business Profile & social setup",
+      "Basic SEO setup (keywords, on-page, speed)",
+    ],
+    monthly: [
+      "4 Reels / month (shoot, edit, post)",
+      "1 Free Reel Views Boost",
+      "Basic local SEO",
+      "Posting & page management",
+      "Basic chatbot maintenance",
+      "1 website edit / month",
+    ],
+    quoteUrl: "https://wa.me/919150890205?text=Hi%20BUILDICY%2C%20I%27d%20like%20a%20quote%20for%20the%20Starter%20package.",
+  },
+  {
+    number: "02",
+    name: "Growth",
+    tagline: "Our most popular full-stack web, reels & ads engine.",
+    featured: true,
+    badge: "MOST POPULAR",
+    setup: [
+      "8-page custom website",
+      "Domain + hosting (Year 1 included)",
+      "WhatsApp chatbot setup",
+      "Full Google Business Profile & social setup",
+      "Standard SEO setup (keywords, on-page, speed)",
+    ],
+    monthly: [
+      "8 Reels / month (shoot, edit, post)",
+      "Boosting & ads management included",
+      "Local SEO + 2 blogs / month",
+      "Posting & page management",
+      "Standard chatbot maintenance",
+      "2 website edits / month",
+    ],
+    quoteUrl: "https://wa.me/919150890205?text=Hi%20BUILDICY%2C%20I%27d%20like%20a%20quote%20for%20the%20Growth%20package.",
+  },
+  {
+    number: "03",
+    name: "Pro",
+    tagline: "Maximum scale, branding kit & aggressive growth.",
+    featured: false,
+    setup: [
+      "12+ page custom website",
+      "Domain + hosting (Year 1 included)",
+      "WhatsApp bot + lead capture setup",
+      "Full Google Business & social + branding kit",
+      "Advanced SEO setup (keywords, on-page, speed)",
+    ],
+    monthly: [
+      "12 Reels / month (shoot, edit, post)",
+      "Boosting & ads management + monthly report",
+      "Full SEO + 4 blogs / month",
+      "Posting & page management",
+      "Advanced chatbot maintenance",
+      "4 website edits / month",
+    ],
+    quoteUrl: "https://wa.me/919150890205?text=Hi%20BUILDICY%2C%20I%27d%20like%20a%20quote%20for%20the%20Pro%20package.",
   },
 ] as const;
 
@@ -200,10 +315,88 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
+function JellyText({ text, highlight = false }: { text: string; highlight?: boolean }) {
+  const [activeKey, setActiveKey] = useState<string | null>(null);
+  const [dragState, setDragState] = useState<{ key: string; dx: number; dy: number } | null>(null);
+  const originRef = useRef<{ x: number; y: number } | null>(null);
+
+  const words = text.split(" ");
+
+  return (
+    <span className={highlight ? "hero-title__accent" : undefined}>
+      {words.map((word, wIdx) => (
+        <span key={`${wIdx}-${word}`}>
+          <span className="jelly-word">
+            {word.split("").map((char, cIdx) => {
+              const key = `${wIdx}-${cIdx}-${char}`;
+              const isDragging = dragState?.key === key;
+              const sx = isDragging ? Math.min(1.65, Math.max(0.7, 1 + Math.abs(dragState.dx) / 42)) : 1;
+              const sy = isDragging ? Math.min(1.65, Math.max(0.65, 1 + Math.abs(dragState.dy) / 42 - Math.abs(dragState.dx) / 140)) : 1;
+              const tx = isDragging ? dragState.dx * 0.35 : 0;
+              const ty = isDragging ? dragState.dy * 0.35 : 0;
+
+              return (
+                <span
+                  key={key}
+                  className={activeKey === key ? "jelly-char jelly-char--boing" : "jelly-char"}
+                  style={
+                    isDragging
+                      ? {
+                          transform: `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px) scale(${sx.toFixed(2)}, ${sy.toFixed(2)})`,
+                          transition: "none",
+                        }
+                      : undefined
+                  }
+                  onPointerEnter={() => {
+                    setActiveKey(null);
+                    requestAnimationFrame(() => setActiveKey(key));
+                  }}
+                  onAnimationEnd={() => {
+                    if (activeKey === key) setActiveKey(null);
+                  }}
+                  onPointerDown={(e) => {
+                    e.currentTarget.setPointerCapture(e.pointerId);
+                    originRef.current = { x: e.clientX, y: e.clientY };
+                    setDragState({ key, dx: 0, dy: 0 });
+                  }}
+                  onPointerMove={(e) => {
+                    if (!originRef.current || dragState?.key !== key) return;
+                    setDragState({
+                      key,
+                      dx: Math.max(-45, Math.min(45, e.clientX - originRef.current.x)),
+                      dy: Math.max(-45, Math.min(45, e.clientY - originRef.current.y)),
+                    });
+                  }}
+                  onPointerUp={() => {
+                    originRef.current = null;
+                    setDragState(null);
+                    setActiveKey(key);
+                  }}
+                  onPointerCancel={() => {
+                    originRef.current = null;
+                    setDragState(null);
+                  }}
+                >
+                  {char}
+                </span>
+              );
+            })}
+          </span>
+          {wIdx < words.length - 1 && <span className="jelly-space">&nbsp;</span>}
+        </span>
+      ))}
+    </span>
+  );
+}
+
 function Index() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [playingReel, setPlayingReel] = useState<string | null>(null);
   const [unmutedReel, setUnmutedReel] = useState<string | null>(null);
+  const [introSlide, setIntroSlide] = useState(0);
+  const [introStretch, setIntroStretch] = useState(0);
+  const introSectionRef = useRef<HTMLElement | null>(null);
+  const introTouchX = useRef<number | null>(null);
   const reelsSectionRef = useRef<HTMLElement | null>(null);
   const [adminProjects, setAdminProjects] = useState<Awaited<ReturnType<typeof getAdminProjects>>>([]);
   const [adminReels, setAdminReels] = useState<Awaited<ReturnType<typeof getAdminReels>>>([]);
@@ -273,6 +466,33 @@ function Index() {
     return () => observer.disconnect();
   }, [adminReels]);
 
+  useEffect(() => {
+    const el = introSectionRef.current;
+    if (!el) return;
+
+    let rafId = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        const rect = el.getBoundingClientRect();
+        const vh = window.innerHeight || 1;
+        const progress = Math.min(1, Math.max(-1, (vh * 0.5 - (rect.top + rect.height * 0.5)) / vh));
+        setIntroStretch(progress);
+      });
+    };
+
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
+
+  const cycleIntroSlide = (dir = 1) => {
+    setIntroSlide((prev) => (prev + dir + introSlides.length) % introSlides.length);
+  };
+
   const closeMenu = () => setMenuOpen(false);
 
   return (
@@ -290,6 +510,7 @@ function Index() {
             aria-label="Main navigation"
           >
             <a href="#services" onClick={closeMenu}>SERVICES</a>
+            <a href="#packages" onClick={closeMenu}>PACKAGES</a>
             <a href="#work" onClick={closeMenu}>WORK</a>
             <a href="#reels" onClick={closeMenu}>REELS</a>
             <a href="#about" onClick={closeMenu}>ABOUT</a>
@@ -312,51 +533,35 @@ function Index() {
       </header>
 
       <section className="hero" id="top" aria-labelledby="hero-title">
+        <video
+          className="hero-bg-video"
+          src="/videos/mixkit-street-with-people-walking-at-dusk-3428-hd-ready.mp4"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+        />
+        <div className="hero-bg-scrim" aria-hidden="true" />
         <div className="hero-center">
           <div className="hero-copy-block">
-            <h1 className="hero-title" id="hero-title">
-              WE MAKE BUSINESSES{" "}
-              <span className="hero-title__pink">IMPOSSIBLE</span>{" "}
-              TO IGNORE<span className="hero-title__dot">.</span>
+            <h1 className="hero-title" id="hero-title" aria-label="We build brands impossible to ignore.">
+              <JellyText text="WE BUILD BRANDS" />
+              <br />
+              <JellyText text="IMPOSSIBLE" highlight /> <JellyText text="TO IGNORE." />
             </h1>
             <p className="hero-sub">
-              Websites, social reels, and brand systems built for businesses that refuse to blend in.
+              Creative digital marketing &amp; technology built to turn attention into growth.
             </p>
-            <div className="hero-bottomline">
-              <a className="button button--black" href="#work">
-                SEE WHAT WE MAKE <ArrowRight size={18} />
+            <div className="hero-actions">
+              <a className="button button--pink" href="#work">
+                SEE OUR WORK <ArrowRight size={18} />
               </a>
-              <a className="hero-secondary-btn" href="#final-cta">
-                START A PROJECT <ArrowUpRight size={16} />
+              <a className="hero-text-cta" href="#packages">
+                VIEW PACKAGES <ArrowUpRight size={16} />
               </a>
             </div>
-          </div>
-
-          <div className="hero-pillars" aria-label="Core studio capabilities">
-            <a className="hero-pillar" href="#services">
-              <div className="hero-pillar__top">
-                <span>01 / WEB &amp; TECH</span>
-                <ArrowUpRight size={15} />
-              </div>
-              <strong>Websites &amp; Custom Builds</strong>
-              <p>Fast, high-converting digital storefronts &amp; web experiences.</p>
-            </a>
-            <a className="hero-pillar" href="#reels">
-              <div className="hero-pillar__top">
-                <span>02 / SOCIAL &amp; REELS</span>
-                <ArrowUpRight size={15} />
-              </div>
-              <strong>Reels &amp; Page Growth</strong>
-              <p>Short-form storytelling that turns scrollers into regulars.</p>
-            </a>
-            <a className="hero-pillar" href="#about">
-              <div className="hero-pillar__top">
-                <span>03 / BRAND SYSTEMS</span>
-                <ArrowUpRight size={15} />
-              </div>
-              <strong>Identity &amp; Strategy</strong>
-              <p>Sharp positioning and visual systems built to stand out.</p>
-            </a>
           </div>
         </div>
         <a className="scroll-cue" href="#about" aria-label="Scroll to learn more">
@@ -364,19 +569,6 @@ function Index() {
         </a>
         <span className="hero-index">INDEPENDENT THINKING. BUILDICY ENERGY.</span>
       </section>
-
-      <div className="ticker" aria-label="Client work focus">
-        <div className="ticker__track">
-          {[0, 1].map((copy) => (
-            <div className="ticker__group" aria-hidden={copy === 1 ? "true" : undefined} key={copy}>
-              <span>SELECTED CLIENT WORK</span><span className="ticker__sep" aria-hidden="true">·</span>
-              <span>WEBSITES</span><span className="ticker__sep" aria-hidden="true">·</span>
-              <span>SOCIAL &amp; REELS</span><span className="ticker__sep" aria-hidden="true">·</span>
-              <span>BRAND SYSTEMS</span><span className="ticker__sep" aria-hidden="true">·</span>
-            </div>
-          ))}
-        </div>
-      </div>
 
       <section className="work-section" id="work">
         <div className="section-shell">
@@ -392,7 +584,10 @@ function Index() {
             {allWebsites.map((site, index) => {
               const displayNumber = String(index + 1).padStart(2, "0");
               const fallbackShot = `https://s0.wp.com/mshots/v1/${encodeURIComponent(site.url)}?w=1280`;
-              const imageSrc = site.image?.includes("mini.s-shot.ru") ? fallbackShot : site.image || fallbackShot;
+              const imageSrc =
+                !site.image || site.image.includes("mini.s-shot.ru") || site.image.includes("thum.io")
+                  ? fallbackShot
+                  : site.image;
               return (
                 <article
                   className="website-card"
@@ -443,7 +638,7 @@ function Index() {
               <p className="eyebrow"><span className="eyebrow__dot eyebrow__dot--ink" /> CLIENT SOCIAL &amp; REELS</p>
               <h2>HIT PLAY.<br /><span>FEEL THE FEED.</span></h2>
             </div>
-            <p className="section-heading__aside">Four real client Reels.<br />All pages handled by us.</p>
+            <p className="section-heading__aside">{allReels.length} real client Reels.<br />All pages handled by us.</p>
           </div>
 
           <div className="reel-grid">
@@ -480,23 +675,26 @@ function Index() {
                         </button>
                         <span className="reel-mark"><Instagram size={15} /> REAL REEL</span>
                       </>
-                    ) : isPlaying || !reel.cover ? (
-                      <iframe
-                        title={`${reel.title} — Instagram Reel`}
-                        src={`https://www.instagram.com/p/${reel.id}/embed/captioned/`}
-                        allow="autoplay; encrypted-media; picture-in-picture; web-share"
-                        allowFullScreen
-                        loading="lazy"
-                        scrolling="no"
-                        style={{ border: 0, display: "block", width: "100%", height: "100%" }}
-                      />
                     ) : (
                       <>
-                        <img src={reel.cover} alt={`${reel.creator} Instagram Reel cover`} loading="lazy" />
-                        <button className="reel-play" type="button" onClick={() => setPlayingReel(reel.id)} aria-label={`Play Instagram Reel: ${reel.title}`}>
-                          <span><Play size={22} fill="currentColor" /></span>
-                        </button>
-                        <span className="reel-mark"><Instagram size={15} /> REAL REEL</span>
+                        {!isPlaying && reel.cover && (
+                          <img src={reel.cover} alt={`${reel.creator} Instagram Reel cover`} loading="lazy" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", zIndex: 1 }} />
+                        )}
+                        <iframe
+                          title={`${reel.title} — Instagram Reel`}
+                          src={`https://www.instagram.com/p/${reel.id}/embed/`}
+                          allow="autoplay; encrypted-media; picture-in-picture; web-share"
+                          allowFullScreen
+                          loading="lazy"
+                          scrolling="no"
+                          style={{ border: 0, display: "block", width: "100%", height: "100%", position: "relative", zIndex: 0 }}
+                        />
+                        {!isPlaying && (
+                          <button className="reel-play" type="button" onClick={() => setPlayingReel(reel.id)} aria-label={`Play Instagram Reel: ${reel.title}`} style={{ zIndex: 2 }}>
+                            <span><Play size={22} fill="currentColor" /></span>
+                          </button>
+                        )}
+                        <span className="reel-mark" style={{ zIndex: 2 }}><Instagram size={15} /> REAL REEL</span>
                       </>
                     )}
                   </div>
@@ -541,14 +739,65 @@ function Index() {
         </div>
       </section>
 
-      <section className="intro-section" id="about">
+      <section
+        className="intro-section"
+        id="about"
+        ref={introSectionRef}
+        onClick={() => cycleIntroSlide(1)}
+        onTouchStart={(e) => {
+          introTouchX.current = e.touches[0]?.clientX ?? null;
+        }}
+        onTouchEnd={(e) => {
+          if (introTouchX.current === null) return;
+          const delta = (e.changedTouches[0]?.clientX ?? introTouchX.current) - introTouchX.current;
+          if (Math.abs(delta) > 36) cycleIntroSlide(delta < 0 ? 1 : -1);
+          introTouchX.current = null;
+        }}
+      >
         <div className="section-shell intro-grid" data-reveal>
-          <p className="eyebrow intro-label"><span className="eyebrow__dot" /> GOOD WORK SHOULD BE HARD TO MISS</p>
+          <div className="intro-side">
+            <p className="eyebrow intro-label"><span className="eyebrow__dot" /> GOOD WORK SHOULD BE HARD TO MISS</p>
+            <div className="intro-controls" aria-label="Story slide indicator">
+              <span>0{introSlide + 1} / 0{introSlides.length} · CLICK OR SWIPE</span>
+              <div className="intro-dots">
+                {introSlides.map((slide, idx) => (
+                  <button
+                    key={slide.line1}
+                    type="button"
+                    aria-label={`Show statement ${idx + 1}`}
+                    className={idx === introSlide ? "intro-dot intro-dot--active" : "intro-dot"}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setIntroSlide(idx);
+                    }}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
           <div className="intro-main">
-            <h2>Small scroll.<br /><span>Big main-character energy.</span></h2>
-            <div className="intro-detail">
-              <p>We bring sharp creative, digital craft and a healthy dislike of “just another” to the brands we build with.</p>
-              <a className="text-link" href="#services">MEET YOUR NEW CREATIVE TEAM <ArrowUpRight size={17} /></a>
+            <div
+              className="intro-stage"
+              key={introSlide}
+              style={{
+                transform: `translateX(${(introStretch * 18).toFixed(1)}px) scaleX(${(1 + Math.abs(introStretch) * 0.035).toFixed(4)})`,
+              }}
+            >
+              <h2>
+                {introSlides[introSlide].line1}
+                <br />
+                <span>{introSlides[introSlide].line2}</span>
+              </h2>
+              <div className="intro-detail">
+                <p>{introSlides[introSlide].body}</p>
+                <a
+                  className="text-link"
+                  href="#services"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  MEET YOUR NEW CREATIVE TEAM <ArrowUpRight size={17} />
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -585,21 +834,79 @@ function Index() {
         </div>
       </section>
 
-      <section className="cafe-section">
-        <div className="section-shell cafe-layout">
-          <div className="cafe-art" aria-hidden="true" data-reveal>
-            <div className="cafe-ring cafe-ring--outer" />
-            <div className="cafe-ring cafe-ring--inner" />
-            <div className="cafe-stamp"><Coffee size={61} strokeWidth={1.4} /><span>BREWED<br />WITH INTENT</span></div>
-            <span className="cafe-star cafe-star--one">✳</span>
-            <span className="cafe-star cafe-star--two">✳</span>
-            <span className="cafe-tape">NO COOKIE-CUTTERS</span>
+      <section className="packages-section" id="packages">
+        <div className="section-shell">
+          <div className="section-heading" data-reveal>
+            <div>
+              <p className="eyebrow"><span className="eyebrow__dot eyebrow__dot--pink" /> WEB &amp; DIGITAL PACKAGES</p>
+              <h2>PICK YOUR<br /><span>GROWTH TIER.</span></h2>
+            </div>
+            <p className="section-heading__aside">Setup + monthly retainer.<br />Custom quotes tailored to your brand.</p>
           </div>
-          <div className="cafe-copy" data-reveal data-reveal-delay="1">
-            <p className="eyebrow"><span className="eyebrow__dot" /> HOSPITALITY HAS OUR HEART</p>
-            <h2>CAFÉ CULTURE.<br /><span>BUILT TO GROW.</span></h2>
-            <p className="cafe-copy__body">We’ve worked with 30+ café businesses—helping good places find their people, show up with personality and make every first impression count.</p>
-            <div className="cafe-stat"><strong>30<span>+</span></strong><span>CAFÉ BUSINESSES<br />AND COUNTING</span></div>
+
+          <div className="package-grid">
+            {packages.map((pkg, index) => (
+              <article
+                className={pkg.featured ? "package-card package-card--featured" : "package-card"}
+                key={pkg.name}
+                data-reveal
+                data-reveal-delay={String(index)}
+              >
+                <div className="package-card__head">
+                  <div className="package-card__topline">
+                    <span>{pkg.number} / PACKAGE</span>
+                    {"badge" in pkg && pkg.badge && <span className="package-badge">{pkg.badge}</span>}
+                  </div>
+                  <h3>{pkg.name}</h3>
+                  <p className="package-card__tagline">{pkg.tagline}</p>
+                </div>
+
+                <div className="package-card__group">
+                  <h4>SETUP &amp; LAUNCH</h4>
+                  <ul>
+                    {pkg.setup.map((item) => (
+                      <li key={item}><Check size={14} strokeWidth={2.5} /> <span>{item}</span></li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="package-card__group">
+                  <h4>MONTHLY RETAINER</h4>
+                  <ul>
+                    {pkg.monthly.map((item) => (
+                      <li key={item}><Check size={14} strokeWidth={2.5} /> <span>{item}</span></li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="package-card__foot">
+                  <a
+                    className={pkg.featured ? "button button--pink package-cta" : "button button--black package-cta"}
+                    href={pkg.quoteUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    GET QUOTE <ArrowUpRight size={17} />
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <div className="package-custom" data-reveal>
+            <div className="package-custom__copy">
+              <span className="package-custom__eyebrow">04 / CUSTOMISED PACKAGE</span>
+              <h3>NEED A CUSTOM SCOPE?</h3>
+              <p>Mix and match website pages, monthly reels, Meta ads, SEO, and AI automation built specifically for your business goals.</p>
+            </div>
+            <a
+              className="button button--black package-custom__cta"
+              href="https://wa.me/919150890205?text=Hi%20BUILDICY%2C%20I%27d%20like%20a%20customised%20package%20quote."
+              target="_blank"
+              rel="noreferrer"
+            >
+              GET CUSTOM QUOTE <ArrowUpRight size={17} />
+            </a>
           </div>
         </div>
       </section>
