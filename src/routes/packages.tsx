@@ -142,12 +142,12 @@ function PackagesPage() {
             className="brand-lockup"
             aria-label="ORU BOX by BUILDICY home"
           >
-            <img src="/images/oru-box-icon.png" alt="ORU BOX logo" className="brand-lockup__icon" decoding="async" fetchPriority="high" />
+            <img src="/images/oru-box-icon.webp" alt="ORU BOX logo" width={155} height={240} className="brand-lockup__icon" decoding="async" fetchPriority="high" />
             <div className="brand-lockup__text">
-              <img src="/images/oru-box-wordmark.png" alt="oru box" className="brand-lockup__wordmark" decoding="async" fetchPriority="high" />
+              <img src="/images/oru-box-wordmark.webp" alt="oru box" width={420} height={126} className="brand-lockup__wordmark" decoding="async" fetchPriority="high" />
               <span className="brand-lockup__by">
                 <span>by</span>
-                <img src="/buildicy-logo.png" alt="BUILDICY" className="brand-lockup__by-logo" decoding="async" />
+                <img src="/images/buildicy-logo.webp" alt="BUILDICY" width={64} height={60} className="brand-lockup__by-logo" decoding="async" />
                 <strong>BUILDICY</strong>
               </span>
             </div>

@@ -1,6 +1,18 @@
 import { useEffect, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { getAdminProjects, getAdminReels } from "../lib/admin-store";
+import type { AdminProject, AdminReel } from "../lib/admin-store";
+
+const SUPABASE_URL = "https://vjoidsvqghfviiqluhcq.supabase.co";
+const SUPABASE_KEY = "sb_publishable_ej0zYqQqayLZA-cKafW2hQ_Wh81NmwT";
+const SITE_URL = "https://portfolio.buildicy.com";
+
+async function fetchPublicTable<T>(table: string): Promise<T[]> {
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/${table}?select=*&order=created_at.asc`, {
+    headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` },
+  });
+  if (!res.ok) return [];
+  return (await res.json()) as T[];
+}
 import {
   CustomCursor,
   CursorAura,
@@ -32,13 +44,13 @@ const vibeStayImage = { url: "/images/vibestayy.webp" };
 const kRamenImage = { url: "/images/k-ramen.webp" };
 const ghostNoodleImage = { url: "/images/ghost-noodle.webp" };
 const dharaniDatesImage = { url: "/images/dharani-dates.webp" };
-const reelOneCover = { url: "/images/reel-01-cover.jpg" };
-const reelTwoCover = { url: "/images/reel-02-cover.jpg" };
-const reelThreeCover = { url: "/images/reel-03-cover.jpg" };
-const reelFiveCover = { url: "/images/reel-05-cover.jpg" };
-const reelSixCover = { url: "/images/reel-06-cover.jpg" };
-const reelSevenCover = { url: "/images/reel-07-cover.jpg" };
-const reelEightCover = { url: "/images/reel-08-cover.jpg" };
+const reelOneCover = { url: "/images/reel-01-cover.webp" };
+const reelTwoCover = { url: "/images/reel-02-cover.webp" };
+const reelThreeCover = { url: "/images/reel-03-cover.webp" };
+const reelFiveCover = { url: "/images/reel-05-cover.webp" };
+const reelSixCover = { url: "/images/reel-06-cover.webp" };
+const reelSevenCover = { url: "/images/reel-07-cover.webp" };
+const reelEightCover = { url: "/images/reel-08-cover.webp" };
 
 const websites = [
   {
@@ -328,7 +340,8 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "ORU BOX by BUILDICY" },
       { property: "og:locale", content: "en_IN" },
-      { property: "og:image", content: "/og-image.png" },
+      { property: "og:url", content: `${SITE_URL}/` },
+      { property: "og:image", content: `${SITE_URL}/og-image.png` },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       {
@@ -345,12 +358,13 @@ export const Route = createFileRoute("/")({
         content:
           "Creative digital marketing, custom websites, Reels production, and AI automation for brands ready to stand out.",
       },
-      { name: "twitter:image", content: "/og-image.png" },
+      { name: "twitter:image", content: `${SITE_URL}/og-image.png` },
       {
         name: "twitter:image:alt",
         content: "ORU BOX by BUILDICY — Make your business impossible to ignore",
       },
     ],
+    links: [{ rel: "canonical", href: `${SITE_URL}/` }],
     scripts: [
       {
         type: "application/ld+json",
@@ -361,11 +375,12 @@ export const Route = createFileRoute("/")({
               "@type": "ProfessionalService",
               name: "ORU BOX by BUILDICY",
               alternateName: "ORU BOX",
+              url: `${SITE_URL}/`,
               description:
                 "Creative digital marketing, web development, Instagram Reels production, SEO, and AI automation agency.",
               telephone: "+91-91508-90205",
-              image: "/og-image.png",
-              logo: "/icon-512.png",
+              image: `${SITE_URL}/og-image.png`,
+              logo: `${SITE_URL}/icon-512.png`,
               sameAs: [
                 "https://www.instagram.com/chiclovefashion_official__clf/",
                 "https://www.instagram.com/lotusgrandprojects/",
@@ -520,12 +535,13 @@ function Index() {
   const introSectionRef = useRef<HTMLElement | null>(null);
   const introTouchX = useRef<number | null>(null);
   const reelsSectionRef = useRef<HTMLElement | null>(null);
-  const [adminProjects, setAdminProjects] = useState<Awaited<ReturnType<typeof getAdminProjects>>>([]);
-  const [adminReels, setAdminReels] = useState<Awaited<ReturnType<typeof getAdminReels>>>([]);
+  const [adminProjects, setAdminProjects] = useState<AdminProject[]>([]);
+  const [adminReels, setAdminReels] = useState<AdminReel[]>([]);
 
+  // Lightweight REST fetch avoids pulling ~57 KiB of @supabase/supabase-js into the public home bundle
   useEffect(() => {
-    getAdminProjects().then(setAdminProjects).catch(() => {});
-    getAdminReels().then(setAdminReels).catch(() => {});
+    fetchPublicTable<AdminProject>("admin_projects").then(setAdminProjects).catch(() => {});
+    fetchPublicTable<AdminReel>("admin_reels").then(setAdminReels).catch(() => {});
   }, []);
 
   const allWebsites = [
@@ -592,17 +608,35 @@ function Index() {
     };
   }, [adminProjects, adminReels]);
 
-  // Auto-pause hero video when scrolled offscreen so the GPU stays cool
+  // Defer hero background video stream until after paint (and respect Data Saver / reduced motion)
   useEffect(() => {
     const hero = heroSectionRef.current;
     const video = heroVideoRef.current;
     if (!hero || !video || typeof IntersectionObserver === "undefined") return;
+
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (conn?.saveData || reduce) return;
+
+    const ensureHeroVideo = () => {
+      const deferred = video.dataset["src"];
+      if (deferred && !video.src) {
+        video.src = deferred;
+        video.load();
+      }
+    };
+
+    const startTimer = window.setTimeout(() => {
+      ensureHeroVideo();
+      video.play().catch(() => {});
+    }, 350);
 
     const observer = new IntersectionObserver(
       (entries) => {
         const entry = entries[0];
         if (!entry) return;
         if (entry.isIntersecting) {
+          ensureHeroVideo();
           video.play().catch(() => {});
         } else {
           video.pause();
@@ -611,7 +645,10 @@ function Index() {
       { threshold: 0.05 },
     );
     observer.observe(hero);
-    return () => observer.disconnect();
+    return () => {
+      window.clearTimeout(startTimer);
+      observer.disconnect();
+    };
   }, []);
 
   // Lazy-load reel videos only when approaching viewport, and play/pause automatically
@@ -732,12 +769,12 @@ function Index() {
       <header className={scrolled ? "site-header site-header--scrolled" : "site-header"}>
         <div className="site-header__inner">
           <a className="brand-lockup" href="#top" aria-label="ORU BOX by BUILDICY, back to top">
-            <img src="/images/oru-box-icon.png" alt="ORU BOX logo" className="brand-lockup__icon" decoding="async" fetchPriority="high" />
+            <img src="/images/oru-box-icon.webp" alt="ORU BOX logo" width={155} height={240} className="brand-lockup__icon" decoding="async" fetchPriority="high" />
             <div className="brand-lockup__text">
-              <img src="/images/oru-box-wordmark.png" alt="oru box" className="brand-lockup__wordmark" decoding="async" fetchPriority="high" />
+              <img src="/images/oru-box-wordmark.webp" alt="oru box" width={420} height={126} className="brand-lockup__wordmark" decoding="async" fetchPriority="high" />
               <span className="brand-lockup__by">
                 <span>by</span>
-                <img src="/buildicy-logo.png" alt="BUILDICY" className="brand-lockup__by-logo" decoding="async" />
+                <img src="/images/buildicy-logo.webp" alt="BUILDICY" width={64} height={60} className="brand-lockup__by-logo" decoding="async" />
                 <strong>BUILDICY</strong>
               </span>
             </div>
@@ -775,12 +812,12 @@ function Index() {
         <video
           ref={heroVideoRef}
           className="hero-bg-video"
-          src="/videos/mixkit-street-with-people-walking-at-dusk-3428-hd-ready.mp4"
-          autoPlay
+          data-src="/videos/hero-bg-opt.mp4"
+          poster="/images/hero-poster.webp"
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="none"
           aria-hidden="true"
         />
         <div className="hero-bg-scrim" aria-hidden="true" />
@@ -832,7 +869,7 @@ function Index() {
           <div className="website-grid">
             {allWebsites.map((site, index) => {
               const displayNumber = String(index + 1).padStart(2, "0");
-              const fallbackShot = `https://s0.wp.com/mshots/v1/${encodeURIComponent(site.url)}?w=1280`;
+              const fallbackShot = `https://s0.wp.com/mshots/v1/${encodeURIComponent(site.url)}?w=780`;
               const imageSrc =
                 !site.image || site.image.includes("mini.s-shot.ru") || site.image.includes("thum.io")
                   ? fallbackShot
@@ -849,6 +886,8 @@ function Index() {
                       <img
                         src={imageSrc}
                         alt={site.alt}
+                        width={780}
+                        height={487}
                         loading="lazy"
                         decoding="async"
                         onError={(e) => {
@@ -872,8 +911,8 @@ function Index() {
                       <h3>{site.name}</h3>
                     </div>
                     <span className="website-card__kind">{site.kind}</span>
-                    <a className="live-link" href={site.url} target="_blank" rel="noreferrer" data-cursor="VISIT">
-                      LIVE WEBSITE <ArrowUpRight size={16} />
+                    <a className="live-link" href={site.url} target="_blank" rel="noreferrer" aria-label={`Open ${site.name} live website`} data-cursor="VISIT">
+                      LIVE WEBSITE <span className="sr-only">— {site.name}</span> <ArrowUpRight size={16} />
                     </a>
                   </div>
                 </article>
@@ -924,7 +963,9 @@ function Index() {
                             if (!isUnmuted) setUnmutedReel(reel.id);
                             else setUnmutedReel(null);
                           }}
-                        />
+                        >
+                          <track kind="captions" src="/captions/reel.vtt" srcLang="en" label="English" />
+                        </video>
                         <button
                           className={isUnmuted ? "reel-sound reel-sound--active" : "reel-sound"}
                           type="button"
@@ -1033,12 +1074,12 @@ function Index() {
           <div className="intro-side" data-reveal="left">
             <p className="eyebrow intro-label"><span className="eyebrow__dot" /> GOOD WORK SHOULD BE HARD TO MISS</p>
             <div className="brand-lockup brand-lockup--intro" onClick={(e) => e.stopPropagation()}>
-              <img src="/images/oru-box-icon.png" alt="ORU BOX logo" className="brand-lockup__icon" />
+              <img src="/images/oru-box-icon.webp" alt="ORU BOX logo" width={155} height={240} className="brand-lockup__icon" loading="lazy" decoding="async" />
               <div className="brand-lockup__text">
-                <img src="/images/oru-box-wordmark.png" alt="oru box" className="brand-lockup__wordmark" />
+                <img src="/images/oru-box-wordmark.webp" alt="oru box" width={420} height={126} className="brand-lockup__wordmark" loading="lazy" decoding="async" />
                 <span className="brand-lockup__by">
                   <span>by</span>
-                  <img src="/buildicy-logo.png" alt="BUILDICY" className="brand-lockup__by-logo" />
+                  <img src="/images/buildicy-logo.webp" alt="BUILDICY" width={64} height={60} className="brand-lockup__by-logo" loading="lazy" decoding="async" />
                   <strong>BUILDICY</strong>
                 </span>
               </div>
@@ -1224,12 +1265,12 @@ function Index() {
 
       <footer className="site-footer">
         <a className="brand-lockup brand-lockup--dark brand-lockup--footer" href="#top" aria-label="ORU BOX by BUILDICY, back to top">
-          <img src="/images/oru-box-icon.png" alt="ORU BOX logo" className="brand-lockup__icon" />
+          <img src="/images/oru-box-icon.webp" alt="ORU BOX logo" width={155} height={240} className="brand-lockup__icon" loading="lazy" decoding="async" />
           <div className="brand-lockup__text">
-            <img src="/images/oru-box-wordmark.png" alt="oru box" className="brand-lockup__wordmark" />
+            <img src="/images/oru-box-wordmark.webp" alt="oru box" width={420} height={126} className="brand-lockup__wordmark" loading="lazy" decoding="async" />
             <span className="brand-lockup__by">
               <span>by</span>
-              <img src="/buildicy-logo.png" alt="BUILDICY" className="brand-lockup__by-logo" />
+              <img src="/images/buildicy-logo.webp" alt="BUILDICY" width={64} height={60} className="brand-lockup__by-logo" loading="lazy" decoding="async" />
               <strong>BUILDICY</strong>
             </span>
           </div>
