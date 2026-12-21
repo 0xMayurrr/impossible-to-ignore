@@ -310,6 +310,95 @@ const profiles = [
   },
 ] as const;
 
+const SEO_KEYWORDS = [
+  "ORU BOX",
+  "ORU BOX by BUILDICY",
+  "BUILDICY",
+  "creative digital marketing agency",
+  "digital marketing agency India",
+  "web development agency",
+  "custom website design",
+  "e-commerce website development",
+  "React web development",
+  "high-converting landing pages",
+  "Instagram Reels production",
+  "viral Reels agency",
+  "social media marketing agency",
+  "social media management",
+  "Meta Ads agency",
+  "Facebook and Instagram Ads",
+  "performance marketing",
+  "lead generation agency",
+  "SEO agency India",
+  "local SEO services",
+  "technical SEO optimization",
+  "Google Business Profile optimization",
+  "AI automation agency",
+  "AI agents for business",
+  "WhatsApp chatbot setup",
+  "FAQ chatbot automation",
+  "intelligent business workflows",
+  "branding and creative direction",
+  "restaurant website design",
+  "fashion e-commerce agency",
+  "real estate digital marketing",
+  "hospitality marketing",
+  "fitness brand marketing",
+  "content creation agency",
+].join(", ");
+
+const faqs = [
+  {
+    q: "What services does ORU BOX by BUILDICY offer?",
+    a: "We combine three growth engines under one roof: digital marketing (Meta Ads, social media management, Instagram Reels shoot/edit/post, and local SEO), custom web development (fast business websites, e-commerce storefronts, and conversion-focused landing pages), and AI automation (WhatsApp chatbots, FAQ bots, lead capture, and intelligent business workflows).",
+  },
+  {
+    q: "How much does a custom website or digital marketing package cost?",
+    a: "We offer three flexible tiers — Starter (5-page custom website, FAQ chatbot, basic SEO, and 4 Reels/month), Growth (8-page website, WhatsApp chatbot, ads management, local SEO + blogs, and 8 Reels/month), and Pro (12+ page website, lead-capture bot, branding kit, full SEO, and 12 Reels/month) — plus custom scopes tailored to your goals. Call or WhatsApp +91 91508 90205 for a quote.",
+  },
+  {
+    q: "Do you handle Instagram Reels shooting, editing, posting, and Meta Ads?",
+    a: "Yes. Every monthly retainer covers end-to-end social media production — concept planning, shooting, high-retention editing, posting, page management, and boosting or Meta Ads campaigns designed to turn views into qualified leads and store visits.",
+  },
+  {
+    q: "How can AI automation and WhatsApp chatbots help my business?",
+    a: "Our AI agents and WhatsApp chatbots answer customer questions 24/7, qualify leads instantly, capture enquiries directly from Instagram or your website, and automate repetitive follow-ups so your team spends less time replying manually and closes more sales.",
+  },
+  {
+    q: "Are your websites mobile-friendly, fast, and SEO-optimized?",
+    a: "Every website we build is custom-coded with zero templates, mobile-first responsive layouts, compressed WebP media, clean semantic HTML, structured JSON-LD schema, on-page keyword targeting, and technical speed optimization to help your brand rank organically on Google.",
+  },
+  {
+    q: "Which industries and businesses do you work with?",
+    a: "Our live client portfolio spans fashion and e-commerce, confectionery manufacturing, travel and hospitality, restaurants and nightlife, food brands, real estate and construction, education, automotive, events, and fitness studios across India and beyond.",
+  },
+] as const;
+
+const capabilities = [
+  "META & INSTAGRAM ADS",
+  "REELS PRODUCTION",
+  "SOCIAL MEDIA MANAGEMENT",
+  "CUSTOM WEBSITES",
+  "E-COMMERCE STORES",
+  "TECHNICAL & LOCAL SEO",
+  "GOOGLE BUSINESS PROFILE",
+  "WHATSAPP CHATBOTS",
+  "AI AGENTS & WORKFLOWS",
+  "BRANDING & DESIGN",
+] as const;
+
+const industries = [
+  "Fashion & E-Commerce",
+  "Restaurants & Nightlife",
+  "Travel & Hospitality",
+  "Construction & Real Estate",
+  "Manufacturing & FMCG",
+  "Automotive",
+  "Education",
+  "Events & Celebrations",
+  "Fitness & Wellness",
+] as const;
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -317,31 +406,36 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "ORU BOX by BUILDICY helps brands grow with creative digital marketing, Meta Ads, high-converting websites, e-commerce, viral Reels, and AI automation.",
+          "ORU BOX by BUILDICY is a creative digital marketing, web development & AI automation agency helping brands rank on Google and grow with Meta Ads, Reels & chatbots.",
       },
-      {
-        name: "keywords",
-        content:
-          "ORU BOX, BUILDICY, digital marketing agency, web development, AI automation, Meta ads, Instagram reels, branding, SEO, e-commerce websites, creative agency India",
-      },
+      { name: "keywords", content: SEO_KEYWORDS },
+      { name: "author", content: "ORU BOX by BUILDICY" },
+      { name: "publisher", content: "BUILDICY" },
+      { name: "category", content: "Digital Marketing, Web Development & AI Automation" },
+      { name: "coverage", content: "India, Worldwide" },
+      { name: "distribution", content: "global" },
+      { name: "rating", content: "general" },
+      { name: "geo.region", content: "IN" },
       {
         name: "robots",
         content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
       },
       {
         property: "og:title",
-        content: "ORU BOX by BUILDICY — Creative Marketing · Web · AI Automation",
+        content: "ORU BOX by BUILDICY — Creative Marketing, Web Development & AI Automation",
       },
       {
         property: "og:description",
         content:
-          "Make your business impossible to ignore. Creative digital marketing, standout websites, viral Reels, and AI automation built for real growth.",
+          "Make your business impossible to ignore. High-converting websites, viral Instagram Reels, Meta Ads, local SEO, and AI chatbots built for real growth.",
       },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "ORU BOX by BUILDICY" },
       { property: "og:locale", content: "en_IN" },
       { property: "og:url", content: `${SITE_URL}/` },
       { property: "og:image", content: `${SITE_URL}/og-image.png` },
+      { property: "og:image:secure_url", content: `${SITE_URL}/og-image.png` },
+      { property: "og:image:type", content: "image/png" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       {
@@ -356,7 +450,7 @@ export const Route = createFileRoute("/")({
       {
         name: "twitter:description",
         content:
-          "Creative digital marketing, custom websites, Reels production, and AI automation for brands ready to stand out.",
+          "Creative digital marketing, custom websites, Reels production, SEO, and AI automation for brands ready to stand out.",
       },
       { name: "twitter:image", content: `${SITE_URL}/og-image.png` },
       {
@@ -364,7 +458,12 @@ export const Route = createFileRoute("/")({
         content: "ORU BOX by BUILDICY — Make your business impossible to ignore",
       },
     ],
-    links: [{ rel: "canonical", href: `${SITE_URL}/` }],
+    links: [
+      { rel: "canonical", href: `${SITE_URL}/` },
+      { rel: "alternate", hrefLang: "en-IN", href: `${SITE_URL}/` },
+      { rel: "alternate", hrefLang: "en", href: `${SITE_URL}/` },
+      { rel: "alternate", hrefLang: "x-default", href: `${SITE_URL}/` },
+    ],
     scripts: [
       {
         type: "application/ld+json",
@@ -372,52 +471,106 @@ export const Route = createFileRoute("/")({
           "@context": "https://schema.org",
           "@graph": [
             {
-              "@type": "ProfessionalService",
+              "@type": ["Organization", "ProfessionalService"],
+              "@id": `${SITE_URL}/#organization`,
               name: "ORU BOX by BUILDICY",
-              alternateName: "ORU BOX",
+              alternateName: ["ORU BOX", "BUILDICY"],
               url: `${SITE_URL}/`,
               description:
-                "Creative digital marketing, web development, Instagram Reels production, SEO, and AI automation agency.",
+                "Creative digital marketing, Meta Ads, Instagram Reels production, custom web development, e-commerce, SEO, and AI automation agency.",
               telephone: "+91-91508-90205",
               image: `${SITE_URL}/og-image.png`,
               logo: `${SITE_URL}/icon-512.png`,
+              contactPoint: {
+                "@type": "ContactPoint",
+                telephone: "+91-91508-90205",
+                contactType: "sales",
+                areaServed: "IN",
+                availableLanguage: ["English", "Tamil", "Hindi"],
+              },
               sameAs: [
                 "https://www.instagram.com/chiclovefashion_official__clf/",
                 "https://www.instagram.com/lotusgrandprojects/",
                 "https://www.instagram.com/brindhavan_vidhyalaya/",
                 "https://www.instagram.com/ajmall_official/",
               ],
-              areaServed: "IN",
+              areaServed: [
+                { "@type": "Country", name: "India" },
+                { "@type": "Place", name: "Worldwide" },
+              ],
+              knowsAbout: [
+                "Digital Marketing",
+                "Meta Ads",
+                "Instagram Reels Production",
+                "Social Media Management",
+                "Web Development",
+                "E-Commerce Websites",
+                "Search Engine Optimization",
+                "Local SEO",
+                "Google Business Profile Optimization",
+                "AI Automation",
+                "WhatsApp Chatbots",
+                "AI Agents",
+                "Lead Generation",
+                "Brand Strategy",
+              ],
               priceRange: "₹₹",
               hasOfferCatalog: {
                 "@type": "OfferCatalog",
-                name: "Digital Marketing, Web & AI Automation Services",
+                name: "Digital Marketing, Web Development & AI Automation Services",
                 itemListElement: [
                   {
                     "@type": "Offer",
                     itemOffered: {
                       "@type": "Service",
-                      name: "Digital Marketing & Reels",
+                      name: "Digital Marketing & Performance Campaigns",
                       description:
-                        "Meta Ads, social media management, Reels shoot/edit/post, and creative campaigns.",
+                        "Meta Ads, Facebook & Instagram campaigns, boosting, audience targeting, and measurable lead generation.",
                     },
                   },
                   {
                     "@type": "Offer",
                     itemOffered: {
                       "@type": "Service",
-                      name: "Web Development",
+                      name: "Instagram Reels Production & Social Media Management",
                       description:
-                        "Custom business websites, e-commerce experiences, SEO setup, and conversion-focused design.",
+                        "End-to-end Reels shooting, high-retention editing, copywriting, scheduling, and full page management.",
                     },
                   },
                   {
                     "@type": "Offer",
                     itemOffered: {
                       "@type": "Service",
-                      name: "AI & Automation",
+                      name: "Custom Web Development & E-Commerce",
                       description:
-                        "WhatsApp & FAQ chatbots, AI agents, lead capture, and intelligent business workflows.",
+                        "Mobile-first custom business websites, fast e-commerce stores, and conversion-focused landing pages.",
+                    },
+                  },
+                  {
+                    "@type": "Offer",
+                    itemOffered: {
+                      "@type": "Service",
+                      name: "Technical & Local SEO",
+                      description:
+                        "On-page keywords, Core Web Vitals speed optimization, Google Business Profile setup, schema markup, and blog content.",
+                    },
+                  },
+                  {
+                    "@type": "Offer",
+                    itemOffered: {
+                      "@type": "Service",
+                      name: "AI Automation & WhatsApp Chatbots",
+                      description:
+                        "24/7 FAQ bots, WhatsApp lead-capture chatbots, AI agents, and intelligent business workflows.",
+                    },
+                  },
+                  {
+                    "@type": "Offer",
+                    itemOffered: {
+                      "@type": "Service",
+                      name: "Branding & Creative Direction",
+                      description:
+                        "Visual identity kits, bold editorial design systems, and campaign creative crafted to stop the scroll.",
                     },
                   },
                 ],
@@ -425,9 +578,61 @@ export const Route = createFileRoute("/")({
             },
             {
               "@type": "WebSite",
+              "@id": `${SITE_URL}/#website`,
+              url: `${SITE_URL}/`,
               name: "ORU BOX by BUILDICY",
               description: "Creative Marketing · Web · AI Automation",
-              inLanguage: "en",
+              inLanguage: "en-IN",
+              publisher: { "@id": `${SITE_URL}/#organization` },
+            },
+            {
+              "@type": "WebPage",
+              "@id": `${SITE_URL}/#webpage`,
+              url: `${SITE_URL}/`,
+              name: "ORU BOX by BUILDICY — Creative Marketing · Web · AI Automation",
+              description:
+                "Creative digital marketing, custom websites, e-commerce, Instagram Reels, SEO, and AI automation built to turn attention into growth.",
+              isPartOf: { "@id": `${SITE_URL}/#website` },
+              about: { "@id": `${SITE_URL}/#organization` },
+              primaryImageOfPage: {
+                "@type": "ImageObject",
+                url: `${SITE_URL}/og-image.png`,
+                width: 1200,
+                height: 630,
+              },
+              inLanguage: "en-IN",
+            },
+            {
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+                { "@type": "ListItem", position: 2, name: "Client Work", item: `${SITE_URL}/#work` },
+                { "@type": "ListItem", position: 3, name: "Reels", item: `${SITE_URL}/#reels` },
+                { "@type": "ListItem", position: 4, name: "Services", item: `${SITE_URL}/#services` },
+                { "@type": "ListItem", position: 5, name: "Packages", item: `${SITE_URL}/#packages` },
+                { "@type": "ListItem", position: 6, name: "FAQ", item: `${SITE_URL}/#faq` },
+              ],
+            },
+            {
+              "@type": "ItemList",
+              name: "Live Client Websites Built by ORU BOX by BUILDICY",
+              itemListElement: websites.map((site, idx) => ({
+                "@type": "ListItem",
+                position: idx + 1,
+                name: `${site.name} — ${site.kind}`,
+                url: site.url,
+              })),
+            },
+            {
+              "@type": "FAQPage",
+              mainEntity: faqs.map((item) => ({
+                "@type": "Question",
+                name: item.q,
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: item.a,
+                },
+              })),
             },
           ],
         }),
@@ -511,7 +716,7 @@ function JellyText({ text, highlight = false }: { text: string; highlight?: bool
   );
 }
 
-const SECTION_IDS = ["top", "work", "reels", "about", "services", "packages", "final-cta"] as const;
+const SECTION_IDS = ["top", "work", "reels", "about", "services", "packages", "faq", "final-cta"] as const;
 
 const RAIL_ITEMS = [
   { id: "top", label: "TOP" },
@@ -520,6 +725,7 @@ const RAIL_ITEMS = [
   { id: "about", label: "ABOUT" },
   { id: "services", label: "SERVICES" },
   { id: "packages", label: "PACKAGES" },
+  { id: "faq", label: "FAQ" },
   { id: "final-cta", label: "CONTACT" },
 ] as const;
 
@@ -1232,6 +1438,59 @@ function Index() {
                 GET CUSTOM QUOTE <ArrowUpRight size={17} />
               </a>
             </MagneticWrap>
+          </div>
+        </div>
+      </section>
+
+      <section className="faq-section" id="faq" aria-labelledby="faq-heading">
+        <div className="section-shell">
+          <div className="section-heading">
+            <div data-reveal="left">
+              <p className="eyebrow"><span className="eyebrow__dot eyebrow__dot--pink" /> FREQUENTLY ASKED</p>
+              <h2 id="faq-heading">CLEAR ANSWERS.<br /><span>REAL GROWTH.</span></h2>
+            </div>
+            <p className="section-heading__aside" data-reveal="right">
+              Digital marketing, web builds,<br />SEO &amp; AI automation explained.
+            </p>
+          </div>
+
+          <div className="faq-layout">
+            <div className="faq-list">
+              {faqs.map((item, idx) => (
+                <details
+                  className="faq-item"
+                  key={item.q}
+                  open={idx === 0}
+                  data-reveal="scale"
+                  data-reveal-delay={String(idx % 4)}
+                >
+                  <summary className="faq-item__q">
+                    <span>{item.q}</span>
+                    <span className="faq-item__plus" aria-hidden="true">+</span>
+                  </summary>
+                  <p className="faq-item__a">{item.a}</p>
+                </details>
+              ))}
+            </div>
+
+            <aside className="seo-meta-panel" data-reveal="right">
+              <div className="seo-meta-panel__block">
+                <h3>CORE CAPABILITIES</h3>
+                <div className="seo-chips">
+                  {capabilities.map((cap) => (
+                    <span key={cap}>{cap}</span>
+                  ))}
+                </div>
+              </div>
+              <div className="seo-meta-panel__block">
+                <h3>INDUSTRIES WE GROW</h3>
+                <ul className="seo-industries">
+                  {industries.map((ind) => (
+                    <li key={ind}>{ind}</li>
+                  ))}
+                </ul>
+              </div>
+            </aside>
           </div>
         </div>
       </section>
