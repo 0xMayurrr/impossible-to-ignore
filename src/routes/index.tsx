@@ -8,7 +8,6 @@ import {
   MagneticWrap,
   ScrollRail,
   TiltCard,
-  VelocityMarquee,
   useScrollPhysics,
 } from "../components/MotionEffects";
 import {
@@ -509,24 +508,6 @@ const RAIL_ITEMS = [
   { id: "final-cta", label: "CONTACT" },
 ] as const;
 
-const HERO_MARQUEE = [
-  "BRAND STRATEGY",
-  "WEB DEVELOPMENT",
-  "META ADS",
-  "VIRAL REELS",
-  "AI AUTOMATION",
-  "IMPOSSIBLE TO IGNORE",
-] as const;
-
-const MID_MARQUEE = [
-  "ZERO TEMPLATES",
-  "BUILT TO CONVERT",
-  "SCROLL STOPPING",
-  "ORU BOX BY BUILDICY",
-  "FAST SHIPS",
-  "MAIN CHARACTER ENERGY",
-] as const;
-
 function Index() {
   const [menuOpen, setMenuOpen] = useState(false);
   const { scrolled, activeSection } = useScrollPhysics(SECTION_IDS);
@@ -809,8 +790,6 @@ function Index() {
         <span className="hero-index">INDEPENDENT THINKING. ORU BOX ENERGY.</span>
       </section>
 
-      <VelocityMarquee items={HERO_MARQUEE} variant="acid" />
-
       <section className="work-section" id="work">
         <div className="section-shell">
           <div className="section-heading work-heading">
@@ -1002,8 +981,6 @@ function Index() {
           </div>
         </div>
       </section>
-
-      <VelocityMarquee items={MID_MARQUEE} variant="amber" reverse />
 
       <section
         className="intro-section"
