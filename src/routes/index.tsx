@@ -524,8 +524,8 @@ function Index() {
   const [adminReels, setAdminReels] = useState<Awaited<ReturnType<typeof getAdminReels>>>([]);
 
   useEffect(() => {
-    getAdminProjects().then(setAdminProjects);
-    getAdminReels().then(setAdminReels);
+    getAdminProjects().then(setAdminProjects).catch(() => {});
+    getAdminReels().then(setAdminReels).catch(() => {});
   }, []);
 
   const allWebsites = [
@@ -539,7 +539,21 @@ function Index() {
   ];
 
   useEffect(() => {
-    const targets = document.querySelectorAll<HTMLElement>('[data-reveal]:not([data-revealed="true"])');
+    const getUnrevealed = () =>
+      document.querySelectorAll<HTMLElement>('[data-reveal]:not([data-revealed="true"])');
+
+    const revealInView = () => {
+      const vh = window.innerHeight || 900;
+      getUnrevealed().forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        // Reveal anything intersecting or already scrolled above the fold
+        if (rect.top < vh + 120) {
+          el.setAttribute("data-revealed", "true");
+        }
+      });
+    };
+
+    const targets = getUnrevealed();
     if (!targets.length) return;
 
     if (typeof IntersectionObserver === "undefined") {
@@ -550,17 +564,32 @@ function Index() {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
+          if (entry.isIntersecting || entry.boundingClientRect.top < (window.innerHeight || 900)) {
             entry.target.setAttribute("data-revealed", "true");
             observer.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.02, rootMargin: "0px 0px 60px 0px" },
+      { threshold: 0.01, rootMargin: "120px 0px 140px 0px" },
     );
 
     targets.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+
+    // Immediate check + passive scroll fallback so anchor jumps & fast scrolls never leave sections blank
+    const rafId = requestAnimationFrame(revealInView);
+    window.addEventListener("scroll", revealInView, { passive: true });
+    window.addEventListener("resize", revealInView, { passive: true });
+
+    // Safety fallback: ensure all cards are revealed even if an observer tick is throttled
+    const safetyTimer = window.setTimeout(revealInView, 600);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.clearTimeout(safetyTimer);
+      window.removeEventListener("scroll", revealInView);
+      window.removeEventListener("resize", revealInView);
+      observer.disconnect();
+    };
   }, [adminProjects, adminReels]);
 
   // Auto-pause hero video when scrolled offscreen so the GPU stays cool

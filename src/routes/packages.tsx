@@ -94,6 +94,14 @@ const CLIENT_PACKAGES = [
 
 function PackagesPage() {
   useEffect(() => {
+    const revealAllInView = () => {
+      const vh = window.innerHeight || 900;
+      document.querySelectorAll<HTMLElement>('[data-reveal]:not([data-revealed="true"])').forEach((el) => {
+        if (el.getBoundingClientRect().top < vh + 120) {
+          el.setAttribute("data-revealed", "true");
+        }
+      });
+    };
     const targets = document.querySelectorAll<HTMLElement>("[data-reveal]");
     if (!targets.length) return;
     if (typeof IntersectionObserver === "undefined") {
@@ -103,16 +111,24 @@ function PackagesPage() {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
+          if (entry.isIntersecting || entry.boundingClientRect.top < (window.innerHeight || 900)) {
             entry.target.setAttribute("data-revealed", "true");
             observer.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.05 },
+      { threshold: 0.01, rootMargin: "120px 0px 140px 0px" },
     );
     targets.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    const rafId = requestAnimationFrame(revealAllInView);
+    window.addEventListener("scroll", revealAllInView, { passive: true });
+    const safetyTimer = window.setTimeout(revealAllInView, 500);
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.clearTimeout(safetyTimer);
+      window.removeEventListener("scroll", revealAllInView);
+      observer.disconnect();
+    };
   }, []);
 
   return (
