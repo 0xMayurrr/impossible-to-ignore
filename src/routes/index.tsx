@@ -2,7 +2,16 @@ import { useEffect, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { getAdminProjects, getAdminReels } from "../lib/admin-store";
 import {
-  ArrowDown,
+  CustomCursor,
+  CursorAura,
+  GrainOverlay,
+  MagneticWrap,
+  ScrollRail,
+  TiltCard,
+  VelocityMarquee,
+  useScrollPhysics,
+} from "../components/MotionEffects";
+import {
   ArrowRight,
   ArrowUpRight,
   Bot,
@@ -18,12 +27,12 @@ import {
   VolumeX,
   X,
 } from "lucide-react";
-const kindredDropImage = { url: "/images/kindred-drop.png" };
-const rsTechnologiesImage = { url: "/images/rs-technologies.png" };
-const vibeStayImage = { url: "/images/vibestayy.png" };
-const kRamenImage = { url: "/images/k-ramen.png" };
-const ghostNoodleImage = { url: "/images/ghost-noodle.png" };
-const dharaniDatesImage = { url: "/images/dharani-dates.png" };
+const kindredDropImage = { url: "/images/kindred-drop.webp" };
+const rsTechnologiesImage = { url: "/images/rs-technologies.webp" };
+const vibeStayImage = { url: "/images/vibestayy.webp" };
+const kRamenImage = { url: "/images/k-ramen.webp" };
+const ghostNoodleImage = { url: "/images/ghost-noodle.webp" };
+const dharaniDatesImage = { url: "/images/dharani-dates.webp" };
 const reelOneCover = { url: "/images/reel-01-cover.jpg" };
 const reelTwoCover = { url: "/images/reel-02-cover.jpg" };
 const reelThreeCover = { url: "/images/reel-03-cover.jpg" };
@@ -293,23 +302,122 @@ const profiles = [
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "ORU BOX by BUILDICY — Creative Digital Marketing & Technology" },
+      { title: "ORU BOX by BUILDICY — Creative Marketing · Web · AI Automation" },
       {
         name: "description",
         content:
-          "ORU BOX by BUILDICY makes businesses impossible to ignore with digital marketing, standout websites, and intelligent automation.",
+          "ORU BOX by BUILDICY helps brands grow with creative digital marketing, Meta Ads, high-converting websites, e-commerce, viral Reels, and AI automation.",
+      },
+      {
+        name: "keywords",
+        content:
+          "ORU BOX, BUILDICY, digital marketing agency, web development, AI automation, Meta ads, Instagram reels, branding, SEO, e-commerce websites, creative agency India",
+      },
+      {
+        name: "robots",
+        content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
       },
       {
         property: "og:title",
-        content: "ORU BOX by BUILDICY — Make your business impossible to ignore",
+        content: "ORU BOX by BUILDICY — Creative Marketing · Web · AI Automation",
       },
       {
         property: "og:description",
         content:
-          "Creative digital marketing, web development, and AI automation for businesses ready to stand out.",
+          "Make your business impossible to ignore. Creative digital marketing, standout websites, viral Reels, and AI automation built for real growth.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:site_name", content: "ORU BOX by BUILDICY" },
+      { property: "og:locale", content: "en_IN" },
+      { property: "og:image", content: "/og-image.png" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      {
+        property: "og:image:alt",
+        content: "ORU BOX by BUILDICY — Creative Marketing, Web & AI Automation",
+      },
       { name: "twitter:card", content: "summary_large_image" },
+      {
+        name: "twitter:title",
+        content: "ORU BOX by BUILDICY — Creative Marketing · Web · AI Automation",
+      },
+      {
+        name: "twitter:description",
+        content:
+          "Creative digital marketing, custom websites, Reels production, and AI automation for brands ready to stand out.",
+      },
+      { name: "twitter:image", content: "/og-image.png" },
+      {
+        name: "twitter:image:alt",
+        content: "ORU BOX by BUILDICY — Make your business impossible to ignore",
+      },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "ProfessionalService",
+              name: "ORU BOX by BUILDICY",
+              alternateName: "ORU BOX",
+              description:
+                "Creative digital marketing, web development, Instagram Reels production, SEO, and AI automation agency.",
+              telephone: "+91-91508-90205",
+              image: "/og-image.png",
+              logo: "/icon-512.png",
+              sameAs: [
+                "https://www.instagram.com/chiclovefashion_official__clf/",
+                "https://www.instagram.com/lotusgrandprojects/",
+                "https://www.instagram.com/brindhavan_vidhyalaya/",
+                "https://www.instagram.com/ajmall_official/",
+              ],
+              areaServed: "IN",
+              priceRange: "₹₹",
+              hasOfferCatalog: {
+                "@type": "OfferCatalog",
+                name: "Digital Marketing, Web & AI Automation Services",
+                itemListElement: [
+                  {
+                    "@type": "Offer",
+                    itemOffered: {
+                      "@type": "Service",
+                      name: "Digital Marketing & Reels",
+                      description:
+                        "Meta Ads, social media management, Reels shoot/edit/post, and creative campaigns.",
+                    },
+                  },
+                  {
+                    "@type": "Offer",
+                    itemOffered: {
+                      "@type": "Service",
+                      name: "Web Development",
+                      description:
+                        "Custom business websites, e-commerce experiences, SEO setup, and conversion-focused design.",
+                    },
+                  },
+                  {
+                    "@type": "Offer",
+                    itemOffered: {
+                      "@type": "Service",
+                      name: "AI & Automation",
+                      description:
+                        "WhatsApp & FAQ chatbots, AI agents, lead capture, and intelligent business workflows.",
+                    },
+                  },
+                ],
+              },
+            },
+            {
+              "@type": "WebSite",
+              name: "ORU BOX by BUILDICY",
+              description: "Creative Marketing · Web · AI Automation",
+              inLanguage: "en",
+            },
+          ],
+        }),
+      },
     ],
   }),
   component: Index,
@@ -389,14 +497,45 @@ function JellyText({ text, highlight = false }: { text: string; highlight?: bool
   );
 }
 
+const SECTION_IDS = ["top", "work", "reels", "about", "services", "packages", "final-cta"] as const;
+
+const RAIL_ITEMS = [
+  { id: "top", label: "TOP" },
+  { id: "work", label: "WORK" },
+  { id: "reels", label: "REELS" },
+  { id: "about", label: "ABOUT" },
+  { id: "services", label: "SERVICES" },
+  { id: "packages", label: "PACKAGES" },
+  { id: "final-cta", label: "CONTACT" },
+] as const;
+
+const HERO_MARQUEE = [
+  "BRAND STRATEGY",
+  "WEB DEVELOPMENT",
+  "META ADS",
+  "VIRAL REELS",
+  "AI AUTOMATION",
+  "IMPOSSIBLE TO IGNORE",
+] as const;
+
+const MID_MARQUEE = [
+  "ZERO TEMPLATES",
+  "BUILT TO CONVERT",
+  "SCROLL STOPPING",
+  "ORU BOX BY BUILDICY",
+  "FAST SHIPS",
+  "MAIN CHARACTER ENERGY",
+] as const;
+
 function Index() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
+  const { scrolled, activeSection } = useScrollPhysics(SECTION_IDS);
   const [playingReel, setPlayingReel] = useState<string | null>(null);
   const [unmutedReel, setUnmutedReel] = useState<string | null>(null);
   const [introSlide, setIntroSlide] = useState(0);
-  const [introStretch, setIntroStretch] = useState(0);
+  const [introPaused, setIntroPaused] = useState(false);
+  const heroSectionRef = useRef<HTMLElement | null>(null);
+  const heroVideoRef = useRef<HTMLVideoElement | null>(null);
   const introSectionRef = useRef<HTMLElement | null>(null);
   const introTouchX = useRef<number | null>(null);
   const reelsSectionRef = useRef<HTMLElement | null>(null);
@@ -443,6 +582,29 @@ function Index() {
     return () => observer.disconnect();
   }, [adminProjects, adminReels]);
 
+  // Auto-pause hero video when scrolled offscreen so the GPU stays cool
+  useEffect(() => {
+    const hero = heroSectionRef.current;
+    const video = heroVideoRef.current;
+    if (!hero || !video || typeof IntersectionObserver === "undefined") return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        if (entry.isIntersecting) {
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      },
+      { threshold: 0.05 },
+    );
+    observer.observe(hero);
+    return () => observer.disconnect();
+  }, []);
+
+  // Lazy-load reel videos only when approaching viewport, and play/pause automatically
   useEffect(() => {
     const section = reelsSectionRef.current;
     if (!section || typeof IntersectionObserver === "undefined") return;
@@ -450,43 +612,85 @@ function Index() {
     const videos = section.querySelectorAll<HTMLVideoElement>("video[data-reel-video]");
     if (!videos.length) return;
 
-    const observer = new IntersectionObserver(
+    const loadObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const video = entry.target as HTMLVideoElement;
+          const deferredSrc = video.dataset["src"];
+          if (deferredSrc && !video.src) {
+            video.src = deferredSrc;
+            video.load();
+          }
+          loadObserver.unobserve(video);
+        });
+      },
+      { rootMargin: "320px 0px" },
+    );
+
+    const playObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           const video = entry.target as HTMLVideoElement;
           if (entry.isIntersecting) {
+            const deferredSrc = video.dataset["src"];
+            if (deferredSrc && !video.src) {
+              video.src = deferredSrc;
+              video.load();
+            }
             video.play().catch(() => {});
           } else {
             video.pause();
           }
         });
       },
-      { threshold: 0.45 },
+      { threshold: 0.35 },
     );
 
-    videos.forEach((video) => observer.observe(video));
-    return () => observer.disconnect();
+    videos.forEach((video) => {
+      loadObserver.observe(video);
+      playObserver.observe(video);
+    });
+    return () => {
+      loadObserver.disconnect();
+      playObserver.disconnect();
+    };
   }, [adminReels]);
 
+  // Zero-re-render intro stretch driven via CSS custom property only when visible
   useEffect(() => {
     const el = introSectionRef.current;
-    if (!el) return;
+    if (!el || typeof IntersectionObserver === "undefined") return;
 
     let rafId = 0;
-    const onScroll = () => {
-      cancelAnimationFrame(rafId);
-      rafId = requestAnimationFrame(() => {
-        const rect = el.getBoundingClientRect();
-        const vh = window.innerHeight || 1;
-        const progress = Math.min(1, Math.max(-1, (vh * 0.5 - (rect.top + rect.height * 0.5)) / vh));
-        setIntroStretch(progress);
-      });
+    let active = false;
+
+    const update = () => {
+      rafId = 0;
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight || 1;
+      const progress = Math.min(1, Math.max(-1, (vh * 0.5 - (rect.top + rect.height * 0.5)) / vh));
+      el.style.setProperty("--intro-stretch", progress.toFixed(3));
     };
 
-    onScroll();
+    const onScroll = () => {
+      if (!active || rafId) return;
+      rafId = requestAnimationFrame(update);
+    };
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        active = Boolean(entries[0]?.isIntersecting);
+        if (active) onScroll();
+      },
+      { rootMargin: "160px 0px" },
+    );
+
+    io.observe(el);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       cancelAnimationFrame(rafId);
+      io.disconnect();
       window.removeEventListener("scroll", onScroll);
     };
   }, []);
@@ -496,37 +700,34 @@ function Index() {
   };
 
   useEffect(() => {
-    const onScroll = () => {
-      const y = window.scrollY;
-      const isScrolled = y > 80;
-      setScrolled(isScrolled);
-      if (isScrolled) setMenuOpen(false);
-      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-      setScrollProgress(maxScroll > 0 ? Math.min(1, Math.max(0, y / maxScroll)) : 0);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    if (introPaused) return;
+    const id = window.setInterval(() => {
+      setIntroSlide((prev) => (prev + 1) % introSlides.length);
+    }, 6000);
+    return () => window.clearInterval(id);
+  }, [introPaused]);
+
+  useEffect(() => {
+    if (scrolled) setMenuOpen(false);
+  }, [scrolled]);
 
   const closeMenu = () => setMenuOpen(false);
 
   return (
     <main className="page-shell">
-      <div
-        className="scroll-progress"
-        aria-hidden="true"
-        style={{ transform: `scaleX(${scrollProgress.toFixed(4)})` }}
-      />
+      <GrainOverlay />
+      <CustomCursor />
+      <ScrollRail items={RAIL_ITEMS} activeId={activeSection} />
+      <div className="scroll-progress" aria-hidden="true" />
       <header className={scrolled ? "site-header site-header--scrolled" : "site-header"}>
         <div className="site-header__inner">
           <a className="brand-lockup" href="#top" aria-label="ORU BOX by BUILDICY, back to top">
-            <img src="/images/oru-box-icon.png" alt="ORU BOX logo" className="brand-lockup__icon" />
+            <img src="/images/oru-box-icon.png" alt="ORU BOX logo" className="brand-lockup__icon" decoding="async" fetchPriority="high" />
             <div className="brand-lockup__text">
-              <img src="/images/oru-box-wordmark.png" alt="oru box" className="brand-lockup__wordmark" />
+              <img src="/images/oru-box-wordmark.png" alt="oru box" className="brand-lockup__wordmark" decoding="async" fetchPriority="high" />
               <span className="brand-lockup__by">
                 <span>by</span>
-                <img src="/buildicy-logo.png" alt="BUILDICY" className="brand-lockup__by-logo" />
+                <img src="/buildicy-logo.png" alt="BUILDICY" className="brand-lockup__by-logo" decoding="async" />
                 <strong>BUILDICY</strong>
               </span>
             </div>
@@ -560,18 +761,23 @@ function Index() {
         </div>
       </header>
 
-      <section className="hero" id="top" aria-labelledby="hero-title">
+      <section className="hero" id="top" ref={heroSectionRef} aria-labelledby="hero-title">
         <video
+          ref={heroVideoRef}
           className="hero-bg-video"
           src="/videos/mixkit-street-with-people-walking-at-dusk-3428-hd-ready.mp4"
           autoPlay
           muted
           loop
           playsInline
-          preload="auto"
+          preload="metadata"
           aria-hidden="true"
         />
         <div className="hero-bg-scrim" aria-hidden="true" />
+        <div className="hero-grid-lines" aria-hidden="true" />
+        <div className="ambient-orb ambient-orb--amber" style={{ left: "8%", top: "12%" }} aria-hidden="true" />
+        <div className="ambient-orb ambient-orb--acid" style={{ right: "6%", bottom: "6%" }} aria-hidden="true" />
+        <CursorAura color="amber" />
         <div className="hero-center">
           <div className="hero-copy-block">
             <h1 className="hero-title" id="hero-title" aria-label="We build brands impossible to ignore.">
@@ -583,29 +789,36 @@ function Index() {
               Creative digital marketing &amp; technology built to turn attention into growth.
             </p>
             <div className="hero-actions">
-              <a className="button button--pink" href="#work">
-                SEE OUR WORK <ArrowRight size={18} />
-              </a>
-              <a className="hero-text-cta" href="#packages">
-                VIEW PACKAGES <ArrowUpRight size={16} />
-              </a>
+              <MagneticWrap>
+                <a className="button button--pink" href="#work" data-cursor="VIEW">
+                  SEE OUR WORK <ArrowRight size={18} />
+                </a>
+              </MagneticWrap>
+              <MagneticWrap strength={0.2}>
+                <a className="hero-text-cta" href="#packages" data-cursor="PRICING">
+                  VIEW PACKAGES <ArrowUpRight size={16} />
+                </a>
+              </MagneticWrap>
             </div>
           </div>
         </div>
-        <a className="scroll-cue" href="#about" aria-label="Scroll to learn more">
-          <span>SCROLL FOR THE GOOD STUFF</span><ArrowDown size={16} />
+        <a className="scroll-cue" href="#work" aria-label="Scroll to learn more">
+          <span className="scroll-cue__line" aria-hidden="true" />
+          <span>SCROLL FOR THE GOOD STUFF</span>
         </a>
         <span className="hero-index">INDEPENDENT THINKING. ORU BOX ENERGY.</span>
       </section>
 
+      <VelocityMarquee items={HERO_MARQUEE} variant="acid" />
+
       <section className="work-section" id="work">
         <div className="section-shell">
-          <div className="section-heading work-heading" data-reveal>
-            <div>
+          <div className="section-heading work-heading">
+            <div data-reveal="left">
               <p className="eyebrow"><span className="eyebrow__dot" /> CLIENT WORK</p>
               <h2>OPEN TABS.<br /><span>REAL WORK.</span></h2>
             </div>
-            <p className="section-heading__aside">Six live client sites.<br />Go on, have a look.</p>
+            <p className="section-heading__aside" data-reveal="right">Six live client sites.<br />Go on, have a look.</p>
           </div>
 
           <div className="website-grid">
@@ -620,34 +833,38 @@ function Index() {
                 <article
                   className="website-card"
                   key={`${displayNumber}-${site.name}-${site.url}`}
-                  data-reveal
+                  data-reveal="clip"
                   data-reveal-delay={String(index % 3)}
                 >
-                  <a className={`website-preview website-preview--${site.color}`} href={site.url} target="_blank" rel="noreferrer" aria-label={`Open ${site.name} website`}>
-                    <img
-                      src={imageSrc}
-                      alt={site.alt}
-                      loading="lazy"
-                      onError={(e) => {
-                        const img = e.currentTarget;
-                        if (img.dataset.fallbackApplied) {
-                          img.style.display = "none";
-                          return;
-                        }
-                        img.dataset.fallbackApplied = "1";
-                        img.src = fallbackShot;
-                      }}
-                    />
-                    <span className="website-preview__corner">CLIENT / {displayNumber}</span>
-                    <span className="website-preview__open"><ExternalLink size={20} /></span>
-                  </a>
+                  <TiltCard maxTilt={5} cursorLabel="OPEN ↗">
+                    <a className={`website-preview website-preview--${site.color}`} href={site.url} target="_blank" rel="noreferrer" aria-label={`Open ${site.name} website`}>
+                      <img
+                        src={imageSrc}
+                        alt={site.alt}
+                        loading="lazy"
+                        decoding="async"
+                        onError={(e) => {
+                          const img = e.currentTarget;
+                          if (img.dataset.fallbackApplied) {
+                            img.style.display = "none";
+                            return;
+                          }
+                          img.dataset.fallbackApplied = "1";
+                          img.src = fallbackShot;
+                        }}
+                      />
+                      <span className="website-preview__shine" aria-hidden="true" />
+                      <span className="website-preview__corner">CLIENT / {displayNumber}</span>
+                      <span className="website-preview__open"><ExternalLink size={20} /></span>
+                    </a>
+                  </TiltCard>
                   <div className="website-card__caption">
                     <div className="website-card__title-row">
                       <span className="website-card__number">{displayNumber}</span>
                       <h3>{site.name}</h3>
                     </div>
                     <span className="website-card__kind">{site.kind}</span>
-                    <a className="live-link" href={site.url} target="_blank" rel="noreferrer">
+                    <a className="live-link" href={site.url} target="_blank" rel="noreferrer" data-cursor="VISIT">
                       LIVE WEBSITE <ArrowUpRight size={16} />
                     </a>
                   </div>
@@ -661,12 +878,12 @@ function Index() {
 
       <section className="reels-section" id="reels" ref={reelsSectionRef}>
         <div className="section-shell">
-          <div className="section-heading reels-heading" data-reveal>
-            <div>
+          <div className="section-heading reels-heading">
+            <div data-reveal="left">
               <p className="eyebrow"><span className="eyebrow__dot eyebrow__dot--ink" /> CLIENT SOCIAL &amp; REELS</p>
               <h2>HIT PLAY.<br /><span>FEEL THE FEED.</span></h2>
             </div>
-            <p className="section-heading__aside">{allReels.length} real client Reels.<br />All pages handled by us.</p>
+            <p className="section-heading__aside" data-reveal="right">{allReels.length} real client Reels.<br />All pages handled by us.</p>
           </div>
 
           <div className="reel-grid">
@@ -677,31 +894,44 @@ function Index() {
                 <article
                   className={`reel-card reel-card--${index + 1}`}
                   key={reel.id}
-                  data-reveal
-                  data-reveal-delay={String(index)}
+                  data-reveal="clip"
+                  data-reveal-delay={String(index % 4)}
                 >
-                  <div className="reel-card__visual">
+                  <TiltCard
+                    maxTilt={4}
+                    cursorLabel={reel.video ? (isUnmuted ? "MUTE" : "SOUND") : "PLAY"}
+                    className="reel-card__visual"
+                  >
                     {reel.video ? (
                       <>
                         <video
                           data-reel-video
-                          src={reel.video}
+                          data-src={reel.video}
                           poster={reel.cover}
                           muted={!isUnmuted}
                           loop
                           playsInline
-                          preload="metadata"
-                          onClick={() => setUnmutedReel(isUnmuted ? null : reel.id)}
+                          preload="none"
+                          onClick={() => {
+                            if (!isUnmuted) setUnmutedReel(reel.id);
+                            else setUnmutedReel(null);
+                          }}
                         />
                         <button
-                          className="reel-sound"
+                          className={isUnmuted ? "reel-sound reel-sound--active" : "reel-sound"}
                           type="button"
                           onClick={() => setUnmutedReel(isUnmuted ? null : reel.id)}
                           aria-label={isUnmuted ? `Mute ${reel.title}` : `Unmute ${reel.title}`}
                         >
                           {isUnmuted ? <Volume2 size={15} /> : <VolumeX size={15} />}
                         </button>
-                        <span className="reel-mark"><Instagram size={15} /> REAL REEL</span>
+                        <span className="reel-mark">
+                          <span className="reel-mark__dot" aria-hidden="true" />
+                          <Instagram size={14} /> REAL REEL
+                          {isUnmuted && (
+                            <span className="reel-eq" aria-hidden="true"><i /><i /><i /></span>
+                          )}
+                        </span>
                       </>
                     ) : (
                       <>
@@ -722,14 +952,17 @@ function Index() {
                             <span><Play size={22} fill="currentColor" /></span>
                           </button>
                         )}
-                        <span className="reel-mark" style={{ zIndex: 2 }}><Instagram size={15} /> REAL REEL</span>
+                        <span className="reel-mark" style={{ zIndex: 2 }}>
+                          <span className="reel-mark__dot" aria-hidden="true" />
+                          <Instagram size={14} /> REAL REEL
+                        </span>
                       </>
                     )}
-                  </div>
+                  </TiltCard>
                   <div className="reel-card__caption">
                     <p className="reel-card__creator">{reel.creator}<span>{reel.category}</span></p>
                     <h3>{reel.title}</h3>
-                    <a href={`https://www.instagram.com/reel/${reel.id}/`} target="_blank" rel="noreferrer" aria-label={`Open ${reel.title} on Instagram`}>
+                    <a href={`https://www.instagram.com/reel/${reel.id}/`} target="_blank" rel="noreferrer" aria-label={`Open ${reel.title} on Instagram`} data-cursor="OPEN ↗">
                       OPEN ON INSTAGRAM <ArrowUpRight size={15} />
                     </a>
                   </div>
@@ -738,7 +971,7 @@ function Index() {
             })}
           </div>
 
-          <div className="profile-row" data-reveal>
+          <div className="profile-row" data-reveal="scale">
             <div className="profile-row__intro">
               <span><Instagram size={13} /> CLIENT PAGES WE HANDLE</span>
               <p>GOOD PEOPLE.<br />GOOD STORIES.</p>
@@ -750,8 +983,9 @@ function Index() {
                 target="_blank"
                 rel="noreferrer"
                 key={profile.name}
-                data-reveal
+                data-reveal="scale"
                 data-reveal-delay={String(idx % 4)}
+                data-cursor="FOLLOW"
               >
                 <div className="profile-card__top">
                   <span className="profile-card__ig-badge" aria-hidden="true">
@@ -769,10 +1003,15 @@ function Index() {
         </div>
       </section>
 
+      <VelocityMarquee items={MID_MARQUEE} variant="amber" reverse />
+
       <section
         className="intro-section"
         id="about"
         ref={introSectionRef}
+        data-cursor="SWIPE"
+        onMouseEnter={() => setIntroPaused(true)}
+        onMouseLeave={() => setIntroPaused(false)}
         onClick={() => cycleIntroSlide(1)}
         onTouchStart={(e) => {
           introTouchX.current = e.touches[0]?.clientX ?? null;
@@ -784,8 +1023,8 @@ function Index() {
           introTouchX.current = null;
         }}
       >
-        <div className="section-shell intro-grid" data-reveal>
-          <div className="intro-side">
+        <div className="section-shell intro-grid">
+          <div className="intro-side" data-reveal="left">
             <p className="eyebrow intro-label"><span className="eyebrow__dot" /> GOOD WORK SHOULD BE HARD TO MISS</p>
             <div className="brand-lockup brand-lockup--intro" onClick={(e) => e.stopPropagation()}>
               <img src="/images/oru-box-icon.png" alt="ORU BOX logo" className="brand-lockup__icon" />
@@ -816,14 +1055,8 @@ function Index() {
               </div>
             </div>
           </div>
-          <div className="intro-main">
-            <div
-              className="intro-stage"
-              key={introSlide}
-              style={{
-                transform: `translateX(${(introStretch * 18).toFixed(1)}px) scaleX(${(1 + Math.abs(introStretch) * 0.035).toFixed(4)})`,
-              }}
-            >
+          <div className="intro-main" data-reveal="right">
+            <div className="intro-stage" key={introSlide}>
               <h2>
                 {introSlides[introSlide].line1}
                 <br />
@@ -845,31 +1078,31 @@ function Index() {
       </section>
 
       <section className="services-section" id="services">
+        <div className="ambient-orb ambient-orb--acid" style={{ left: "-6%", top: "14%" }} aria-hidden="true" />
+        <div className="ambient-orb ambient-orb--amber" style={{ right: "-5%", bottom: "10%" }} aria-hidden="true" />
+        <CursorAura color="acid" />
         <div className="section-shell">
-          <div className="section-heading section-heading--light" data-reveal>
-            <div>
+          <div className="section-heading section-heading--light">
+            <div data-reveal="left">
               <p className="eyebrow"><span className="eyebrow__dot eyebrow__dot--pink" /> SERVICES, WITH A POINT OF VIEW</p>
               <h2>THE RIGHT KIND<br />OF <span>EXTRA.</span></h2>
             </div>
-            <p className="section-heading__aside">A bit of strategy.<br />A lot of intention.<br />No copy-paste.</p>
+            <p className="section-heading__aside" data-reveal="right">A bit of strategy.<br />A lot of intention.<br />No copy-paste.</p>
           </div>
 
           <div className="service-grid">
             {services.map(({ number, icon: Icon, title, details, chips, className }, index) => (
-              <article
-                className={`service-card ${className}`}
-                key={number}
-                data-reveal
-                data-reveal-delay={String(index)}
-              >
-                <div className="service-card__topline"><span>{number} / WHAT WE DO</span><Icon size={28} strokeWidth={1.8} /></div>
-                <h3>{title.split("\n").map((line) => <span key={line}>{line}</span>)}</h3>
-                <p>{details}</p>
-                <div className="service-card__chips">
-                  {chips.map((chip) => <span key={chip}>{chip}</span>)}
-                </div>
-                <div className="service-card__arrow" aria-hidden="true"><ArrowUpRight size={21} /></div>
-              </article>
+              <div key={number} data-reveal="scale" data-reveal-delay={String(index)}>
+                <TiltCard maxTilt={6} cursorLabel="EXPLORE" className={`service-card ${className}`}>
+                  <div className="service-card__topline"><span>{number} / WHAT WE DO</span><Icon size={28} strokeWidth={1.8} /></div>
+                  <h3>{title.split("\n").map((line) => <span key={line}>{line}</span>)}</h3>
+                  <p>{details}</p>
+                  <div className="service-card__chips">
+                    {chips.map((chip) => <span key={chip}>{chip}</span>)}
+                  </div>
+                  <div className="service-card__arrow" aria-hidden="true"><ArrowUpRight size={21} /></div>
+                </TiltCard>
+              </div>
             ))}
           </div>
         </div>
@@ -877,12 +1110,12 @@ function Index() {
 
       <section className="packages-section" id="packages">
         <div className="section-shell">
-          <div className="section-heading" data-reveal>
-            <div>
+          <div className="section-heading">
+            <div data-reveal="left">
               <p className="eyebrow"><span className="eyebrow__dot eyebrow__dot--pink" /> WEB &amp; DIGITAL PACKAGES</p>
               <h2>PICK YOUR<br /><span>GROWTH TIER.</span></h2>
             </div>
-            <p className="section-heading__aside">Setup + monthly retainer.<br />Custom quotes tailored to your brand.</p>
+            <p className="section-heading__aside" data-reveal="right">Setup + monthly retainer.<br />Custom quotes tailored to your brand.</p>
           </div>
 
           <div className="package-grid">
@@ -890,8 +1123,9 @@ function Index() {
               <article
                 className={pkg.featured ? "package-card package-card--featured" : "package-card"}
                 key={pkg.name}
-                data-reveal
+                data-reveal="scale"
                 data-reveal-delay={String(index)}
+                data-cursor="QUOTE"
               >
                 <div className="package-card__head">
                   <div className="package-card__topline">
@@ -934,37 +1168,47 @@ function Index() {
             ))}
           </div>
 
-          <div className="package-custom" data-reveal>
+          <div className="package-custom" data-reveal="scale">
             <div className="package-custom__copy">
               <span className="package-custom__eyebrow">04 / CUSTOMISED PACKAGE</span>
               <h3>NEED A CUSTOM SCOPE?</h3>
               <p>Mix and match website pages, monthly reels, Meta ads, SEO, and AI automation built specifically for your business goals.</p>
             </div>
-            <a
-              className="button button--black package-custom__cta"
-              href="https://wa.me/919150890205?text=Hi%20ORU%20BOX%20by%20BUILDICY%2C%20I%27d%20like%20a%20customised%20package%20quote."
-              target="_blank"
-              rel="noreferrer"
-            >
-              GET CUSTOM QUOTE <ArrowUpRight size={17} />
-            </a>
+            <MagneticWrap strength={0.22}>
+              <a
+                className="button button--black package-custom__cta"
+                href="https://wa.me/919150890205?text=Hi%20ORU%20BOX%20by%20BUILDICY%2C%20I%27d%20like%20a%20customised%20package%20quote."
+                target="_blank"
+                rel="noreferrer"
+                data-cursor="CHAT"
+              >
+                GET CUSTOM QUOTE <ArrowUpRight size={17} />
+              </a>
+            </MagneticWrap>
           </div>
         </div>
       </section>
 
       <section className="final-cta" id="final-cta">
-        <div className="final-cta__inner" data-reveal>
+        <div className="ambient-orb ambient-orb--amber" style={{ left: "10%", top: "18%" }} aria-hidden="true" />
+        <div className="ambient-orb ambient-orb--acid" style={{ right: "8%", bottom: "8%" }} aria-hidden="true" />
+        <CursorAura color="amber" />
+        <div className="final-cta__inner" data-reveal="scale">
           <p className="eyebrow"><span className="eyebrow__dot eyebrow__dot--pink" /> WORK WITH US</p>
           <h2>LET&apos;S MAKE<br />SOMETHING <span>IMPOSSIBLE</span><br />TO IGNORE<span className="final-cta__period">.</span></h2>
           <div className="final-cta__bottom">
             <p>GOT A PROJECT IN MIND?<br />GET A QUOTE DIRECTLY.</p>
             <div className="final-cta__actions">
-              <a className="button button--pink" href="tel:+919150890205">
-                <Phone size={17} /> GET QUOTE · 9150890205
-              </a>
-              <a className="button button--outline-light" href="https://wa.me/919150890205" target="_blank" rel="noreferrer">
-                WHATSAPP US <ArrowUpRight size={17} />
-              </a>
+              <MagneticWrap>
+                <a className="button button--pink" href="tel:+919150890205" data-cursor="CALL">
+                  <Phone size={17} /> GET QUOTE · 9150890205
+                </a>
+              </MagneticWrap>
+              <MagneticWrap strength={0.22}>
+                <a className="button button--outline-light" href="https://wa.me/919150890205" target="_blank" rel="noreferrer" data-cursor="CHAT">
+                  WHATSAPP US <ArrowUpRight size={17} />
+                </a>
+              </MagneticWrap>
             </div>
           </div>
           <span className="final-spark final-spark--one" aria-hidden="true">✳</span>
