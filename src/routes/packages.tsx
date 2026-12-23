@@ -18,6 +18,7 @@ const CLIENT_PACKAGES = [
     tagline: "Essential web & social launch for growing businesses.",
     setupFee: "₹17,999",
     monthlyFee: "₹8,999",
+    christmasOffer: "+1 Free Reel Views Boost & Priority Setup",
     featured: false,
     setup: [
       "5-page custom website",
@@ -43,6 +44,7 @@ const CLIENT_PACKAGES = [
     tagline: "Our recommended full-stack web, reels & ads growth engine.",
     setupFee: "₹23,999",
     monthlyFee: "₹11,999",
+    christmasOffer: "+2 Free Reel Boosts & 7-Day Priority Launch",
     featured: true,
     badge: "MOST POPULAR",
     setup: [
@@ -69,6 +71,7 @@ const CLIENT_PACKAGES = [
     tagline: "Maximum scale, branding kit & aggressive content output.",
     setupFee: "₹27,999",
     monthlyFee: "₹13,999",
+    christmasOffer: "Free Ad Creative Kit & 7-Day Priority Launch",
     featured: false,
     setup: [
       "12+ page custom website",
@@ -149,9 +152,6 @@ function PackagesPage() {
         <div className="section-shell">
           <div className="section-heading" style={{ marginBottom: 44 }}>
             <div>
-              <p className="eyebrow">
-                <span className="eyebrow__dot eyebrow__dot--pink" /> CLIENT PROPOSAL · WEB &amp; DIGITAL
-              </p>
               <h2>
                 GROWTH<br />
                 <span>PACKAGES.</span>
@@ -167,10 +167,30 @@ function PackagesPage() {
           <div className="package-grid">
             {CLIENT_PACKAGES.map((pkg) => (
               <article
-                className={pkg.featured ? "package-card package-card--featured" : "package-card"}
+                className={pkg.featured ? "package-card package-card--featured package-card--festive" : "package-card package-card--festive"}
                 key={pkg.name}
               >
-                <div className="package-card__head">
+                <img
+                  src="/images/santa-hat.png"
+                  alt=""
+                  aria-hidden="true"
+                  className="package-santa-hat"
+                />
+                {pkg.featured && (
+                  <>
+                    <div className="package-card__wrap" aria-hidden="true">
+                      <span className="package-ribbon package-ribbon--a" />
+                      <span className="package-ribbon package-ribbon--b" />
+                    </div>
+                    <img
+                      src="/images/christmas-bells.png"
+                      alt=""
+                      aria-hidden="true"
+                      className="package-christmas-bells"
+                    />
+                  </>
+                )}
+                <div className="package-card__head" style={{ position: "relative", zIndex: 2 }}>
                   <div className="package-card__topline">
                     <span>{pkg.number} / PACKAGE</span>
                     {"badge" in pkg && pkg.badge && <span className="package-badge">{pkg.badge}</span>}
@@ -239,6 +259,10 @@ function PackagesPage() {
                       </strong>
                     </div>
                   </div>
+                  <div className="package-xmas-offer">
+                    <span>CHRISTMAS OFFER</span>
+                    <strong>{pkg.christmasOffer}</strong>
+                  </div>
                 </div>
 
                 <div className="package-card__group">
@@ -250,6 +274,10 @@ function PackagesPage() {
                       </li>
                     ))}
                   </ul>
+                  <div className="package-xmas-offer">
+                    <span>CHRISTMAS OFFER</span>
+                    <strong>{pkg.christmasOffer}</strong>
+                  </div>
                 </div>
 
                 <div className="package-card__group">
