@@ -1,5 +1,7 @@
+import { useEffect } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight, Check, Phone } from "lucide-react";
+import { CustomCursor, GrainOverlay, MagneticWrap } from "../components/MotionEffects";
 
 export const Route = createFileRoute("/packages")({
   head: () => ({
@@ -94,54 +96,70 @@ const CLIENT_PACKAGES = [
 ] as const;
 
 function PackagesPage() {
+  useEffect(() => {
+    const revealAllInView = () => {
+      const vh = window.innerHeight || 900;
+      document.querySelectorAll<HTMLElement>('[data-reveal]:not([data-revealed="true"])').forEach((el) => {
+        if (el.getBoundingClientRect().top < vh + 120) {
+          el.setAttribute("data-revealed", "true");
+        }
+      });
+    };
+    const targets = document.querySelectorAll<HTMLElement>("[data-reveal]");
+    if (!targets.length) return;
+    if (typeof IntersectionObserver === "undefined") {
+      targets.forEach((el) => el.setAttribute("data-revealed", "true"));
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting || entry.boundingClientRect.top < (window.innerHeight || 900)) {
+            entry.target.setAttribute("data-revealed", "true");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.01, rootMargin: "120px 0px 140px 0px" },
+    );
+    targets.forEach((el) => observer.observe(el));
+    const rafId = requestAnimationFrame(revealAllInView);
+    window.addEventListener("scroll", revealAllInView, { passive: true });
+    const safetyTimer = window.setTimeout(revealAllInView, 500);
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.clearTimeout(safetyTimer);
+      window.removeEventListener("scroll", revealAllInView);
+      observer.disconnect();
+    };
+  }, []);
+
   return (
     <main className="page-shell" style={{ background: "var(--paper)" }}>
-      <header
-        style={{
-          borderBottom: "1px solid var(--line-ink)",
-          padding: "18px 4.5vw",
-          background: "var(--paper)",
-        }}
-      >
-        <div
-          style={{
-            maxWidth: 1500,
-            margin: "0 auto",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-          }}
-        >
+      <GrainOverlay />
+      <CustomCursor />
+      <header className="packages-header">
+        <div className="packages-header__inner">
           <a
             href="/"
             className="brand-lockup"
             aria-label="ORU BOX by BUILDICY home"
           >
-            <img src="/images/oru-box-icon.png" alt="ORU BOX logo" className="brand-lockup__icon" />
+            <img src="/images/oru-box-icon.png" alt="ORU BOX logo" className="brand-lockup__icon" decoding="async" fetchPriority="high" />
             <div className="brand-lockup__text">
-              <img src="/images/oru-box-wordmark.png" alt="oru box" className="brand-lockup__wordmark" />
+              <img src="/images/oru-box-wordmark.png" alt="oru box" className="brand-lockup__wordmark" decoding="async" fetchPriority="high" />
               <span className="brand-lockup__by">
                 <span>by</span>
-                <img src="/buildicy-logo.png" alt="BUILDICY" className="brand-lockup__by-logo" />
+                <img src="/buildicy-logo.png" alt="BUILDICY" className="brand-lockup__by-logo" decoding="async" />
                 <strong>BUILDICY</strong>
               </span>
             </div>
           </a>
-          <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
-            <a
-              href="tel:+919150890205"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 6,
-                fontSize: 11,
-                fontWeight: 700,
-                letterSpacing: "0.1em",
-              }}
-            >
+          <div className="packages-header__actions">
+            <a href="tel:+919150890205" className="packages-phone">
               <Phone size={13} /> +91 91508 90205
             </a>
-            <a href="/" className="button button--black" style={{ minHeight: 42, padding: "0 16px" }}>
+            <a href="/" className="button button--black packages-back-btn">
               VIEW PORTFOLIO <ArrowUpRight size={15} />
             </a>
           </div>
@@ -150,7 +168,7 @@ function PackagesPage() {
 
       <section className="packages-section" style={{ borderBottom: "none", paddingTop: "clamp(54px, 7vw, 90px)" }}>
         <div className="section-shell">
-          <div className="section-heading" style={{ marginBottom: 44 }}>
+          <div className="section-heading packages-enter" style={{ marginBottom: 44 }}>
             <div>
               <h2>
                 GROWTH<br />
@@ -165,10 +183,13 @@ function PackagesPage() {
           </div>
 
           <div className="package-grid">
-            {CLIENT_PACKAGES.map((pkg) => (
+            {CLIENT_PACKAGES.map((pkg, idx) => (
               <article
                 className={pkg.featured ? "package-card package-card--featured package-card--festive" : "package-card package-card--festive"}
                 key={pkg.name}
+                data-reveal="scale"
+                data-reveal-delay={String(idx)}
+                data-cursor="SELECT"
               >
                 <img
                   src="/images/santa-hat.png"
@@ -198,64 +219,22 @@ function PackagesPage() {
                   <h3>{pkg.name}</h3>
                   <p className="package-card__tagline">{pkg.tagline}</p>
 
-                  <div
-                    style={{
-                      display: "grid",
-                      gridTemplateColumns: "1fr 1fr",
-                      gap: 12,
-                      marginTop: 18,
-                      paddingTop: 16,
-                      borderTop: pkg.featured
-                        ? "1px solid oklch(1 0 0 / 16%)"
-                        : "1px solid var(--line-ink)",
-                    }}
-                  >
+                  <div className="packages-pricing-row">
                     <div>
-                      <span
-                        style={{
-                          display: "block",
-                          fontSize: 9,
-                          fontWeight: 700,
-                          letterSpacing: "0.14em",
-                          opacity: 0.65,
-                        }}
-                      >
-                        SETUP FEE
-                      </span>
-                      <strong
-                        style={{
-                          fontFamily: "var(--font-display)",
-                          fontSize: 32,
-                          fontWeight: 900,
-                          lineHeight: 1.05,
-                        }}
-                      >
-                        {pkg.setupFee}
-                      </strong>
+                      <span className="packages-pricing-label">SETUP FEE</span>
+                      <strong className="packages-pricing-value">{pkg.setupFee}</strong>
                     </div>
                     <div>
-                      <span
-                        style={{
-                          display: "block",
-                          fontSize: 9,
-                          fontWeight: 700,
-                          letterSpacing: "0.14em",
-                          opacity: 0.65,
-                        }}
-                      >
-                        MONTHLY RETAINER
-                      </span>
+                      <span className="packages-pricing-label">MONTHLY RETAINER</span>
                       <strong
-                        style={{
-                          fontFamily: "var(--font-display)",
-                          fontSize: 32,
-                          fontWeight: 900,
-                          lineHeight: 1.05,
-                          color: pkg.featured ? "var(--hot-pink)" : "inherit",
-                        }}
+                        className={
+                          pkg.featured
+                            ? "packages-pricing-value packages-pricing-value--accent"
+                            : "packages-pricing-value"
+                        }
                       >
                         {pkg.monthlyFee}
-                        <span style={{ fontSize: 13, fontWeight: 600, opacity: 0.7 }}>/mo</span>
+                        <span className="packages-pricing-unit">/mo</span>
                       </strong>
                     </div>
                   </div>
@@ -305,7 +284,7 @@ function PackagesPage() {
             ))}
           </div>
 
-          <div className="package-custom">
+          <div className="package-custom" data-reveal="scale">
             <div className="package-custom__copy">
               <span className="package-custom__eyebrow">04 / CUSTOMISED PACKAGE</span>
               <h3>NEED A CUSTOM SCOPE?</h3>
@@ -314,14 +293,17 @@ function PackagesPage() {
                 specifically for your business goals.
               </p>
             </div>
-            <a
-              className="button button--black package-custom__cta"
-              href="https://wa.me/919150890205?text=Hi%20ORU%20BOX%20by%20BUILDICY%2C%20I%27d%20like%20a%20customised%20package%20quote."
-              target="_blank"
-              rel="noreferrer"
-            >
-              GET CUSTOM QUOTE <ArrowUpRight size={17} />
-            </a>
+            <MagneticWrap strength={0.22}>
+              <a
+                className="button button--black package-custom__cta"
+                href="https://wa.me/919150890205?text=Hi%20ORU%20BOX%20by%20BUILDICY%2C%20I%27d%20like%20a%20customised%20package%20quote."
+                target="_blank"
+                rel="noreferrer"
+                data-cursor="CHAT"
+              >
+                GET CUSTOM QUOTE <ArrowUpRight size={17} />
+              </a>
+            </MagneticWrap>
           </div>
         </div>
       </section>
