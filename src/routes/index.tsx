@@ -1517,26 +1517,18 @@ function Index() {
 
       <section className="faq-section" id="faq" aria-labelledby="faq-heading">
         <div className="section-shell">
-          <div className="section-heading">
-            <div data-reveal="left">
-              <p className="eyebrow"><span className="eyebrow__dot eyebrow__dot--pink" /> FREQUENTLY ASKED</p>
-              <h2 id="faq-heading">CLEAR ANSWERS.<br /><span>REAL GROWTH.</span></h2>
+          <div className="faq-minimal">
+            <div className="faq-minimal__intro" data-reveal="left">
+              <p className="eyebrow"><span className="eyebrow__dot eyebrow__dot--pink" /> FAQ</p>
+              <h2 id="faq-heading">CLEAR<br /><span>ANSWERS.</span></h2>
+              <p className="faq-minimal__sub">
+                Quick answers on our digital marketing, custom websites, SEO, and AI automation.
+              </p>
             </div>
-            <p className="section-heading__aside" data-reveal="right">
-              Digital marketing, web builds,<br />SEO &amp; AI automation explained.
-            </p>
-          </div>
 
-          <div className="faq-layout">
-            <div className="faq-list">
-              {faqs.map((item, idx) => (
-                <details
-                  className="faq-item"
-                  key={item.q}
-                  open={idx === 0}
-                  data-reveal="scale"
-                  data-reveal-delay={String(idx % 4)}
-                >
+            <div className="faq-list" data-reveal>
+              {faqs.map((item) => (
+                <details className="faq-item" key={item.q}>
                   <summary className="faq-item__q">
                     <span>{item.q}</span>
                     <span className="faq-item__plus" aria-hidden="true">+</span>
@@ -1545,25 +1537,17 @@ function Index() {
                 </details>
               ))}
             </div>
+          </div>
 
-            <aside className="seo-meta-panel" data-reveal="right">
-              <div className="seo-meta-panel__block">
-                <h3>CORE CAPABILITIES</h3>
-                <div className="seo-chips">
-                  {capabilities.map((cap) => (
-                    <span key={cap}>{cap}</span>
-                  ))}
-                </div>
-              </div>
-              <div className="seo-meta-panel__block">
-                <h3>INDUSTRIES WE GROW</h3>
-                <ul className="seo-industries">
-                  {industries.map((ind) => (
-                    <li key={ind}>{ind}</li>
-                  ))}
-                </ul>
-              </div>
-            </aside>
+          <div className="faq-meta-strip" data-reveal>
+            <p className="faq-meta-line">
+              <strong>Capabilities</strong>
+              {capabilities.join(" · ")}
+            </p>
+            <p className="faq-meta-line">
+              <strong>Industries</strong>
+              {industries.join(" · ")}
+            </p>
           </div>
         </div>
       </section>
