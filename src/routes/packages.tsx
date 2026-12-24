@@ -2,6 +2,8 @@ import { useEffect } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight, Check, Phone } from "lucide-react";
 import { CustomCursor, GrainOverlay, MagneticWrap } from "../components/MotionEffects";
+import { SnowfallCanvas } from "../components/ChristmasEffects";
+import { useChristmasMode } from "../lib/theme-settings";
 
 export const Route = createFileRoute("/packages")({
   head: () => ({
@@ -93,6 +95,12 @@ const CLIENT_PACKAGES = [
 ] as const;
 
 function PackagesPage() {
+  const christmasMode = useChristmasMode();
+  const logoIconSrc = christmasMode ? "/images/oru-box-icon-xmas.webp" : "/images/oru-box-icon.webp";
+  const logoWordmarkSrc = christmasMode ? "/images/oru-box-wordmark-xmas.webp" : "/images/oru-box-wordmark.webp";
+  const logoIconSize = christmasMode ? { width: 220, height: 280 } : { width: 155, height: 240 };
+  const logoWordmarkSize = christmasMode ? { width: 520, height: 159 } : { width: 420, height: 126 };
+
   useEffect(() => {
     const revealAllInView = () => {
       const vh = window.innerHeight || 900;
@@ -134,6 +142,7 @@ function PackagesPage() {
   return (
     <main className="page-shell" style={{ background: "var(--paper)" }}>
       <GrainOverlay />
+      {christmasMode && <SnowfallCanvas density={0.75} />}
       <CustomCursor />
       <header className="packages-header">
         <div className="packages-header__inner">
@@ -142,9 +151,9 @@ function PackagesPage() {
             className="brand-lockup"
             aria-label="ORU BOX by BUILDICY home"
           >
-            <img src="/images/oru-box-icon.webp" alt="ORU BOX logo" width={155} height={240} className="brand-lockup__icon" decoding="async" fetchPriority="high" />
+            <img src={logoIconSrc} alt="ORU BOX logo" width={logoIconSize.width} height={logoIconSize.height} className="brand-lockup__icon" decoding="async" fetchPriority="high" />
             <div className="brand-lockup__text">
-              <img src="/images/oru-box-wordmark.webp" alt="oru box" width={420} height={126} className="brand-lockup__wordmark" decoding="async" fetchPriority="high" />
+              <img src={logoWordmarkSrc} alt="oru box" width={logoWordmarkSize.width} height={logoWordmarkSize.height} className="brand-lockup__wordmark" decoding="async" fetchPriority="high" />
               <span className="brand-lockup__by">
                 <span>by</span>
                 <img src="/images/buildicy-logo.webp" alt="BUILDICY" width={64} height={60} className="brand-lockup__by-logo" decoding="async" />

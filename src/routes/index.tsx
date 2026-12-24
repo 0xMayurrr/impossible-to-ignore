@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import type { AdminProject, AdminReel } from "../lib/admin-store";
+import { useChristmasMode } from "../lib/theme-settings";
 
 const SUPABASE_URL = "https://vjoidsvqghfviiqluhcq.supabase.co";
 const SUPABASE_KEY = "sb_publishable_ej0zYqQqayLZA-cKafW2hQ_Wh81NmwT";
@@ -23,6 +24,15 @@ import {
   useScrollPhysics,
 } from "../components/MotionEffects";
 import {
+  ButtonSnowCap,
+  CandyHolly,
+  FooterCornerLights,
+  HeaderSnowCap,
+  SantaHat,
+  SnowfallCanvas,
+  StringLights,
+} from "../components/ChristmasEffects";
+import {
   ArrowRight,
   ArrowUpRight,
   Bot,
@@ -32,6 +42,7 @@ import {
   Instagram,
   Megaphone,
   Menu,
+  MessageCircle,
   Phone,
   Play,
   Volume2,
@@ -731,7 +742,12 @@ const RAIL_ITEMS = [
 
 function Index() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const christmasMode = useChristmasMode();
   const { scrolled, activeSection } = useScrollPhysics(SECTION_IDS);
+  const logoIconSrc = christmasMode ? "/images/oru-box-icon-xmas.webp" : "/images/oru-box-icon.webp";
+  const logoWordmarkSrc = christmasMode ? "/images/oru-box-wordmark-xmas.webp" : "/images/oru-box-wordmark.webp";
+  const logoIconSize = christmasMode ? { width: 220, height: 280 } : { width: 155, height: 240 };
+  const logoWordmarkSize = christmasMode ? { width: 520, height: 159 } : { width: 420, height: 126 };
   const [playingReel, setPlayingReel] = useState<string | null>(null);
   const [unmutedReel, setUnmutedReel] = useState<string | null>(null);
   const [introSlide, setIntroSlide] = useState(0);
@@ -814,7 +830,7 @@ function Index() {
     };
   }, [adminProjects, adminReels]);
 
-  // Defer hero background video stream until after paint (and respect Data Saver / reduced motion)
+  // Keep hero background video playing immediately when visible (respects Data Saver / reduced motion)
   useEffect(() => {
     const hero = heroSectionRef.current;
     const video = heroVideoRef.current;
@@ -832,10 +848,8 @@ function Index() {
       }
     };
 
-    const startTimer = window.setTimeout(() => {
-      ensureHeroVideo();
-      video.play().catch(() => {});
-    }, 350);
+    ensureHeroVideo();
+    video.play().catch(() => {});
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -851,10 +865,7 @@ function Index() {
       { threshold: 0.05 },
     );
     observer.observe(hero);
-    return () => {
-      window.clearTimeout(startTimer);
-      observer.disconnect();
-    };
+    return () => observer.disconnect();
   }, []);
 
   // Lazy-load reel videos only when approaching viewport, and play/pause automatically
@@ -969,15 +980,32 @@ function Index() {
   return (
     <main className="page-shell">
       <GrainOverlay />
+      {christmasMode && <SnowfallCanvas />}
       <CustomCursor />
       <ScrollRail items={RAIL_ITEMS} activeId={activeSection} />
       <div className="scroll-progress" aria-hidden="true" />
-      <header className={scrolled ? "site-header site-header--scrolled" : "site-header"}>
+      <header
+        className={
+          scrolled
+            ? "site-header site-header--scrolled"
+            : christmasMode
+              ? "site-header xmas-header"
+              : "site-header"
+        }
+      >
+        {christmasMode && !scrolled && (
+          <>
+            <HeaderSnowCap />
+            <SantaHat className="xmas-header__hat" />
+            <CandyHolly className="xmas-header__holly" />
+            <StringLights count={14} variant="header" />
+          </>
+        )}
         <div className="site-header__inner">
           <a className="brand-lockup" href="#top" aria-label="ORU BOX by BUILDICY, back to top">
-            <img src="/images/oru-box-icon.webp" alt="ORU BOX logo" width={155} height={240} className="brand-lockup__icon" decoding="async" fetchPriority="high" />
+            <img src={logoIconSrc} alt="ORU BOX logo" width={logoIconSize.width} height={logoIconSize.height} className="brand-lockup__icon" decoding="async" fetchPriority="high" />
             <div className="brand-lockup__text">
-              <img src="/images/oru-box-wordmark.webp" alt="oru box" width={420} height={126} className="brand-lockup__wordmark" decoding="async" fetchPriority="high" />
+              <img src={logoWordmarkSrc} alt="oru box" width={logoWordmarkSize.width} height={logoWordmarkSize.height} className="brand-lockup__wordmark" decoding="async" fetchPriority="high" />
               <span className="brand-lockup__by">
                 <span>by</span>
                 <img src="/images/buildicy-logo.webp" alt="BUILDICY" width={64} height={60} className="brand-lockup__by-logo" decoding="async" />
@@ -1014,27 +1042,52 @@ function Index() {
         </div>
       </header>
 
-      <section className="hero" id="top" ref={heroSectionRef} aria-labelledby="hero-title">
+      <section className={christmasMode ? "hero hero--xmas" : "hero"} id="top" ref={heroSectionRef} aria-labelledby="hero-title">
         <video
           ref={heroVideoRef}
           className="hero-bg-video"
           data-src="/videos/hero-bg-opt.mp4"
           poster="/images/hero-poster.webp"
+          autoPlay
           muted
           loop
           playsInline
-          preload="none"
+          preload="metadata"
           aria-hidden="true"
         />
-        <div className="hero-bg-scrim" aria-hidden="true" />
+        <div className={christmasMode ? "hero-bg-scrim hero-bg-scrim--xmas" : "hero-bg-scrim"} aria-hidden="true" />
+        {christmasMode && (
+          <>
+            <img
+              src="/images/hero-xmas-frame.webp"
+              alt=""
+              width={1440}
+              height={752}
+              className="hero-xmas-frame"
+              decoding="async"
+              fetchPriority="high"
+              aria-hidden="true"
+            />
+            <div className="hero-xmas-glow hero-xmas-glow--tree" aria-hidden="true" />
+            <div className="hero-xmas-glow hero-xmas-glow--lamp" aria-hidden="true" />
+            <div className="hero-xmas-snowbank" aria-hidden="true" />
+          </>
+        )}
         <div className="hero-grid-lines" aria-hidden="true" />
-        <div className="ambient-orb ambient-orb--amber" style={{ left: "8%", top: "12%" }} aria-hidden="true" />
-        <div className="ambient-orb ambient-orb--acid" style={{ right: "6%", bottom: "6%" }} aria-hidden="true" />
+        {!christmasMode && (
+          <>
+            <div className="ambient-orb ambient-orb--amber" style={{ left: "8%", top: "12%" }} aria-hidden="true" />
+            <div className="ambient-orb ambient-orb--acid" style={{ right: "6%", bottom: "6%" }} aria-hidden="true" />
+          </>
+        )}
         <CursorAura color="amber" />
         <div className="hero-center">
           <div className="hero-copy-block">
-            <h1 className="hero-title" id="hero-title" aria-label="We build brands impossible to ignore.">
-              <JellyText text="WE BUILD BRANDS" />
+            <h1 className={christmasMode ? "hero-title hero-title--xmas" : "hero-title"} id="hero-title" aria-label="We build brands impossible to ignore.">
+              <span className="hero-line-wrap">
+                <JellyText text="WE BUILD BRANDS" />
+                {christmasMode && <SantaHat className="hero-title__santa-hat" />}
+              </span>
               <br />
               <JellyText text="IMPOSSIBLE" highlight /> <JellyText text="TO IGNORE." />
             </h1>
@@ -1042,16 +1095,36 @@ function Index() {
               Creative digital marketing &amp; technology built to turn attention into growth.
             </p>
             <div className="hero-actions">
-              <MagneticWrap>
-                <a className="button button--pink" href="#work" data-cursor="VIEW">
-                  SEE OUR WORK <ArrowRight size={18} />
-                </a>
-              </MagneticWrap>
-              <MagneticWrap strength={0.2}>
-                <a className="hero-text-cta" href="#packages" data-cursor="PRICING">
-                  VIEW PACKAGES <ArrowUpRight size={16} />
-                </a>
-              </MagneticWrap>
+              {christmasMode ? (
+                <>
+                  <MagneticWrap>
+                    <span className="xmas-cta-wrap">
+                      <ButtonSnowCap />
+                      <a className="button button--xmas-primary" href="#work" data-cursor="VIEW">
+                        SEE OUR WORK <ArrowRight size={18} />
+                      </a>
+                    </span>
+                  </MagneticWrap>
+                  <MagneticWrap strength={0.2}>
+                    <a className="button button--xmas-glass" href="#packages" data-cursor="PRICING">
+                      VIEW PACKAGES <ArrowUpRight size={16} />
+                    </a>
+                  </MagneticWrap>
+                </>
+              ) : (
+                <>
+                  <MagneticWrap>
+                    <a className="button button--pink" href="#work" data-cursor="VIEW">
+                      SEE OUR WORK <ArrowRight size={18} />
+                    </a>
+                  </MagneticWrap>
+                  <MagneticWrap strength={0.2}>
+                    <a className="hero-text-cta" href="#packages" data-cursor="PRICING">
+                      VIEW PACKAGES <ArrowUpRight size={16} />
+                    </a>
+                  </MagneticWrap>
+                </>
+              )}
             </div>
           </div>
         </div>
@@ -1280,9 +1353,9 @@ function Index() {
           <div className="intro-side" data-reveal="left">
             <p className="eyebrow intro-label"><span className="eyebrow__dot" /> GOOD WORK SHOULD BE HARD TO MISS</p>
             <div className="brand-lockup brand-lockup--intro" onClick={(e) => e.stopPropagation()}>
-              <img src="/images/oru-box-icon.webp" alt="ORU BOX logo" width={155} height={240} className="brand-lockup__icon" loading="lazy" decoding="async" />
+              <img src={logoIconSrc} alt="ORU BOX logo" width={logoIconSize.width} height={logoIconSize.height} className="brand-lockup__icon" loading="lazy" decoding="async" />
               <div className="brand-lockup__text">
-                <img src="/images/oru-box-wordmark.webp" alt="oru box" width={420} height={126} className="brand-lockup__wordmark" loading="lazy" decoding="async" />
+                <img src={logoWordmarkSrc} alt="oru box" width={logoWordmarkSize.width} height={logoWordmarkSize.height} className="brand-lockup__wordmark" loading="lazy" decoding="async" />
                 <span className="brand-lockup__by">
                   <span>by</span>
                   <img src="/images/buildicy-logo.webp" alt="BUILDICY" width={64} height={60} className="brand-lockup__by-logo" loading="lazy" decoding="async" />
@@ -1495,38 +1568,100 @@ function Index() {
         </div>
       </section>
 
-      <section className="final-cta" id="final-cta">
-        <div className="ambient-orb ambient-orb--amber" style={{ left: "10%", top: "18%" }} aria-hidden="true" />
-        <div className="ambient-orb ambient-orb--acid" style={{ right: "8%", bottom: "8%" }} aria-hidden="true" />
+      <section className={christmasMode ? "final-cta final-cta--xmas" : "final-cta"} id="final-cta">
+        {christmasMode ? (
+          <>
+            <FooterCornerLights />
+            <div className="final-cta__tree-wrap" aria-hidden="true">
+              <div className="final-cta__tree-aura" />
+              <img
+                src="/images/footer-xmas-tree.webp"
+                alt=""
+                width={599}
+                height={660}
+                className="final-cta__tree-img"
+                loading="lazy"
+                decoding="async"
+              />
+              <span className="final-cta__star-spark" />
+            </div>
+            <div className="final-cta__floor-glow" aria-hidden="true" />
+            <span className="final-cta__flake final-cta__flake--one" aria-hidden="true">❄</span>
+            <span className="final-cta__flake final-cta__flake--two" aria-hidden="true">❅</span>
+            <span className="final-cta__flake final-cta__flake--three" aria-hidden="true">❄</span>
+          </>
+        ) : (
+          <>
+            <div className="ambient-orb ambient-orb--amber" style={{ left: "10%", top: "18%" }} aria-hidden="true" />
+            <div className="ambient-orb ambient-orb--acid" style={{ right: "8%", bottom: "8%" }} aria-hidden="true" />
+          </>
+        )}
         <CursorAura color="amber" />
         <div className="final-cta__inner" data-reveal="scale">
-          <p className="eyebrow"><span className="eyebrow__dot eyebrow__dot--pink" /> WORK WITH US</p>
-          <h2>LET&apos;S MAKE<br />SOMETHING <span>IMPOSSIBLE</span><br />TO IGNORE<span className="final-cta__period">.</span></h2>
+          <p className="eyebrow">
+            <span className={christmasMode ? "eyebrow__dot eyebrow__dot--gold" : "eyebrow__dot eyebrow__dot--pink"} /> WORK WITH US
+          </p>
+          {christmasMode ? (
+            <h2 className="final-cta__title--xmas">
+              <span className="final-cta__hat-line">
+                <SantaHat className="final-cta__santa-hat" />
+                LET&apos;S MAKE
+              </span>
+              <br />
+              SOMETHING
+              <br />
+              <span className="final-cta__accent-xmas">IMPOSSIBLE</span>
+              <br />
+              TO IGNORE<span className="final-cta__period-xmas">.</span>
+            </h2>
+          ) : (
+            <h2>LET&apos;S MAKE<br />SOMETHING <span>IMPOSSIBLE</span><br />TO IGNORE<span className="final-cta__period">.</span></h2>
+          )}
           <div className="final-cta__bottom">
-            <p>GOT A PROJECT IN MIND?<br />GET A QUOTE DIRECTLY.</p>
+            {christmasMode ? (
+              <p className="final-cta__sub-xmas">
+                GOT A PROJECT IN MIND?<br />GET A <span className="final-cta__quote-word">QUOTE</span> DIRECTLY.
+              </p>
+            ) : (
+              <p>GOT A PROJECT IN MIND?<br />GET A QUOTE DIRECTLY.</p>
+            )}
             <div className="final-cta__actions">
               <MagneticWrap>
-                <a className="button button--pink" href="tel:+919150890205" data-cursor="CALL">
-                  <Phone size={17} /> GET QUOTE · 9150890205
+                <a
+                  className={christmasMode ? "button button--footer-gold" : "button button--pink"}
+                  href="tel:+919150890205"
+                  data-cursor="CALL"
+                >
+                  <Phone size={17} /> GET QUOTE · 9150890205 {christmasMode && <ArrowRight size={17} />}
                 </a>
               </MagneticWrap>
               <MagneticWrap strength={0.22}>
-                <a className="button button--outline-light" href="https://wa.me/919150890205" target="_blank" rel="noreferrer" data-cursor="CHAT">
-                  WHATSAPP US <ArrowUpRight size={17} />
+                <a
+                  className={christmasMode ? "button button--footer-whatsapp" : "button button--outline-light"}
+                  href="https://wa.me/919150890205"
+                  target="_blank"
+                  rel="noreferrer"
+                  data-cursor="CHAT"
+                >
+                  {christmasMode && <MessageCircle size={17} />} WHATSAPP US <ArrowUpRight size={17} />
                 </a>
               </MagneticWrap>
             </div>
           </div>
-          <span className="final-spark final-spark--one" aria-hidden="true">✳</span>
-          <span className="final-spark final-spark--two" aria-hidden="true">✴</span>
+          {!christmasMode && (
+            <>
+              <span className="final-spark final-spark--one" aria-hidden="true">✳</span>
+              <span className="final-spark final-spark--two" aria-hidden="true">✴</span>
+            </>
+          )}
         </div>
       </section>
 
-      <footer className="site-footer">
+      <footer className={christmasMode ? "site-footer site-footer--xmas" : "site-footer"}>
         <a className="brand-lockup brand-lockup--dark brand-lockup--footer" href="#top" aria-label="ORU BOX by BUILDICY, back to top">
-          <img src="/images/oru-box-icon.webp" alt="ORU BOX logo" width={155} height={240} className="brand-lockup__icon" loading="lazy" decoding="async" />
+          <img src={logoIconSrc} alt="ORU BOX logo" width={logoIconSize.width} height={logoIconSize.height} className="brand-lockup__icon" loading="lazy" decoding="async" />
           <div className="brand-lockup__text">
-            <img src="/images/oru-box-wordmark.webp" alt="oru box" width={420} height={126} className="brand-lockup__wordmark" loading="lazy" decoding="async" />
+            <img src={logoWordmarkSrc} alt="oru box" width={logoWordmarkSize.width} height={logoWordmarkSize.height} className="brand-lockup__wordmark" loading="lazy" decoding="async" />
             <span className="brand-lockup__by">
               <span>by</span>
               <img src="/images/buildicy-logo.webp" alt="BUILDICY" width={64} height={60} className="brand-lockup__by-logo" loading="lazy" decoding="async" />
