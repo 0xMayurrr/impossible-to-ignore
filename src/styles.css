@@ -209,6 +209,14 @@ button { font: inherit; }
 .brand-lockup__icon { display: block; height: 84px; object-fit: contain; width: auto; }
 .brand-lockup__text { display: flex; flex-direction: column; gap: 5px; }
 .brand-lockup__wordmark { display: block; height: 44px; object-fit: contain; object-position: left; width: auto; }
+.brand-lockup__wordmark--svg { width: auto; }
+.brand-lockup-link { display: inline-flex; text-decoration: none; }
+.region-toggle { align-items: center; background: var(--paper-muted); border: 1.5px solid var(--ink); border-radius: 999px; display: inline-flex; gap: 2px; padding: 3px; }
+.region-toggle--compact { flex-shrink: 0; }
+.region-toggle__btn { background: transparent; border: 0; border-radius: 999px; color: oklch(0.35 0.01 286); cursor: pointer; font-size: 10px; font-weight: 800; letter-spacing: .12em; padding: 6px 12px; transition: background .2s ease, color .2s ease; }
+.region-toggle--compact .region-toggle__btn { font-size: 9px; padding: 5px 10px; }
+.region-toggle__btn--active { background: var(--ink); color: var(--paper); }
+.packages-heading-right { align-items: flex-end; display: flex; flex-direction: column; gap: 14px; }
 .brand-lockup--dark .brand-lockup__wordmark { filter: drop-shadow(0 0 2px oklch(1 0 0 / 90%)) drop-shadow(0 2px 8px oklch(0 0 0 / 45%)); }
 .brand-lockup__by { align-items: center; color: oklch(0.35 0.01 286); display: inline-flex; font-size: 12px; font-weight: 700; gap: 6px; letter-spacing: .12em; line-height: 1; text-transform: uppercase; }
 .brand-lockup__by strong { color: var(--ink); font-weight: 800; letter-spacing: .14em; }
@@ -354,6 +362,9 @@ button { font: inherit; }
 .package-custom h3 { font-family: var(--font-display); font-size: clamp(2rem, 3vw, 2.8rem); font-weight: 900; letter-spacing: -.02em; line-height: .9; margin: 0 0 8px; text-transform: uppercase; }
 .package-custom p { color: oklch(0.36 0.01 286); font-size: 13.5px; line-height: 1.45; margin: 0; max-width: 580px; }
 .package-custom__cta { flex-shrink: 0; }
+.packages-policy-strip { background: var(--paper-muted); border: 1px solid var(--line-ink); display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 18px; padding: 14px 20px; }
+.packages-policy-strip span { color: oklch(0.36 0.01 286); font-size: 11.5px; line-height: 1.4; }
+.packages-policy-strip strong { color: var(--ink); font-weight: 700; }
 
 .work-section { background: var(--paper); padding: clamp(97px, 10.8vw, 155px) 0 clamp(94px, 11vw, 160px); }
 .work-heading { margin-bottom: 61px; }
@@ -452,7 +463,7 @@ button { font: inherit; }
 .final-spark--one { right: 7%; top: 15%; transform: rotate(17deg); }
 .final-spark--two { color: var(--hot-pink); font-size: clamp(2.4rem, 4vw, 4.5rem); right: 1%; top: 47%; transform: rotate(-10deg); }
 
-.site-footer { align-items: center; background: var(--ink); border-top: 1px solid oklch(1 0 0 / 12%); color: var(--paper); display: flex; gap: 25px; justify-content: space-between; padding: 28px 4.5vw; }
+.site-footer { align-items: center; background: var(--ink); border-top: 1px solid oklch(1 0 0 / 12%); color: var(--paper); display: flex; gap: 25px; justify-content: space-between; padding: 28px clamp(4.5vw, 7.5vw, 115px) 28px 4.5vw; }
 .wordmark--footer { color: var(--paper); font-size: 25px; }
 .wordmark--footer .wordmark__bolt svg { height: 19px; width: 19px; }
 .footer-contact { align-items: center; display: flex; flex-direction: column; gap: 4px; text-align: center; }
@@ -540,6 +551,7 @@ button { font: inherit; }
   .service-grid, .package-grid { gap: 16px; grid-template-columns: 1fr; }
   .package-custom { align-items: flex-start; flex-direction: column; padding: 22px 20px; }
   .package-custom__cta { width: 100%; }
+  .packages-heading-right { align-items: flex-start; }
   .service-card { min-height: 303px; padding: 20px; }
   .service-card h3 { font-size: clamp(3.5rem, 13vw, 5.1rem); margin: 43px 0 14px; }
   .service-card > p { font-size: 11px; max-width: 340px; }

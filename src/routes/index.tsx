@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import type { AdminProject, AdminReel } from "../lib/admin-store";
 import { useChristmasMode } from "../lib/theme-settings";
+import { useMarketRegion, type MarketRegion } from "../lib/region";
+import { BrandLockup, RegionToggle } from "../components/BrandLockup";
 
 const SUPABASE_URL = "https://vjoidsvqghfviiqluhcq.supabase.co";
 const SUPABASE_KEY = "sb_publishable_ej0zYqQqayLZA-cKafW2hQ_Wh81NmwT";
@@ -224,75 +226,145 @@ const introSlides = [
   },
 ] as const;
 
-const packages = [
-  {
-    number: "01",
-    name: "Starter",
-    tagline: "Essential web & social launch for growing brands.",
-    featured: false,
-    setup: [
-      "5-page custom website",
-      "Domain + hosting (Year 1 included)",
-      "FAQ chatbot setup",
-      "Basic Google Business Profile & social setup",
-      "Basic SEO setup (keywords, on-page, speed)",
-    ],
-    monthly: [
-      "4 Reels / month (shoot, edit, post)",
-      "1 Free Reel Views Boost",
-      "Basic local SEO",
-      "Posting & page management",
-      "Basic chatbot maintenance",
-      "1 website edit / month",
-    ],
-    quoteUrl: "https://wa.me/919150890205?text=Hi%20ORU%20BOX%20by%20BUILDICY%2C%20I%27d%20like%20a%20quote%20for%20the%20Starter%20package.",
-  },
-  {
-    number: "02",
-    name: "Growth",
-    tagline: "Our most popular full-stack web, reels & ads engine.",
-    featured: true,
-    badge: "MOST POPULAR",
-    setup: [
-      "8-page custom website",
-      "Domain + hosting (Year 1 included)",
-      "WhatsApp chatbot setup",
-      "Full Google Business Profile & social setup",
-      "Standard SEO setup (keywords, on-page, speed)",
-    ],
-    monthly: [
-      "8 Reels / month (shoot, edit, post)",
-      "Boosting & ads management included",
-      "Local SEO + 2 blogs / month",
-      "Posting & page management",
-      "Standard chatbot maintenance",
-      "2 website edits / month",
-    ],
-    quoteUrl: "https://wa.me/919150890205?text=Hi%20ORU%20BOX%20by%20BUILDICY%2C%20I%27d%20like%20a%20quote%20for%20the%20Growth%20package.",
-  },
-  {
-    number: "03",
-    name: "Pro",
-    tagline: "Maximum scale, branding kit & aggressive growth.",
-    featured: false,
-    setup: [
-      "12+ page custom website",
-      "Domain + hosting (Year 1 included)",
-      "WhatsApp bot + lead capture setup",
-      "Full Google Business & social + branding kit",
-      "Advanced SEO setup (keywords, on-page, speed)",
-    ],
-    monthly: [
-      "12 Reels / month (shoot, edit, post)",
-      "Boosting & ads management + monthly report",
-      "Full SEO + 4 blogs / month",
-      "Posting & page management",
-      "Advanced chatbot maintenance",
-      "4 website edits / month",
-    ],
-    quoteUrl: "https://wa.me/919150890205?text=Hi%20ORU%20BOX%20by%20BUILDICY%2C%20I%27d%20like%20a%20quote%20for%20the%20Pro%20package.",
-  },
-] as const;
+const packagesByRegion: Record<
+  MarketRegion,
+  readonly {
+    number: string;
+    name: string;
+    tagline: string;
+    featured: boolean;
+    badge?: string;
+    setup: readonly string[];
+    monthly: readonly string[];
+    quoteUrl: string;
+  }[]
+> = {
+  in: [
+    {
+      number: "01",
+      name: "Starter",
+      tagline: "Essential web & social launch for growing brands.",
+      featured: false,
+      setup: [
+        "5-page custom website",
+        "Domain + hosting (Year 1 included)",
+        "FAQ chatbot setup",
+        "Basic Google Business Profile & social setup",
+        "Basic SEO setup (keywords, on-page, speed)",
+      ],
+      monthly: [
+        "4 Reels / month (shoot, edit, post)",
+        "1 Free Reel Views Boost",
+        "Basic local SEO",
+        "Posting & page management",
+        "Basic chatbot maintenance",
+        "1 website edit / month",
+      ],
+      quoteUrl: "https://wa.me/919150890205?text=Hi%20ORU%20BOX%20by%20BUILDICY%2C%20I%27d%20like%20a%20quote%20for%20the%20Starter%20package.",
+    },
+    {
+      number: "02",
+      name: "Growth",
+      tagline: "Our most popular full-stack web, reels & ads engine.",
+      featured: true,
+      badge: "MOST POPULAR",
+      setup: [
+        "8-page custom website",
+        "Domain + hosting (Year 1 included)",
+        "WhatsApp chatbot setup",
+        "Full Google Business Profile & social setup",
+        "Standard SEO setup (keywords, on-page, speed)",
+      ],
+      monthly: [
+        "8 Reels / month (shoot, edit, post)",
+        "Boosting & ads management included",
+        "Local SEO + 2 blogs / month",
+        "Posting & page management",
+        "Standard chatbot maintenance",
+        "2 website edits / month",
+      ],
+      quoteUrl: "https://wa.me/919150890205?text=Hi%20ORU%20BOX%20by%20BUILDICY%2C%20I%27d%20like%20a%20quote%20for%20the%20Growth%20package.",
+    },
+    {
+      number: "03",
+      name: "Pro",
+      tagline: "Maximum scale, branding kit & aggressive growth.",
+      featured: false,
+      setup: [
+        "12+ page custom website",
+        "Domain + hosting (Year 1 included)",
+        "WhatsApp bot + lead capture setup",
+        "Full Google Business & social + branding kit",
+        "Advanced SEO setup (keywords, on-page, speed)",
+      ],
+      monthly: [
+        "12 Reels / month (shoot, edit, post)",
+        "Boosting & ads management + monthly report",
+        "Full SEO + 4 blogs / month",
+        "Posting & page management",
+        "Advanced chatbot maintenance",
+        "4 website edits / month",
+      ],
+      quoteUrl: "https://wa.me/919150890205?text=Hi%20ORU%20BOX%20by%20BUILDICY%2C%20I%27d%20like%20a%20quote%20for%20the%20Pro%20package.",
+    },
+  ],
+  global: [
+    {
+      number: "01",
+      name: "Starter",
+      tagline: "Entry-level web & social presence for growing businesses.",
+      featured: false,
+      setup: [
+        "5-page business website",
+        "Website setup and launch",
+        "Basic SEO",
+      ],
+      monthly: [
+        "4 Reels per month",
+        "Social media management (up to 2 platforms)",
+        "Ongoing basic SEO & support",
+      ],
+      quoteUrl: "https://wa.me/919150890205?text=Hi%20ONEBOX%20by%20BUILDICY%2C%20I%27d%20like%20a%20quote%20for%20the%20Starter%20package.",
+    },
+    {
+      number: "02",
+      name: "Growth",
+      tagline: "Our flagship digital growth & lead-capture system.",
+      featured: true,
+      badge: "FLAGSHIP",
+      setup: [
+        "8-page business website",
+        "WhatsApp chatbot",
+        "Basic lead capture",
+        "Standard SEO",
+      ],
+      monthly: [
+        "8 Reels per month",
+        "Social media management (up to 3 platforms)",
+        "Standard SEO & chatbot upkeep",
+      ],
+      quoteUrl: "https://wa.me/919150890205?text=Hi%20ONEBOX%20by%20BUILDICY%2C%20I%27d%20like%20a%20quote%20for%20the%20Growth%20package.",
+    },
+    {
+      number: "03",
+      name: "Pro",
+      tagline: "Full-scale web, content, AI & automation workflows.",
+      featured: false,
+      setup: [
+        "12+ page business website",
+        "AI chatbot",
+        "Agreed automation workflows",
+        "Advanced SEO",
+      ],
+      monthly: [
+        "12 Reels per month",
+        "Social media management (up to 4 platforms)",
+        "Advanced SEO & automation upkeep",
+      ],
+      quoteUrl: "https://wa.me/919150890205?text=Hi%20ONEBOX%20by%20BUILDICY%2C%20I%27d%20like%20a%20quote%20for%20the%20Pro%20package.",
+    },
+  ],
+};
 
 const profiles = [
   {
@@ -741,6 +813,9 @@ const RAIL_ITEMS = [
 ] as const;
 
 function Index() {
+  const [region, setRegion] = useMarketRegion();
+  const brandLabel = region === "global" ? "ONEBOX" : "ORU BOX";
+  const activePackages = packagesByRegion[region];
   const [menuOpen, setMenuOpen] = useState(false);
   const christmasMode = useChristmasMode();
   const { scrolled, activeSection } = useScrollPhysics(SECTION_IDS);
@@ -1002,16 +1077,8 @@ function Index() {
           </>
         )}
         <div className="site-header__inner">
-          <a className="brand-lockup" href="#top" aria-label="ORU BOX by BUILDICY, back to top">
-            <img src={logoIconSrc} alt="ORU BOX logo" width={logoIconSize.width} height={logoIconSize.height} className="brand-lockup__icon" decoding="async" fetchPriority="high" />
-            <div className="brand-lockup__text">
-              <img src={logoWordmarkSrc} alt="oru box" width={logoWordmarkSize.width} height={logoWordmarkSize.height} className="brand-lockup__wordmark" decoding="async" fetchPriority="high" />
-              <span className="brand-lockup__by">
-                <span>by</span>
-                <img src="/images/buildicy-logo.webp" alt="BUILDICY" width={64} height={60} className="brand-lockup__by-logo" decoding="async" />
-                <strong>BUILDICY</strong>
-              </span>
-            </div>
+          <a className="brand-lockup-link" href="#top" aria-label={`${brandLabel} by BUILDICY, back to top`}>
+            <BrandLockup region={region} iconSrc={logoIconSrc} wordmarkSrc={logoWordmarkSrc} />
           </a>
 
           <nav
@@ -1024,6 +1091,7 @@ function Index() {
             <a href="#work" onClick={closeMenu}>WORK</a>
             <a href="#reels" onClick={closeMenu}>REELS</a>
             <a href="#about" onClick={closeMenu}>ABOUT</a>
+            <RegionToggle region={region} onChange={setRegion} compact />
             <a className="nav-cta" href="#final-cta" onClick={closeMenu}>
               LET&apos;S GET LOUD <ArrowUpRight size={17} />
             </a>
@@ -1132,7 +1200,7 @@ function Index() {
           <span className="scroll-cue__line" aria-hidden="true" />
           <span>SCROLL FOR THE GOOD STUFF</span>
         </a>
-        <span className="hero-index">INDEPENDENT THINKING. ORU BOX ENERGY.</span>
+        <span className="hero-index">INDEPENDENT THINKING. {brandLabel} ENERGY.</span>
       </section>
 
       <section className="work-section" id="work">
@@ -1352,17 +1420,13 @@ function Index() {
         <div className="section-shell intro-grid">
           <div className="intro-side" data-reveal="left">
             <p className="eyebrow intro-label"><span className="eyebrow__dot" /> GOOD WORK SHOULD BE HARD TO MISS</p>
-            <div className="brand-lockup brand-lockup--intro" onClick={(e) => e.stopPropagation()}>
-              <img src={logoIconSrc} alt="ORU BOX logo" width={logoIconSize.width} height={logoIconSize.height} className="brand-lockup__icon" loading="lazy" decoding="async" />
-              <div className="brand-lockup__text">
-                <img src={logoWordmarkSrc} alt="oru box" width={logoWordmarkSize.width} height={logoWordmarkSize.height} className="brand-lockup__wordmark" loading="lazy" decoding="async" />
-                <span className="brand-lockup__by">
-                  <span>by</span>
-                  <img src="/images/buildicy-logo.webp" alt="BUILDICY" width={64} height={60} className="brand-lockup__by-logo" loading="lazy" decoding="async" />
-                  <strong>BUILDICY</strong>
-                </span>
-              </div>
-            </div>
+            <BrandLockup
+              region={region}
+              iconSrc={logoIconSrc}
+              wordmarkSrc={logoWordmarkSrc}
+              className="brand-lockup--intro"
+              onClick={(e) => e.stopPropagation()}
+            />
             <div className="intro-controls" aria-label="Story slide indicator">
               <span>0{introSlide + 1} / 0{introSlides.length} · CLICK OR SWIPE</span>
               <div className="intro-dots">
@@ -1438,14 +1502,21 @@ function Index() {
         <div className="section-shell">
           <div className="section-heading">
             <div data-reveal="left">
-              <p className="eyebrow"><span className="eyebrow__dot eyebrow__dot--pink" /> WEB &amp; DIGITAL PACKAGES</p>
+              <p className="eyebrow"><span className="eyebrow__dot eyebrow__dot--pink" /> {brandLabel} · WEB &amp; DIGITAL PACKAGES</p>
               <h2>PICK YOUR<br /><span>GROWTH TIER.</span></h2>
             </div>
-            <p className="section-heading__aside" data-reveal="right">Setup + monthly retainer.<br />Custom quotes tailored to your brand.</p>
+            <div className="packages-heading-right" data-reveal="right">
+              <p className="section-heading__aside">
+                {region === "global"
+                  ? "One partner. Complete digital presence."
+                  : "Setup + monthly retainer.\nCustom quotes tailored to your brand."}
+              </p>
+              <RegionToggle region={region} onChange={setRegion} />
+            </div>
           </div>
 
           <div className="package-grid">
-            {packages.map((pkg, index) => (
+            {activePackages.map((pkg, index) => (
               <article
                 className={pkg.featured ? "package-card package-card--featured" : "package-card"}
                 key={pkg.name}
@@ -1496,14 +1567,18 @@ function Index() {
 
           <div className="package-custom" data-reveal="scale">
             <div className="package-custom__copy">
-              <span className="package-custom__eyebrow">04 / CUSTOMISED PACKAGE</span>
+              <span className="package-custom__eyebrow">04 / {region === "global" ? "CUSTOM" : "CUSTOMISED PACKAGE"}</span>
               <h3>NEED A CUSTOM SCOPE?</h3>
-              <p>Mix and match website pages, monthly reels, Meta ads, SEO, and AI automation built specifically for your business goals.</p>
+              <p>
+                {region === "global"
+                  ? "Tailored website development, custom content requirements, advanced AI integrations, and bespoke digital solutions."
+                  : "Mix and match website pages, monthly reels, Meta ads, SEO, and AI automation built specifically for your business goals."}
+              </p>
             </div>
             <MagneticWrap strength={0.22}>
               <a
                 className="button button--black package-custom__cta"
-                href="https://wa.me/919150890205?text=Hi%20ORU%20BOX%20by%20BUILDICY%2C%20I%27d%20like%20a%20customised%20package%20quote."
+                href={`https://wa.me/919150890205?text=Hi%20${encodeURIComponent(brandLabel)}%20by%20BUILDICY%2C%20I%27d%20like%20a%20customised%20package%20quote.`}
                 target="_blank"
                 rel="noreferrer"
                 data-cursor="CHAT"
@@ -1642,16 +1717,13 @@ function Index() {
       </section>
 
       <footer className={christmasMode ? "site-footer site-footer--xmas" : "site-footer"}>
-        <a className="brand-lockup brand-lockup--dark brand-lockup--footer" href="#top" aria-label="ORU BOX by BUILDICY, back to top">
-          <img src={logoIconSrc} alt="ORU BOX logo" width={logoIconSize.width} height={logoIconSize.height} className="brand-lockup__icon" loading="lazy" decoding="async" />
-          <div className="brand-lockup__text">
-            <img src={logoWordmarkSrc} alt="oru box" width={logoWordmarkSize.width} height={logoWordmarkSize.height} className="brand-lockup__wordmark" loading="lazy" decoding="async" />
-            <span className="brand-lockup__by">
-              <span>by</span>
-              <img src="/images/buildicy-logo.webp" alt="BUILDICY" width={64} height={60} className="brand-lockup__by-logo" loading="lazy" decoding="async" />
-              <strong>BUILDICY</strong>
-            </span>
-          </div>
+        <a className="brand-lockup-link" href="#top" aria-label={`${brandLabel} by BUILDICY, back to top`}>
+          <BrandLockup
+            region={region}
+            iconSrc={logoIconSrc}
+            wordmarkSrc={logoWordmarkSrc}
+            className="brand-lockup--dark brand-lockup--footer"
+          />
         </a>
         <div className="footer-contact">
           <span>WORK WITH US / GET A QUOTE</span>
