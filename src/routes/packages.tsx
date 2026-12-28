@@ -36,7 +36,7 @@ const CLIENT_PACKAGES_BY_REGION: Record<MarketRegion, readonly ClientPackageItem
     {
       number: "01",
       name: "Starter",
-      tagline: "Essential web & social launch for growing businesses.",
+      tagline: "Digital foundation & social launch for Indian startups and growing businesses.",
       setupFee: "₹17,999",
       monthlyFee: "₹8,999",
       christmasOffer: "+1 Free Reel Views Boost & Priority Setup",
@@ -62,7 +62,7 @@ const CLIENT_PACKAGES_BY_REGION: Record<MarketRegion, readonly ClientPackageItem
     {
       number: "02",
       name: "Growth",
-      tagline: "Our recommended full-stack web, reels & ads growth engine.",
+      tagline: "Our most popular mix of website, Reels, SEO & ads management for scaling brands.",
       setupFee: "₹23,999",
       monthlyFee: "₹11,999",
       christmasOffer: "+2 Free Reel Boosts & 7-Day Priority Launch",
@@ -89,7 +89,7 @@ const CLIENT_PACKAGES_BY_REGION: Record<MarketRegion, readonly ClientPackageItem
     {
       number: "03",
       name: "Pro",
-      tagline: "Maximum scale, branding kit & aggressive content output.",
+      tagline: "Complete web, content, branding kit & SEO package for growing businesses.",
       setupFee: "₹27,999",
       monthlyFee: "₹13,999",
       christmasOffer: "Free Ad Creative Kit & 7-Day Priority Launch",
@@ -117,7 +117,7 @@ const CLIENT_PACKAGES_BY_REGION: Record<MarketRegion, readonly ClientPackageItem
     {
       number: "01",
       name: "Starter",
-      tagline: "Entry-level web & social presence for growing businesses.",
+      tagline: "Dedicated foundation & monthly social upkeep for growing international businesses.",
       setupFee: "$399",
       monthlyFee: "$149",
       christmasOffer: "+1 Free Reel Boost & Priority Setup",
@@ -138,7 +138,7 @@ const CLIENT_PACKAGES_BY_REGION: Record<MarketRegion, readonly ClientPackageItem
     {
       number: "02",
       name: "Growth",
-      tagline: "Our flagship package — complete digital presence & lead capture.",
+      tagline: "Our flagship monthly partnership — website, Reels, SEO & lead capture managed as one.",
       setupFee: "$699",
       monthlyFee: "$199",
       christmasOffer: "+2 Free Reel Boosts & 7-Day Priority Launch",
@@ -161,7 +161,7 @@ const CLIENT_PACKAGES_BY_REGION: Record<MarketRegion, readonly ClientPackageItem
     {
       number: "03",
       name: "Pro",
-      tagline: "For businesses needing advanced AI, automation & maximum scale.",
+      tagline: "Full outsourced digital partnership with web, content, SEO & agreed automation workflows.",
       setupFee: "$1,999",
       monthlyFee: "$299",
       christmasOffer: "Free Ad Creative Kit & 7-Day Priority Launch",
@@ -260,18 +260,23 @@ function PackagesPage() {
           <div className="section-heading packages-enter" style={{ marginBottom: 44 }}>
             <div>
               <p className="eyebrow">
-                <span className="eyebrow__dot eyebrow__dot--pink" /> {brandLabel} · {region === "global" ? "INTERNATIONAL PACKAGES" : "INDIA PACKAGES"}
+                <span className="eyebrow__dot eyebrow__dot--pink" /> {brandLabel} · {region === "global" ? "OUTSOURCED DIGITAL PARTNERSHIPS" : "INDIA DIGITAL PACKAGES (INR)"}
               </p>
               <h2>
-                GROWTH<br />
-                <span>PACKAGES.</span>
+                {region === "global" ? (
+                  <>MONTHLY<br /><span>PARTNERSHIPS.</span></>
+                ) : (
+                  <>GROWTH<br /><span>PACKAGES.</span></>
+                )}
               </h2>
             </div>
             <div className="packages-heading-right">
               <p className="section-heading__aside">
-                {region === "global"
-                  ? "One partner. Complete digital presence.\nOne-time setup + monthly retainer."
-                  : "One-time setup + monthly retainer.\nBuilt to launch fast and scale cleanly."}
+                {region === "global" ? (
+                  <>Your outsourced digital department.<br />One-time setup + ongoing monthly partnership.</>
+                ) : (
+                  <>Digital services for Indian businesses.<br />One-time setup + monthly retainer in INR.</>
+                )}
               </p>
               <RegionToggle region={region} onChange={setRegion} />
             </div>

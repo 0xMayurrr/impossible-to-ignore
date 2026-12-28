@@ -37,16 +37,16 @@ import {
 import {
   ArrowRight,
   ArrowUpRight,
-  Bot,
   Check,
   ExternalLink,
-  Globe,
   Instagram,
+  Layers,
   Megaphone,
   Menu,
   MessageCircle,
   Phone,
   Play,
+  TrendingUp,
   Volume2,
   VolumeX,
   X,
@@ -181,50 +181,161 @@ const reels = [
   },
 ] as const;
 
-const services = [
-  {
-    number: "01",
-    icon: Megaphone,
-    title: "Digital\nMarketing",
-    details: "Meta Ads, social media, Reels and creative campaigns that give the scroll a reason to stop.",
-    chips: ["META ADS", "SOCIAL", "REELS"],
-    className: "service-card--yellow",
-  },
-  {
-    number: "02",
-    icon: Globe,
-    title: "Web\nDevelopment",
-    details: "Business websites and e-commerce experiences designed to make the next click feel obvious.",
-    chips: ["WEBSITES", "E-COMMERCE", "DESIGN"],
-    className: "service-card--pink",
-  },
-  {
-    number: "03",
-    icon: Bot,
-    title: "AI &\nAutomation",
-    details: "AI agents and intelligent business workflows that take repetitive work off your plate.",
-    chips: ["AI AGENTS", "WORKFLOWS", "AUTOMATION"],
-    className: "service-card--paper",
-  },
-] as const;
+interface ServicePillar {
+  number: string;
+  icon: typeof Layers;
+  title: string;
+  details: string;
+  items: readonly string[];
+  chips: readonly string[];
+  className: string;
+}
 
-const introSlides = [
+const servicesByRegion: Record<MarketRegion, readonly ServicePillar[]> = {
+  in: [
+    {
+      number: "01",
+      icon: Layers,
+      title: "Digital\nFoundation",
+      details:
+        "Clear websites, landing pages, and brand identity built for Indian businesses, startups, and SMEs ready to look credible online.",
+      items: ["Website development", "Landing pages", "Branding"],
+      chips: ["WEBSITES", "LANDING PAGES", "BRANDING"],
+      className: "service-card--yellow",
+    },
+    {
+      number: "02",
+      icon: Megaphone,
+      title: "Digital\nPresence",
+      details:
+        "Consistent social media, Reels, and creative design that keep your brand active, approachable, and easy to remember.",
+      items: ["Social media management", "Reels and content creation", "Graphic design"],
+      chips: ["SOCIAL MEDIA", "REELS", "GRAPHIC DESIGN"],
+      className: "service-card--pink",
+    },
+    {
+      number: "03",
+      icon: TrendingUp,
+      title: "Digital\nGrowth",
+      details:
+        "Practical SEO, digital strategy, and website optimisation focused on turning online attention into steady enquiries.",
+      items: ["SEO", "Digital strategy", "Website optimisation"],
+      chips: ["SEO", "STRATEGY", "OPTIMISATION"],
+      className: "service-card--paper",
+    },
+  ],
+  global: [
+    {
+      number: "01",
+      icon: Layers,
+      title: "Digital\nFoundation",
+      details:
+        "Websites, landing pages, brand identity, and ongoing website maintenance managed seamlessly by one dedicated team.",
+      items: ["Website development", "Landing pages", "Brand identity", "Website maintenance"],
+      chips: ["WEBSITES", "LANDING PAGES", "BRAND IDENTITY", "MAINTENANCE"],
+      className: "service-card--yellow",
+    },
+    {
+      number: "02",
+      icon: Megaphone,
+      title: "Digital\nPresence",
+      details:
+        "Social media management, Reels, graphic design, and brand consistency executed on a reliable monthly partnership.",
+      items: [
+        "Social media management",
+        "Reels and content creation",
+        "Graphic design",
+        "Brand consistency",
+      ],
+      chips: ["SOCIAL", "REELS", "DESIGN", "CONSISTENCY"],
+      className: "service-card--pink",
+    },
+    {
+      number: "03",
+      icon: TrendingUp,
+      title: "Digital\nGrowth",
+      details:
+        "SEO, digital strategy, website optimisation, and continuous digital performance improvement across target markets.",
+      items: [
+        "SEO",
+        "Digital strategy",
+        "Website optimisation",
+        "Digital performance improvement",
+      ],
+      chips: ["SEO", "STRATEGY", "OPTIMISATION", "PERFORMANCE"],
+      className: "service-card--paper",
+    },
+  ],
+};
+
+const heroByRegion: Record<
+  MarketRegion,
   {
-    line1: "Small scroll.",
-    line2: "Big main-character energy.",
-    body: "We bring sharp creative, digital craft and a healthy dislike of “just another” to the brands we build with.",
+    line1: string;
+    highlight: string;
+    afterHighlight: string;
+    ariaLabel: string;
+    sub: string;
+    badge: string;
+  }
+> = {
+  in: {
+    line1: "YOUR DIGITAL",
+    highlight: "GROWTH",
+    afterHighlight: "PARTNER.",
+    ariaLabel: "Your Digital Growth Partner.",
+    sub: "We help businesses build a powerful digital presence through creative solutions, technology and consistent execution.",
+    badge: "INDIA · ORU BOX BY BUILDICY",
   },
-  {
-    line1: "Zero templates.",
-    line2: "Built to own the feed.",
-    body: "Every website, reel, and campaign is engineered from scratch to stop the thumb and drive real growth.",
+  global: {
+    line1: "YOUR ENTIRE DIGITAL TEAM.",
+    highlight: "ONE",
+    afterHighlight: "SUBSCRIPTION.",
+    ariaLabel: "Your Entire Digital Team. One Subscription.",
+    sub: "From websites and branding to content and digital growth, ONEBOX helps businesses manage their digital presence through one dedicated team.",
+    badge: "INTERNATIONAL · ONEBOX BY BUILDICY",
   },
-  {
-    line1: "Fast ships.",
-    line2: "Impossible to ignore.",
-    body: "Strategy, production, and AI automation under one roof—moving at the speed your brand deserves.",
-  },
-] as const;
+};
+
+const introSlidesByRegion: Record<
+  MarketRegion,
+  readonly { line1: string; line2: string; body: string }[]
+> = {
+  in: [
+    {
+      line1: "Built for India.",
+      line2: "Made to grow with you.",
+      body: "We partner with Indian businesses, startups, SMEs, and growing brands to build a sharper, more consistent digital presence.",
+    },
+    {
+      line1: "Zero templates.",
+      line2: "Built to own the feed.",
+      body: "Every website, reel, and campaign is crafted from scratch to stop the scroll and support real business enquiries.",
+    },
+    {
+      line1: "One partner.",
+      line2: "Consistent execution.",
+      body: "Digital foundation, daily presence, and steady growth handled under one roof — approachable, creative, and built for the Indian market.",
+    },
+  ],
+  global: [
+    {
+      line1: "One dedicated team.",
+      line2: "Your digital department.",
+      body: "ONEBOX gives international businesses a single outsourced team for websites, branding, social media, and ongoing growth.",
+    },
+    {
+      line1: "Monthly rhythm.",
+      line2: "Consistent across channels.",
+      body: "No juggling separate freelancers or agencies. One ongoing partnership keeps your website, content, and brand identity aligned.",
+    },
+    {
+      line1: "Built for scale.",
+      line2: "Ready for any market.",
+      body: "Starting with ambitious real estate agencies in Dubai, UAE — engineered to support growing businesses across international markets.",
+    },
+  ],
+};
 
 const packagesByRegion: Record<
   MarketRegion,
@@ -243,7 +354,7 @@ const packagesByRegion: Record<
     {
       number: "01",
       name: "Starter",
-      tagline: "Essential web & social launch for growing brands.",
+      tagline: "Digital foundation & social launch for Indian startups and growing businesses.",
       featured: false,
       setup: [
         "5-page custom website",
@@ -265,7 +376,7 @@ const packagesByRegion: Record<
     {
       number: "02",
       name: "Growth",
-      tagline: "Our most popular full-stack web, reels & ads engine.",
+      tagline: "Our most popular mix of website, Reels, SEO & ads management for scaling brands.",
       featured: true,
       badge: "MOST POPULAR",
       setup: [
@@ -288,7 +399,7 @@ const packagesByRegion: Record<
     {
       number: "03",
       name: "Pro",
-      tagline: "Maximum scale, branding kit & aggressive growth.",
+      tagline: "Complete web, content, branding kit & SEO package for growing businesses.",
       featured: false,
       setup: [
         "12+ page custom website",
@@ -312,7 +423,7 @@ const packagesByRegion: Record<
     {
       number: "01",
       name: "Starter",
-      tagline: "Entry-level web & social presence for growing businesses.",
+      tagline: "Dedicated foundation & monthly social upkeep for growing international businesses.",
       featured: false,
       setup: [
         "5-page business website",
@@ -329,7 +440,7 @@ const packagesByRegion: Record<
     {
       number: "02",
       name: "Growth",
-      tagline: "Our flagship digital growth & lead-capture system.",
+      tagline: "Our flagship monthly partnership — website, Reels, SEO & lead capture managed as one.",
       featured: true,
       badge: "FLAGSHIP",
       setup: [
@@ -348,7 +459,7 @@ const packagesByRegion: Record<
     {
       number: "03",
       name: "Pro",
-      tagline: "Full-scale web, content, AI & automation workflows.",
+      tagline: "Full outsourced digital partnership with web, content, SEO & agreed automation workflows.",
       featured: false,
       setup: [
         "12+ page business website",
@@ -470,6 +581,34 @@ const capabilities = [
   "BRANDING & DESIGN",
 ] as const;
 
+const capabilitiesByRegion: Record<MarketRegion, readonly string[]> = {
+  in: [
+    "WEBSITE DEVELOPMENT",
+    "LANDING PAGES",
+    "BRANDING",
+    "SOCIAL MEDIA MANAGEMENT",
+    "REELS & CONTENT CREATION",
+    "GRAPHIC DESIGN",
+    "SEO & LOCAL SEO",
+    "DIGITAL STRATEGY",
+    "WEBSITE OPTIMISATION",
+    "WHATSAPP CHATBOTS",
+  ],
+  global: [
+    "WEBSITE DEVELOPMENT",
+    "LANDING PAGES",
+    "BRAND IDENTITY",
+    "WEBSITE MAINTENANCE",
+    "SOCIAL MEDIA MANAGEMENT",
+    "REELS & CONTENT CREATION",
+    "GRAPHIC DESIGN",
+    "BRAND CONSISTENCY",
+    "SEO & DIGITAL STRATEGY",
+    "WEBSITE OPTIMISATION",
+    "DIGITAL PERFORMANCE IMPROVEMENT",
+  ],
+};
+
 const industries = [
   "Fashion & E-Commerce",
   "Restaurants & Nightlife",
@@ -481,6 +620,77 @@ const industries = [
   "Events & Celebrations",
   "Fitness & Wellness",
 ] as const;
+
+const faqsByRegion: Record<MarketRegion, readonly { q: string; a: string }[]> = {
+  in: [
+    {
+      q: "What services does ORU BOX by BUILDICY offer?",
+      a: "We organise our work into three core pillars under one roof: Digital Foundation (website development, landing pages, and branding), Digital Presence (social media management, Reels and content creation, and graphic design), and Digital Growth (SEO, digital strategy, and website optimisation) — plus chatbot and ads support inside our growth packages.",
+    },
+    {
+      q: "How much does a website or digital marketing package cost?",
+      a: "We offer three INR-priced tiers — Starter (5-page custom website, FAQ chatbot, basic SEO, and 4 Reels/month), Growth (8-page website, WhatsApp chatbot, ads management, local SEO + blogs, and 8 Reels/month), and Pro (12+ page website, lead-capture bot, branding kit, full SEO, and 12 Reels/month) — plus custom scopes. Call or WhatsApp +91 91508 90205 for a quote.",
+    },
+    {
+      q: "Do you handle Instagram Reels shooting, editing, posting, and Meta Ads?",
+      a: "Yes. Every monthly retainer covers end-to-end social media production — concept planning, shooting, high-retention editing, posting, page management, and boosting or Meta Ads campaigns designed to turn views into qualified leads and store visits.",
+    },
+    {
+      q: "How can AI automation and WhatsApp chatbots help my business?",
+      a: "Our AI agents and WhatsApp chatbots answer customer questions 24/7, qualify leads instantly, capture enquiries directly from Instagram or your website, and automate repetitive follow-ups so your team spends less time replying manually and closes more sales.",
+    },
+    {
+      q: "Are your websites mobile-friendly, fast, and SEO-optimized?",
+      a: "Every website we build is custom-coded with zero templates, mobile-first responsive layouts, compressed WebP media, clean semantic HTML, structured JSON-LD schema, on-page keyword targeting, and technical speed optimization to help your brand rank organically on Google.",
+    },
+    {
+      q: "Which industries and businesses do you work with?",
+      a: "Our live client portfolio spans fashion and e-commerce, confectionery manufacturing, travel and hospitality, restaurants and nightlife, food brands, real estate and construction, education, automotive, events, and fitness studios across India and beyond.",
+    },
+  ],
+  global: [
+    {
+      q: "What services does ONEBOX by BUILDICY offer?",
+      a: "ONEBOX acts as your outsourced digital department across three core pillars: Digital Foundation (website development, landing pages, brand identity, and website maintenance), Digital Presence (social media management, Reels and content creation, graphic design, and brand consistency), and Digital Growth (SEO, digital strategy, website optimisation, and digital performance improvement).",
+    },
+    {
+      q: "How does the monthly partnership pricing work?",
+      a: "We offer three structured packages with a one-time setup fee and an ongoing monthly retainer — Starter (5-page website, basic SEO, 4 Reels/month, up to 2 platforms), Growth (8-page website, WhatsApp chatbot, lead capture, 8 Reels/month, up to 3 platforms), and Pro (12+ page website, AI chatbot, agreed automation workflows, 12 Reels/month, up to 4 platforms). View international pricing on /packages or message us for a custom quote.",
+    },
+    {
+      q: "Who is ONEBOX designed for?",
+      a: "ONEBOX is built for international businesses that want one dedicated digital team instead of managing multiple freelancers. Our initial market focus is real estate agencies in Dubai, UAE — while keeping our workflows flexible for businesses across multiple industries worldwide.",
+    },
+    {
+      q: "How does Reels production work for international clients?",
+      a: "Monthly Reels are edited using client-provided footage and published across your managed social platforms. Local on-site videography, ad budgets, and third-party tools or APIs are charged separately as needed.",
+    },
+    {
+      q: "Can we request AI chatbots and workflow automation?",
+      a: "Yes. Growth includes a WhatsApp chatbot and basic lead capture, and Pro includes an AI chatbot plus agreed automation workflows to handle enquiries and repetitive follow-ups.",
+    },
+    {
+      q: "Are websites mobile-friendly, maintained, and SEO-ready?",
+      a: "Yes. Every website is custom-built for mobile responsiveness, fast loading, clean semantic HTML, and on-page SEO fundamentals — with ongoing website maintenance and optimisation included in your partnership scope.",
+    },
+  ],
+};
+
+const industriesByRegion: Record<MarketRegion, readonly string[]> = {
+  in: industries,
+  global: [
+    "Real Estate Agencies (Dubai, UAE)",
+    "Travel & Hospitality",
+    "Fashion & E-Commerce",
+    "Restaurants & Nightlife",
+    "Construction & Property",
+    "Manufacturing & FMCG",
+    "Automotive",
+    "Education",
+    "Events & Celebrations",
+    "Fitness & Wellness",
+  ],
+};
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -814,19 +1024,27 @@ const RAIL_ITEMS = [
 
 function Index() {
   const [region, setRegion] = useMarketRegion();
-  const brandLabel = region === "global" ? "ONEBOX" : "ORU BOX";
-  const activePackages = packagesByRegion[region];
   const [menuOpen, setMenuOpen] = useState(false);
+  const [playingReel, setPlayingReel] = useState<string | null>(null);
+  const [unmutedReel, setUnmutedReel] = useState<string | null>(null);
+  const [introSlide, setIntroSlide] = useState(0);
+  const [introPaused, setIntroPaused] = useState(false);
+  const isGlobal = region === "global";
+  const brandLabel = isGlobal ? "ONEBOX" : "ORU BOX";
+  const activeHero = heroByRegion[region];
+  const activeIntroSlides = introSlidesByRegion[region];
+  const currentIntroSlide = activeIntroSlides[introSlide] ?? activeIntroSlides[0];
+  const activeServices = servicesByRegion[region];
+  const activePackages = packagesByRegion[region];
+  const activeFaqs = faqsByRegion[region];
+  const activeCapabilities = capabilitiesByRegion[region];
+  const activeIndustries = industriesByRegion[region];
   const christmasMode = useChristmasMode();
   const { scrolled, activeSection } = useScrollPhysics(SECTION_IDS);
   const logoIconSrc = christmasMode ? "/images/oru-box-icon-xmas.webp" : "/images/oru-box-icon.webp";
   const logoWordmarkSrc = christmasMode ? "/images/oru-box-wordmark-xmas.webp" : "/images/oru-box-wordmark.webp";
   const logoIconSize = christmasMode ? { width: 220, height: 280 } : { width: 155, height: 240 };
   const logoWordmarkSize = christmasMode ? { width: 520, height: 159 } : { width: 420, height: 126 };
-  const [playingReel, setPlayingReel] = useState<string | null>(null);
-  const [unmutedReel, setUnmutedReel] = useState<string | null>(null);
-  const [introSlide, setIntroSlide] = useState(0);
-  const [introPaused, setIntroPaused] = useState(false);
   const heroSectionRef = useRef<HTMLElement | null>(null);
   const heroVideoRef = useRef<HTMLVideoElement | null>(null);
   const introSectionRef = useRef<HTMLElement | null>(null);
@@ -1035,16 +1253,16 @@ function Index() {
   }, []);
 
   const cycleIntroSlide = (dir = 1) => {
-    setIntroSlide((prev) => (prev + dir + introSlides.length) % introSlides.length);
+    setIntroSlide((prev) => (prev + dir + activeIntroSlides.length) % activeIntroSlides.length);
   };
 
   useEffect(() => {
     if (introPaused) return;
     const id = window.setInterval(() => {
-      setIntroSlide((prev) => (prev + 1) % introSlides.length);
+      setIntroSlide((prev) => (prev + 1) % activeIntroSlides.length);
     }, 6000);
     return () => window.clearInterval(id);
-  }, [introPaused]);
+  }, [introPaused, activeIntroSlides.length]);
 
   useEffect(() => {
     if (scrolled) setMenuOpen(false);
@@ -1151,16 +1369,30 @@ function Index() {
         <CursorAura color="amber" />
         <div className="hero-center">
           <div className="hero-copy-block">
-            <h1 className={christmasMode ? "hero-title hero-title--xmas" : "hero-title"} id="hero-title" aria-label="We build brands impossible to ignore.">
+            <h1
+              key={region}
+              className={
+                [
+                  "hero-title",
+                  christmasMode ? "hero-title--xmas" : "",
+                  isGlobal ? "hero-title--global" : "",
+                ]
+                  .filter(Boolean)
+                  .join(" ")
+              }
+              id="hero-title"
+              aria-label={activeHero.ariaLabel}
+            >
               <span className="hero-line-wrap">
-                <JellyText text="WE BUILD BRANDS" />
+                <JellyText text={activeHero.line1} />
                 {christmasMode && <SantaHat className="hero-title__santa-hat" />}
               </span>
               <br />
-              <JellyText text="IMPOSSIBLE" highlight /> <JellyText text="TO IGNORE." />
+              <JellyText text={activeHero.highlight} highlight />{" "}
+              <JellyText text={activeHero.afterHighlight} />
             </h1>
             <p className="hero-sub">
-              Creative digital marketing &amp; technology built to turn attention into growth.
+              {activeHero.sub}
             </p>
             <div className="hero-actions">
               {christmasMode ? (
@@ -1200,7 +1432,7 @@ function Index() {
           <span className="scroll-cue__line" aria-hidden="true" />
           <span>SCROLL FOR THE GOOD STUFF</span>
         </a>
-        <span className="hero-index">INDEPENDENT THINKING. {brandLabel} ENERGY.</span>
+        <span className="hero-index">{isGlobal ? "ONE DEDICATED TEAM. ONEBOX BY BUILDICY." : "INDEPENDENT THINKING. ORU BOX ENERGY."}</span>
       </section>
 
       <section className="work-section" id="work">
@@ -1210,7 +1442,13 @@ function Index() {
               <p className="eyebrow"><span className="eyebrow__dot" /> CLIENT WORK</p>
               <h2>OPEN TABS.<br /><span>REAL WORK.</span></h2>
             </div>
-            <p className="section-heading__aside" data-reveal="right">Six live client sites.<br />Go on, have a look.</p>
+            <p className="section-heading__aside" data-reveal="right">
+              {isGlobal ? (
+                <>{allWebsites.length} selected client builds.<br />Web craft delivered by our BUILDICY team.</>
+              ) : (
+                <>{allWebsites.length} live client sites.<br />Go on, have a look.</>
+              )}
+            </p>
           </div>
 
           <div className="website-grid">
@@ -1277,7 +1515,13 @@ function Index() {
               <p className="eyebrow"><span className="eyebrow__dot eyebrow__dot--ink" /> CLIENT SOCIAL &amp; REELS</p>
               <h2>HIT PLAY.<br /><span>FEEL THE FEED.</span></h2>
             </div>
-            <p className="section-heading__aside" data-reveal="right">{allReels.length} real client Reels.<br />All pages handled by us.</p>
+            <p className="section-heading__aside" data-reveal="right">
+              {isGlobal ? (
+                <>{allReels.length} real client Reels.<br />Produced &amp; managed by our dedicated team.</>
+              ) : (
+                <>{allReels.length} real client Reels.<br />All pages handled by us.</>
+              )}
+            </p>
           </div>
 
           <div className="reel-grid">
@@ -1419,7 +1663,10 @@ function Index() {
       >
         <div className="section-shell intro-grid">
           <div className="intro-side" data-reveal="left">
-            <p className="eyebrow intro-label"><span className="eyebrow__dot" /> GOOD WORK SHOULD BE HARD TO MISS</p>
+            <p className="eyebrow intro-label">
+              <span className="eyebrow__dot" />{" "}
+              {isGlobal ? "YOUR OUTSOURCED DIGITAL DEPARTMENT" : "YOUR DIGITAL GROWTH PARTNER"}
+            </p>
             <BrandLockup
               region={region}
               iconSrc={logoIconSrc}
@@ -1428,9 +1675,9 @@ function Index() {
               onClick={(e) => e.stopPropagation()}
             />
             <div className="intro-controls" aria-label="Story slide indicator">
-              <span>0{introSlide + 1} / 0{introSlides.length} · CLICK OR SWIPE</span>
+              <span>0{introSlide + 1} / 0{activeIntroSlides.length} · CLICK OR SWIPE</span>
               <div className="intro-dots">
-                {introSlides.map((slide, idx) => (
+                {activeIntroSlides.map((slide, idx) => (
                   <button
                     key={slide.line1}
                     type="button"
@@ -1446,23 +1693,25 @@ function Index() {
             </div>
           </div>
           <div className="intro-main" data-reveal="right">
-            <div className="intro-stage" key={introSlide}>
-              <h2>
-                {introSlides[introSlide].line1}
-                <br />
-                <span>{introSlides[introSlide].line2}</span>
-              </h2>
-              <div className="intro-detail">
-                <p>{introSlides[introSlide].body}</p>
-                <a
-                  className="text-link"
-                  href="#services"
-                  onClick={(e) => e.stopPropagation()}
-                >
-                  MEET YOUR NEW CREATIVE TEAM <ArrowUpRight size={17} />
-                </a>
+            {currentIntroSlide && (
+              <div className="intro-stage" key={`${region}-${introSlide}`}>
+                <h2>
+                  {currentIntroSlide.line1}
+                  <br />
+                  <span>{currentIntroSlide.line2}</span>
+                </h2>
+                <div className="intro-detail">
+                  <p>{currentIntroSlide.body}</p>
+                  <a
+                    className="text-link"
+                    href="#services"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    {isGlobal ? "EXPLORE YOUR DIGITAL DEPARTMENT" : "EXPLORE OUR THREE PILLARS"} <ArrowUpRight size={17} />
+                  </a>
+                </div>
               </div>
-            </div>
+            )}
           </div>
         </div>
       </section>
@@ -1474,19 +1723,41 @@ function Index() {
         <div className="section-shell">
           <div className="section-heading section-heading--light">
             <div data-reveal="left">
-              <p className="eyebrow"><span className="eyebrow__dot eyebrow__dot--pink" /> SERVICES, WITH A POINT OF VIEW</p>
-              <h2>THE RIGHT KIND<br />OF <span>EXTRA.</span></h2>
+              <p className="eyebrow">
+                <span className="eyebrow__dot eyebrow__dot--pink" />{" "}
+                {isGlobal ? "ONEBOX · THREE SERVICE PILLARS" : "ORU BOX · THREE GROWTH PILLARS"}
+              </p>
+              <h2>
+                {isGlobal ? (
+                  <>ONE TEAM.<br />THREE <span>PILLARS.</span></>
+                ) : (
+                  <>THREE PILLARS.<br />REAL <span>GROWTH.</span></>
+                )}
+              </h2>
             </div>
-            <p className="section-heading__aside" data-reveal="right">A bit of strategy.<br />A lot of intention.<br />No copy-paste.</p>
+            <p className="section-heading__aside" data-reveal="right">
+              {isGlobal ? (
+                <>One dedicated team.<br />One monthly partnership.<br />Zero agency juggling.</>
+              ) : (
+                <>For Indian businesses, startups &amp; SMEs.<br />Creative solutions.<br />Consistent execution.</>
+              )}
+            </p>
           </div>
 
           <div className="service-grid">
-            {services.map(({ number, icon: Icon, title, details, chips, className }, index) => (
-              <div key={number} data-reveal="scale" data-reveal-delay={String(index)}>
+            {activeServices.map(({ number, icon: Icon, title, details, items, chips, className }, index) => (
+              <div key={`${region}-${number}`} data-reveal="scale" data-reveal-delay={String(index)}>
                 <TiltCard maxTilt={6} cursorLabel="EXPLORE" className={`service-card ${className}`}>
-                  <div className="service-card__topline"><span>{number} / WHAT WE DO</span><Icon size={28} strokeWidth={1.8} /></div>
+                  <div className="service-card__topline"><span>{number} / PILLAR</span><Icon size={28} strokeWidth={1.8} /></div>
                   <h3>{title.split("\n").map((line) => <span key={line}>{line}</span>)}</h3>
                   <p>{details}</p>
+                  <ul className="service-card__list">
+                    {items.map((item) => (
+                      <li key={item}>
+                        <Check size={13} strokeWidth={2.6} /> <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
                   <div className="service-card__chips">
                     {chips.map((chip) => <span key={chip}>{chip}</span>)}
                   </div>
@@ -1502,14 +1773,25 @@ function Index() {
         <div className="section-shell">
           <div className="section-heading">
             <div data-reveal="left">
-              <p className="eyebrow"><span className="eyebrow__dot eyebrow__dot--pink" /> {brandLabel} · WEB &amp; DIGITAL PACKAGES</p>
-              <h2>PICK YOUR<br /><span>GROWTH TIER.</span></h2>
+              <p className="eyebrow">
+                <span className="eyebrow__dot eyebrow__dot--pink" />{" "}
+                {isGlobal ? "ONEBOX · OUTSOURCED DIGITAL PARTNERSHIP" : "ORU BOX · INDIA DIGITAL PACKAGES"}
+              </p>
+              <h2>
+                {isGlobal ? (
+                  <>PICK YOUR<br /><span>PARTNERSHIP.</span></>
+                ) : (
+                  <>PICK YOUR<br /><span>GROWTH TIER.</span></>
+                )}
+              </h2>
             </div>
             <div className="packages-heading-right" data-reveal="right">
               <p className="section-heading__aside">
-                {region === "global"
-                  ? "One partner. Complete digital presence."
-                  : "Setup + monthly retainer.\nCustom quotes tailored to your brand."}
+                {isGlobal ? (
+                  <>One dedicated team. Ongoing monthly partnership.<br />International quotes in USD.</>
+                ) : (
+                  <>Digital services for Indian businesses.<br />Setup + monthly retainer · Quoted in INR.</>
+                )}
               </p>
               <RegionToggle region={region} onChange={setRegion} />
             </div>
@@ -1597,12 +1879,14 @@ function Index() {
               <p className="eyebrow"><span className="eyebrow__dot eyebrow__dot--pink" /> FAQ</p>
               <h2 id="faq-heading">CLEAR<br /><span>ANSWERS.</span></h2>
               <p className="faq-minimal__sub">
-                Quick answers on our digital marketing, custom websites, SEO, and AI automation.
+                {isGlobal
+                  ? "Quick answers on ONEBOX’s outsourced digital team, three pillars, and monthly partnership model."
+                  : "Quick answers on ORU BOX’s digital services for Indian businesses, INR packages, and growth pillars."}
               </p>
             </div>
 
             <div className="faq-list" data-reveal>
-              {faqs.map((item) => (
+              {activeFaqs.map((item) => (
                 <details className="faq-item" key={item.q}>
                   <summary className="faq-item__q">
                     <span>{item.q}</span>
@@ -1617,11 +1901,11 @@ function Index() {
           <div className="faq-meta-strip" data-reveal>
             <p className="faq-meta-line">
               <strong>Capabilities</strong>
-              {capabilities.join(" · ")}
+              {activeCapabilities.join(" · ")}
             </p>
             <p className="faq-meta-line">
               <strong>Industries</strong>
-              {industries.join(" · ")}
+              {activeIndustries.join(" · ")}
             </p>
           </div>
         </div>
@@ -1658,7 +1942,8 @@ function Index() {
         <CursorAura color="amber" />
         <div className="final-cta__inner" data-reveal="scale">
           <p className="eyebrow">
-            <span className={christmasMode ? "eyebrow__dot eyebrow__dot--gold" : "eyebrow__dot eyebrow__dot--pink"} /> WORK WITH US
+            <span className={christmasMode ? "eyebrow__dot eyebrow__dot--gold" : "eyebrow__dot eyebrow__dot--pink"} />{" "}
+            {isGlobal ? "PARTNER WITH ONEBOX" : "WORK WITH ORU BOX"}
           </p>
           {christmasMode ? (
             <h2 className="final-cta__title--xmas">
@@ -1679,10 +1964,20 @@ function Index() {
           <div className="final-cta__bottom">
             {christmasMode ? (
               <p className="final-cta__sub-xmas">
-                GOT A PROJECT IN MIND?<br />GET A <span className="final-cta__quote-word">QUOTE</span> DIRECTLY.
+                {isGlobal ? (
+                  <>READY FOR ONE DEDICATED TEAM?<br />GET A <span className="final-cta__quote-word">PARTNERSHIP</span> QUOTE.</>
+                ) : (
+                  <>READY TO GROW YOUR BUSINESS?<br />GET A <span className="final-cta__quote-word">QUOTE</span> IN INR.</>
+                )}
               </p>
             ) : (
-              <p>GOT A PROJECT IN MIND?<br />GET A QUOTE DIRECTLY.</p>
+              <p>
+                {isGlobal ? (
+                  <>READY FOR ONE DEDICATED TEAM?<br />START YOUR MONTHLY PARTNERSHIP.</>
+                ) : (
+                  <>GOT A PROJECT IN MIND?<br />GET A QUOTE IN INR.</>
+                )}
+              </p>
             )}
             <div className="final-cta__actions">
               <MagneticWrap>
