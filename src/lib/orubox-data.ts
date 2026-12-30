@@ -60,7 +60,7 @@ export const ORUBOX_PACKAGES: readonly OruboxPackage[] = [
       "1 website edit / month",
     ],
     quoteUrl:
-      "https://wa.me/919150890205?text=Hi%20ORU%20BOX%20by%20BUILDICY%2C%20I%27d%20like%20to%20go%20with%20the%20Starter%20package%20(%E2%82%B917%2C999%20setup%20%2B%20%E2%82%B98%2C999%2Fmo).",
+      "https://wa.me/919150890205?text=Hi%20ONEBOX%20by%20BUILDICY%2C%20I%27d%20like%20to%20go%20with%20the%20Starter%20package%20(%E2%82%B917%2C999%20setup%20%2B%20%E2%82%B98%2C999%2Fmo).",
   },
   {
     id: "growth",
@@ -93,7 +93,7 @@ export const ORUBOX_PACKAGES: readonly OruboxPackage[] = [
       "2 website edits / month",
     ],
     quoteUrl:
-      "https://wa.me/919150890205?text=Hi%20ORU%20BOX%20by%20BUILDICY%2C%20I%27d%20like%20to%20go%20with%20the%20Growth%20package%20(%E2%82%B923%2C999%20setup%20%2B%20%E2%82%B911%2C999%2Fmo).",
+      "https://wa.me/919150890205?text=Hi%20ONEBOX%20by%20BUILDICY%2C%20I%27d%20like%20to%20go%20with%20the%20Growth%20package%20(%E2%82%B923%2C999%20setup%20%2B%20%E2%82%B911%2C999%2Fmo).",
   },
   {
     id: "pro",
@@ -125,15 +125,109 @@ export const ORUBOX_PACKAGES: readonly OruboxPackage[] = [
       "4 website edits / month",
     ],
     quoteUrl:
-      "https://wa.me/919150890205?text=Hi%20ORU%20BOX%20by%20BUILDICY%2C%20I%27d%20like%20to%20go%20with%20the%20Pro%20package%20(%E2%82%B927%2C999%20setup%20%2B%20%E2%82%B913%2C999%2Fmo).",
+      "https://wa.me/919150890205?text=Hi%20ONEBOX%20by%20BUILDICY%2C%20I%27d%20like%20to%20go%20with%20the%20Pro%20package%20(%E2%82%B927%2C999%20setup%20%2B%20%E2%82%B913%2C999%2Fmo).",
+  },
+];
+
+export const ONEBOX_GLOBAL_PACKAGES: readonly OruboxPackage[] = [
+  {
+    id: "starter",
+    number: "01",
+    tierLabel: "STARTER",
+    name: "Starter",
+    positioningName: "Digital Foundation",
+    tagline: "Foundation & social upkeep for growing businesses.",
+    bestFor: "Small businesses, consultants & early-stage brands.",
+    solves: "No website, weak search visibility & inconsistent posts.",
+    ongoingValue: "4 Reels, 2 platforms & basic SEO upkeep monthly.",
+    setupFee: "$399",
+    monthlyFee: "$149",
+    christmasOffer: "+1 Free Reel Boost & Priority Setup",
+    featured: false,
+    setup: [
+      "5-page business website",
+      "Website setup and launch",
+      "Basic SEO",
+    ],
+    monthly: [
+      "4 Reels per month",
+      "Social media management (up to 2 platforms)",
+      "Basic SEO upkeep",
+    ],
+    quoteUrl:
+      "https://wa.me/919150890205?text=Hi%20ONEBOX%20by%20BUILDICY%2C%20I%27d%20like%20to%20go%20with%20the%20Starter%20package%20(%24399%20setup%20%2B%20%24149%2Fmo).",
+  },
+  {
+    id: "growth",
+    number: "02",
+    tierLabel: "GROWTH",
+    name: "Growth",
+    positioningName: "Digital Growth",
+    tagline: "Website, Reels, SEO & lead capture managed as one.",
+    bestFor: "Growing SMEs, agencies & service businesses.",
+    solves: "Juggling freelancers & missed WhatsApp enquiries.",
+    ongoingValue: "8 Reels, 3 platforms, SEO & chatbot upkeep monthly.",
+    setupFee: "$699",
+    monthlyFee: "$199",
+    christmasOffer: "+2 Free Reel Boosts & 7-Day Priority Launch",
+    featured: true,
+    badge: "RECOMMENDED · FLAGSHIP",
+    setup: [
+      "8-page business website",
+      "WhatsApp chatbot",
+      "Basic lead capture",
+      "Standard SEO",
+    ],
+    monthly: [
+      "8 Reels per month",
+      "Social media management (up to 3 platforms)",
+      "Standard SEO & chatbot upkeep",
+    ],
+    quoteUrl:
+      "https://wa.me/919150890205?text=Hi%20ONEBOX%20by%20BUILDICY%2C%20I%27d%20like%20to%20go%20with%20the%20Growth%20package%20(%24699%20setup%20%2B%20%24199%2Fmo).",
+  },
+  {
+    id: "pro",
+    number: "03",
+    tierLabel: "PRO",
+    name: "Pro",
+    positioningName: "Digital Scale",
+    tagline: "Full web, content, SEO & automation partnership.",
+    bestFor: "Established brands & multi-market teams.",
+    solves: "High content demand & manual enquiry workflows.",
+    ongoingValue: "12 Reels, 4 platforms, SEO & automation upkeep.",
+    setupFee: "$1,999",
+    monthlyFee: "$299",
+    christmasOffer: "Free Ad Creative Kit & 7-Day Priority Launch",
+    featured: false,
+    setup: [
+      "12+ page business website",
+      "AI chatbot",
+      "Agreed automation workflows",
+      "Advanced SEO",
+    ],
+    monthly: [
+      "12 Reels per month",
+      "Social media management (up to 4 platforms)",
+      "Advanced SEO & automation upkeep",
+    ],
+    quoteUrl:
+      "https://wa.me/919150890205?text=Hi%20ONEBOX%20by%20BUILDICY%2C%20I%27d%20like%20to%20go%20with%20the%20Pro%20package%20(%241%2C999%20setup%20%2B%20%24299%2Fmo).",
   },
 ];
 
 export const ORUBOX_SCOPE_NOTES = [
   { label: "One-time setup fee", value: "Paid once for website build, initial SEO, GBP/social setup, and chatbot configuration." },
   { label: "Monthly subscription", value: "Recurring fee covering ongoing Reels, page management, SEO, chatbot maintenance, and website edits." },
-  { label: "Advertising budget", value: "Ad spend paid to Meta/Google is separate from the management fee and funded directly by your business." },
-  { label: "Excluded services", value: "Paid ad spend, Year 2+ domain/hosting renewals, additional pages beyond plan scope, and third-party paid tools/APIs are billed separately." },
+  { label: "Advertising budget", value: "You fix your ad budget and pay Meta directly. Our team runs and manages the Meta Ads campaigns." },
+  { label: "Excluded services", value: "Direct Meta ad spend, Year 2+ domain/hosting renewals, and extra pages beyond plan scope are billed separately." },
+] as const;
+
+export const ONEBOX_GLOBAL_SCOPE_NOTES = [
+  { label: "One-time setup fee", value: "Paid once for website build, initial SEO, and agreed chatbot/automation setup." },
+  { label: "Monthly subscription", value: "Recurring fee covering ongoing Reels editing, social media management, SEO, and upkeep." },
+  { label: "Reels & videography", value: "Reels are edited using client-provided footage. Local on-site videography is charged separately." },
+  { label: "Advertising budget", value: "You fix your ad budget and pay Meta directly. Ad spend is separate from the subscription fee." },
 ] as const;
 
 export const ORUBOX_COMPARISON_ROWS: readonly {
@@ -154,6 +248,22 @@ export const ORUBOX_COMPARISON_ROWS: readonly {
   { feature: "Boosting & Ads Management", starter: "1 Free Reel Views Boost", growth: "Management included*", pro: "Management included*" },
   { feature: "Monthly Performance Report", starter: "Not included", growth: "Not included", pro: "Included" },
   { feature: "Website Edits", starter: "1 / month", growth: "2 / month", pro: "4 / month" },
+];
+
+export const ONEBOX_GLOBAL_COMPARISON_ROWS: readonly {
+  feature: string;
+  starter: string;
+  growth: string;
+  pro: string;
+}[] = [
+  { feature: "Setup Fee (One-Time)", starter: "$399", growth: "$699", pro: "$1,999" },
+  { feature: "Monthly Subscription", starter: "$149 / mo", growth: "$199 / mo", pro: "$299 / mo" },
+  { feature: "Business Website", starter: "5 pages", growth: "8 pages", pro: "12+ pages" },
+  { feature: "Chatbot & Automation", starter: "Not included", growth: "WhatsApp chatbot + lead capture", pro: "AI chatbot + agreed workflows" },
+  { feature: "SEO Setup & Upkeep", starter: "Basic SEO", growth: "Standard SEO", pro: "Advanced SEO" },
+  { feature: "Monthly Reels*", starter: "4 / month", growth: "8 / month", pro: "12 / month" },
+  { feature: "Social Media Management", starter: "Up to 2 platforms", growth: "Up to 3 platforms", pro: "Up to 4 platforms" },
+  { feature: "Ongoing Upkeep", starter: "Basic SEO upkeep", growth: "SEO & chatbot upkeep", pro: "SEO & automation upkeep" },
 ];
 
 export interface OruboxIndustry {
@@ -258,9 +368,52 @@ export const ORUBOX_DIFFERENTIATION_ROWS = [
   {
     dimension: "Pricing Predictability",
     freelancers: "Unpredictable per-task invoices and surprise retainers",
-    orubox: "Clear one-time setup fee + predictable monthly subscription in INR",
+    orubox: "Clear one-time setup fee + predictable monthly subscription",
   },
 ] as const;
+
+export const ONEBOX_GLOBAL_FAQS: readonly { q: string; a: string }[] = [
+  {
+    q: "What is ONEBOX?",
+    a: "ONEBOX by BUILDICY is an integrated digital growth subscription for international businesses. Instead of hiring separate freelancers for your website, Reels, social media, SEO, and chatbots, you get one dedicated team working under one monthly subscription.",
+  },
+  {
+    q: "Why choose a subscription instead of hiring multiple freelancers?",
+    a: "Managing separate developers, editors, SEO specialists, and social managers slows execution and disconnects your brand. ONEBOX gives you one point of contact and a consistent monthly rhythm across channels.",
+  },
+  {
+    q: "What is included in the setup fee?",
+    a: "The one-time setup fee covers your business website build (5 pages on Starter, 8 on Growth, 12+ on Pro), initial SEO setup, plus WhatsApp chatbot and basic lead capture on Growth, or an AI chatbot and agreed automation workflows on Pro.",
+  },
+  {
+    q: "What is included in the monthly subscription?",
+    a: "Your recurring subscription covers monthly Reels editing (4 on Starter, 8 on Growth, 12 on Pro), social media management (up to 2, 3, or 4 platforms), and ongoing SEO, chatbot, or automation upkeep matching your tier.",
+  },
+  {
+    q: "How does Reels production work for international clients?",
+    a: "Monthly Reels are edited using client-provided footage and published across your managed social platforms. Local on-site videography is charged separately whenever required.",
+  },
+  {
+    q: "Is advertising spend included?",
+    a: "No. You fix your own ad budget and pay Meta directly — ad spend is separate from your ONEBOX subscription fee. Our team sets up and runs Meta Ads campaigns based on your agreed scope.",
+  },
+  {
+    q: "Can I upgrade my package?",
+    a: "Yes. You can start with Starter (Digital Foundation) and upgrade to Growth or Pro as your content, platform, or automation needs expand. Message our team on WhatsApp to adjust your scope.",
+  },
+  {
+    q: "Can I request custom services?",
+    a: "Yes. Tailored website development, extra pages, custom content volume, and bespoke AI or automation workflows are available as a custom quote.",
+  },
+  {
+    q: "How does onboarding work?",
+    a: "Message our team with your business details and goals. We review your current website and social presence, confirm your package scope, gather brand assets and footage, and kick off setup followed by your monthly execution cycle.",
+  },
+  {
+    q: "Who is ONEBOX designed for?",
+    a: "ONEBOX is built for growing businesses worldwide — from real estate agencies and hospitality brands to service companies and SMEs — that want one reliable digital department without building an in-house team.",
+  },
+];
 
 export const ORUBOX_REPORTING_METRICS = [
   {
@@ -297,12 +450,12 @@ export const ORUBOX_REPORTING_METRICS = [
 
 export const ORUBOX_FAQS: readonly { q: string; a: string }[] = [
   {
-    q: "What is ORU BOX?",
-    a: "ORU BOX by BUILDICY is an integrated digital growth subscription for businesses in India. Instead of hiring separate freelancers or agencies for your website, Instagram Reels, social media, SEO, ads management, and enquiry chatbots, you get one coordinated team managing your digital presence under one clear subscription.",
+    q: "What is ONEBOX?",
+    a: "ONEBOX by BUILDICY is an integrated digital growth subscription for businesses in India and worldwide. Instead of hiring separate freelancers or agencies for your website, Instagram Reels, social media, SEO, ads management, and enquiry chatbots, you get one coordinated team managing your digital presence under one clear subscription.",
   },
   {
     q: "Why choose a subscription instead of hiring multiple freelancers?",
-    a: "Managing separate web developers, editors, SEO specialists, and ad managers takes time and often leads to disconnected branding and missed enquiries. With ORU BOX, one point of contact coordinates your website updates, monthly content, local visibility, and enquiry tools on a predictable monthly schedule.",
+    a: "Managing separate web developers, editors, SEO specialists, and ad managers takes time and often leads to disconnected branding and missed enquiries. With ONEBOX, one point of contact coordinates your website updates, monthly content, local visibility, and enquiry tools on a predictable monthly schedule.",
   },
   {
     q: "What is included in the setup fee?",
@@ -314,11 +467,11 @@ export const ORUBOX_FAQS: readonly { q: string; a: string }[] = [
   },
   {
     q: "Is advertising spend included?",
-    a: "No. Advertising spend paid directly to platforms like Meta or Google is separate from your ORU BOX management fee. Growth and Pro include campaign boosting and ads management, while Starter includes 1 Free Reel Views Boost. Your ad budget is decided and funded separately by your business.",
+    a: "No. You fix your own ad budget and pay Meta directly. Our team sets up, runs, and manages the Meta Ads campaigns (included in Growth and Pro; Starter includes 1 Free Reel Views Boost).",
   },
   {
     q: "Is website maintenance included?",
-    a: "Yes. Every ORU BOX subscription includes ongoing website edits each month — 1 edit/month on Starter, 2 edits/month on Growth, and 4 edits/month on Pro — along with chatbot maintenance so your site stays current as your business updates.",
+    a: "Yes. Every ONEBOX subscription includes ongoing website edits each month — 1 edit/month on Starter, 2 edits/month on Growth, and 4 edits/month on Pro — along with chatbot maintenance so your site stays current as your business updates.",
   },
   {
     q: "Can I upgrade my package?",
@@ -326,15 +479,15 @@ export const ORUBOX_FAQS: readonly { q: string; a: string }[] = [
   },
   {
     q: "Can I request custom services?",
-    a: "Yes. If you need extra website pages, a custom e-commerce flow, specific content volume, or additional integrations beyond the three standard tiers, we offer a customised package scope. Share your requirements through the enquiry form or WhatsApp for a tailored quote.",
+    a: "Yes. If you need extra website pages, a custom e-commerce flow, specific content volume, or additional integrations beyond the three standard tiers, we offer a customised package scope. Message our team on WhatsApp for a tailored quote.",
   },
   {
     q: "How does onboarding work?",
     a: "Start by booking a free consultation or messaging our team with your business details and goals. We review your current website and social presence, confirm the right package scope, gather your brand assets and business information, and then begin your setup phase followed by your monthly execution cycle.",
   },
   {
-    q: "Is ORU BOX suitable for small businesses?",
-    a: "Yes. ORU BOX is specifically built for Indian startups, SMEs, and growing local businesses that want professional digital execution without building an in-house team or paying enterprise agency retainers. Starter (Digital Foundation) is designed to help smaller businesses launch with a strong foundation.",
+    q: "Is ONEBOX suitable for small businesses?",
+    a: "Yes. ONEBOX is specifically built for startups, SMEs, and growing businesses that want professional digital execution without building an in-house team or paying enterprise agency retainers. Starter (Digital Foundation) is designed to help smaller businesses launch with a strong foundation.",
   },
 ];
 

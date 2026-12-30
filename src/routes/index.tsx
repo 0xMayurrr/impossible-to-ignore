@@ -10,6 +10,8 @@ import {
   OruboxSystemConnector,
 } from "../components/OruboxSections";
 import {
+  ONEBOX_GLOBAL_FAQS,
+  ONEBOX_GLOBAL_PACKAGES,
   ORUBOX_FAQS,
   ORUBOX_PACKAGES,
   ORUBOX_PRIORITY_INDUSTRIES,
@@ -74,6 +76,9 @@ const reelFiveCover = { url: "/images/reel-05-cover.webp" };
 const reelSixCover = { url: "/images/reel-06-cover.webp" };
 const reelSevenCover = { url: "/images/reel-07-cover.webp" };
 const reelEightCover = { url: "/images/reel-08-cover.webp" };
+const reelNineCover = { url: "/images/reel-09-cover.webp" };
+const reelTenCover = { url: "/images/reel-10-cover.webp" };
+const reelElevenCover = { url: "/images/reel-11-cover.webp" };
 
 const websites = [
   {
@@ -189,6 +194,30 @@ const reels = [
     cover: reelEightCover.url,
     video: "/videos/reel-08.mp4",
   },
+  {
+    id: "C6dZV5JPvBi",
+    creator: "186 Coffee Roasters",
+    title: "Alleyway coffee house in Hanoi",
+    category: "Cafe & Hospitality",
+    cover: reelNineCover.url,
+    video: "/videos/reel-09.mp4",
+  },
+  {
+    id: "DhXk8hVgtzI",
+    creator: "IFH",
+    title: "Life with ambitious people",
+    category: "Startup & Founders",
+    cover: reelTenCover.url,
+    video: "/videos/reel-10.mp4",
+  },
+  {
+    id: "DctBssfuWCN",
+    creator: "Lovable",
+    title: "Turning down $250K to build right",
+    category: "Founder Story",
+    cover: reelElevenCover.url,
+    video: "/videos/reel-11.mp4",
+  },
 ] as const;
 
 interface ServicePillar {
@@ -258,9 +287,15 @@ const servicesByRegion: Record<MarketRegion, readonly ServicePillar[]> = {
       icon: Layers,
       title: "Digital\nFoundation",
       details:
-        "Websites, landing pages, brand identity, and ongoing website maintenance managed seamlessly by one dedicated team.",
-      items: ["Website development", "Landing pages", "Brand identity", "Website maintenance"],
-      chips: ["WEBSITES", "LANDING PAGES", "BRAND IDENTITY", "MAINTENANCE"],
+        "Websites, landing pages, brand identity, SEO fundamentals, and ongoing website maintenance managed by one team.",
+      items: [
+        "Website development",
+        "Landing pages",
+        "Brand identity",
+        "Website maintenance",
+        "SEO foundations",
+      ],
+      chips: ["WEBSITES", "SEO", "MAINTENANCE"],
       className: "service-card--yellow",
     },
     {
@@ -268,29 +303,29 @@ const servicesByRegion: Record<MarketRegion, readonly ServicePillar[]> = {
       icon: Megaphone,
       title: "Digital\nPresence",
       details:
-        "Social media management, Reels, graphic design, and brand consistency executed on a reliable monthly partnership.",
+        "Social media management, Reels editing, graphic design, and brand consistency executed on a reliable monthly rhythm.",
       items: [
         "Social media management",
-        "Reels and content creation",
+        "Reels and content editing",
         "Graphic design",
         "Brand consistency",
       ],
-      chips: ["SOCIAL", "REELS", "DESIGN", "CONSISTENCY"],
+      chips: ["SOCIAL", "REELS", "DESIGN"],
       className: "service-card--pink",
     },
     {
       number: "03",
       icon: TrendingUp,
-      title: "Digital\nGrowth",
+      title: "Digital\nConversion",
       details:
-        "SEO, digital strategy, website optimisation, and continuous digital performance improvement across target markets.",
+        "WhatsApp and AI enquiry assistance, lead capture, and ongoing digital performance improvement across your markets.",
       items: [
-        "SEO",
-        "Digital strategy",
+        "WhatsApp & AI chatbot setup",
+        "Lead capture workflows",
         "Website optimisation",
         "Digital performance improvement",
       ],
-      chips: ["SEO", "STRATEGY", "OPTIMISATION", "PERFORMANCE"],
+      chips: ["WHATSAPP", "AI BOTS", "LEAD CAPTURE"],
       className: "service-card--paper",
     },
   ],
@@ -313,15 +348,15 @@ const heroByRegion: Record<
     afterHighlight: "AGENCY.",
     ariaLabel: "More than just an agency.",
     sub: "Website, content, marketing & enquiries — one team, one subscription.",
-    badge: "INDIA · ORU BOX BY BUILDICY",
+    badge: "ONEBOX BY BUILDICY · INDIA & WORLDWIDE",
   },
   global: {
-    line1: "YOUR ENTIRE DIGITAL TEAM.",
-    highlight: "ONE",
-    afterHighlight: "SUBSCRIPTION.",
-    ariaLabel: "Your Entire Digital Team. One Subscription.",
-    sub: "From websites and branding to content and digital growth, ONEBOX helps businesses manage their digital presence through one dedicated team.",
-    badge: "INTERNATIONAL · ONEBOX BY BUILDICY",
+    line1: "MORE THAN JUST",
+    highlight: "AN",
+    afterHighlight: "AGENCY.",
+    ariaLabel: "More than just an agency.",
+    sub: "Website, content, marketing & enquiries — one team, one subscription.",
+    badge: "ONEBOX BY BUILDICY · INTERNATIONAL",
   },
 };
 
@@ -333,7 +368,7 @@ const introSlidesByRegion: Record<
     {
       line1: "Your digital",
       line2: "growth team.",
-      body: "ORU BOX is an integrated digital growth subscription for Indian businesses. Get website, social media, Reels, SEO, advertising management, and enquiry automation coordinated under one roof.",
+      body: "ONEBOX is an integrated digital growth subscription for businesses in India and worldwide. Get website, social media, Reels, SEO, advertising management, and enquiry automation coordinated under one roof.",
     },
     {
       line1: "Zero vendor",
@@ -400,62 +435,22 @@ const packagesByRegion: Record<
     monthly: pkg.monthly,
     quoteUrl: pkg.quoteUrl,
   })),
-  global: [
-    {
-      number: "01",
-      name: "Starter",
-      tagline: "Dedicated foundation & monthly social upkeep for growing international businesses.",
-      featured: false,
-      setup: [
-        "5-page business website",
-        "Website setup and launch",
-        "Basic SEO",
-      ],
-      monthly: [
-        "4 Reels per month",
-        "Social media management (up to 2 platforms)",
-        "Ongoing basic SEO & support",
-      ],
-      quoteUrl: "https://wa.me/919150890205?text=Hi%20ONEBOX%20by%20BUILDICY%2C%20I%27d%20like%20a%20quote%20for%20the%20Starter%20package.",
-    },
-    {
-      number: "02",
-      name: "Growth",
-      tagline: "Our flagship monthly partnership — website, Reels, SEO & lead capture managed as one.",
-      featured: true,
-      badge: "FLAGSHIP",
-      setup: [
-        "8-page business website",
-        "WhatsApp chatbot",
-        "Basic lead capture",
-        "Standard SEO",
-      ],
-      monthly: [
-        "8 Reels per month",
-        "Social media management (up to 3 platforms)",
-        "Standard SEO & chatbot upkeep",
-      ],
-      quoteUrl: "https://wa.me/919150890205?text=Hi%20ONEBOX%20by%20BUILDICY%2C%20I%27d%20like%20a%20quote%20for%20the%20Growth%20package.",
-    },
-    {
-      number: "03",
-      name: "Pro",
-      tagline: "Full outsourced digital partnership with web, content, SEO & agreed automation workflows.",
-      featured: false,
-      setup: [
-        "12+ page business website",
-        "AI chatbot",
-        "Agreed automation workflows",
-        "Advanced SEO",
-      ],
-      monthly: [
-        "12 Reels per month",
-        "Social media management (up to 4 platforms)",
-        "Advanced SEO & automation upkeep",
-      ],
-      quoteUrl: "https://wa.me/919150890205?text=Hi%20ONEBOX%20by%20BUILDICY%2C%20I%27d%20like%20a%20quote%20for%20the%20Pro%20package.",
-    },
-  ],
+  global: ONEBOX_GLOBAL_PACKAGES.map((pkg) => ({
+    number: pkg.number,
+    name: pkg.name,
+    positioningName: pkg.positioningName,
+    tagline: pkg.tagline,
+    bestFor: pkg.bestFor,
+    solves: pkg.solves,
+    ongoingValue: pkg.ongoingValue,
+    setupFee: pkg.setupFee,
+    monthlyFee: pkg.monthlyFee,
+    featured: pkg.featured,
+    ...(pkg.badge ? { badge: pkg.badge } : {}),
+    setup: pkg.setup,
+    monthly: pkg.monthly,
+    quoteUrl: pkg.quoteUrl,
+  })),
 };
 
 const profiles = [
@@ -486,10 +481,12 @@ const profiles = [
 ] as const;
 
 const SEO_KEYWORDS = [
-  "ORU BOX",
-  "ORU BOX by BUILDICY",
+  "ONEBOX",
+  "ONEBOX by BUILDICY",
   "BUILDICY",
   "digital growth subscription",
+  "digital growth team",
+  "digital marketing services",
   "digital marketing services for businesses in India",
   "website development",
   "social media management",
@@ -503,11 +500,12 @@ const SEO_KEYWORDS = [
   "lead capture",
   "ads campaign management",
   "branding and creative services",
+  "outsourced digital team",
 ].join(", ");
 
 const faqs = [
   {
-    q: "What services does ORU BOX by BUILDICY offer?",
+    q: "What services does ONEBOX by BUILDICY offer?",
     a: "We combine three growth engines under one roof: digital marketing (Meta Ads, social media management, Instagram Reels shoot/edit/post, and local SEO), custom web development (fast business websites, e-commerce storefronts, and conversion-focused landing pages), and AI automation (WhatsApp chatbots, FAQ bots, lead capture, and intelligent business workflows).",
   },
   {
@@ -589,32 +587,7 @@ const industries = [
 
 const faqsByRegion: Record<MarketRegion, readonly { q: string; a: string }[]> = {
   in: ORUBOX_FAQS,
-  global: [
-    {
-      q: "What services does ONEBOX by BUILDICY offer?",
-      a: "ONEBOX acts as your outsourced digital department across three core pillars: Digital Foundation (website development, landing pages, brand identity, and website maintenance), Digital Presence (social media management, Reels and content creation, graphic design, and brand consistency), and Digital Growth (SEO, digital strategy, website optimisation, and digital performance improvement).",
-    },
-    {
-      q: "How does the monthly partnership pricing work?",
-      a: "We offer three structured packages with a one-time setup fee and an ongoing monthly retainer — Starter (5-page website, basic SEO, 4 Reels/month, up to 2 platforms), Growth (8-page website, WhatsApp chatbot, lead capture, 8 Reels/month, up to 3 platforms), and Pro (12+ page website, AI chatbot, agreed automation workflows, 12 Reels/month, up to 4 platforms). View international pricing on /packages or message us for a custom quote.",
-    },
-    {
-      q: "Who is ONEBOX designed for?",
-      a: "ONEBOX is built for international businesses that want one dedicated digital team instead of managing multiple freelancers. Our initial market focus is real estate agencies in Dubai, UAE — while keeping our workflows flexible for businesses across multiple industries worldwide.",
-    },
-    {
-      q: "How does Reels production work for international clients?",
-      a: "Monthly Reels are edited using client-provided footage and published across your managed social platforms. Local on-site videography, ad budgets, and third-party tools or APIs are charged separately as needed.",
-    },
-    {
-      q: "Can we request AI chatbots and workflow automation?",
-      a: "Yes. Growth includes a WhatsApp chatbot and basic lead capture, and Pro includes an AI chatbot plus agreed automation workflows to handle enquiries and repetitive follow-ups.",
-    },
-    {
-      q: "Are websites mobile-friendly, maintained, and SEO-ready?",
-      a: "Yes. Every website is custom-built for mobile responsiveness, fast loading, clean semantic HTML, and on-page SEO fundamentals — with ongoing website maintenance and optimisation included in your partnership scope.",
-    },
-  ],
+  global: ONEBOX_GLOBAL_FAQS,
 };
 
 const industriesByRegion: Record<MarketRegion, readonly string[]> = {
@@ -636,36 +609,37 @@ const industriesByRegion: Record<MarketRegion, readonly string[]> = {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "ORU BOX by BUILDICY — Your Business's Digital Growth Team" },
+      { title: "ONEBOX by BUILDICY — Digital Growth Team for India & Worldwide" },
       {
         name: "description",
         content:
-          "ORU BOX by BUILDICY is a digital growth subscription offering digital marketing services for businesses in India — website development, social media management, Reels, SEO, and customer enquiry automation under one team.",
+          "ONEBOX by BUILDICY is a digital growth subscription for businesses in India and worldwide — website development, social media management, Reels, SEO, ads management, and enquiry automation under one team.",
       },
       { name: "keywords", content: SEO_KEYWORDS },
-      { name: "author", content: "ORU BOX by BUILDICY" },
+      { name: "author", content: "ONEBOX by BUILDICY" },
       { name: "publisher", content: "BUILDICY" },
       { name: "category", content: "Digital Growth Subscription, Website and Marketing Services" },
       { name: "coverage", content: "India, Worldwide" },
       { name: "distribution", content: "global" },
       { name: "rating", content: "general" },
-      { name: "geo.region", content: "IN" },
       {
         name: "robots",
         content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
       },
       {
         property: "og:title",
-        content: "ORU BOX by BUILDICY — Your Business's Digital Growth Team",
+        content: "ONEBOX by BUILDICY — Digital Growth Team for India & Worldwide",
       },
       {
         property: "og:description",
         content:
-          "One dedicated digital growth team to manage your website, content, marketing and customer enquiries — all under one subscription.",
+          "One dedicated digital growth team to manage your website, content, marketing and customer enquiries — one subscription worldwide.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:site_name", content: "ORU BOX by BUILDICY" },
-      { property: "og:locale", content: "en_IN" },
+      { property: "og:site_name", content: "ONEBOX by BUILDICY" },
+      { property: "og:locale", content: "en_US" },
+      { property: "og:locale:alternate", content: "en_IN" },
+      { property: "og:locale:alternate", content: "en_AE" },
       { property: "og:url", content: `${SITE_URL}/` },
       { property: "og:image", content: `${SITE_URL}/og-image.png` },
       { property: "og:image:secure_url", content: `${SITE_URL}/og-image.png` },
@@ -674,22 +648,22 @@ export const Route = createFileRoute("/")({
       { property: "og:image:height", content: "630" },
       {
         property: "og:image:alt",
-        content: "ORU BOX by BUILDICY — Your Business's Digital Growth Team",
+        content: "ONEBOX by BUILDICY — Digital Growth Team for India & Worldwide",
       },
       { name: "twitter:card", content: "summary_large_image" },
       {
         name: "twitter:title",
-        content: "ORU BOX by BUILDICY — Your Business's Digital Growth Team",
+        content: "ONEBOX by BUILDICY — Digital Growth Team for India & Worldwide",
       },
       {
         name: "twitter:description",
         content:
-          "Digital growth subscription for businesses in India: website development, Reels, social media management, SEO, and enquiry automation under one team.",
+          "Digital growth subscription for businesses in India and worldwide: website development, Reels, social media management, SEO, and enquiry automation under one team.",
       },
       { name: "twitter:image", content: `${SITE_URL}/og-image.png` },
       {
         name: "twitter:image:alt",
-        content: "ORU BOX by BUILDICY — Your Business's Digital Growth Team",
+        content: "ONEBOX by BUILDICY — Digital Growth Team for India & Worldwide",
       },
     ],
     links: [
@@ -707,11 +681,11 @@ export const Route = createFileRoute("/")({
             {
               "@type": ["Organization", "ProfessionalService"],
               "@id": `${SITE_URL}/#organization`,
-              name: "ORU BOX by BUILDICY",
-              alternateName: ["ORU BOX", "BUILDICY"],
+              name: "ONEBOX by BUILDICY",
+              alternateName: ["ONEBOX", "BUILDICY", "ORU BOX"],
               url: `${SITE_URL}/`,
               description:
-                "Creative digital marketing, Meta Ads, Instagram Reels production, custom web development, e-commerce, SEO, and AI automation agency.",
+                "Integrated digital growth subscription offering website development, Reels production, social media management, SEO, ads management, and enquiry automation for businesses in India and worldwide.",
               telephone: "+91-91508-90205",
               image: `${SITE_URL}/og-image.png`,
               logo: `${SITE_URL}/icon-512.png`,
@@ -730,6 +704,7 @@ export const Route = createFileRoute("/")({
               ],
               areaServed: [
                 { "@type": "Country", name: "India" },
+                { "@type": "Country", name: "United Arab Emirates" },
                 { "@type": "Place", name: "Worldwide" },
               ],
               knowsAbout: [
@@ -814,18 +789,18 @@ export const Route = createFileRoute("/")({
               "@type": "WebSite",
               "@id": `${SITE_URL}/#website`,
               url: `${SITE_URL}/`,
-              name: "ORU BOX by BUILDICY",
-              description: "Creative Marketing · Web · AI Automation",
-              inLanguage: "en-IN",
+              name: "ONEBOX by BUILDICY",
+              description: "Digital Growth Subscription · Web, Content & Marketing",
+              inLanguage: "en",
               publisher: { "@id": `${SITE_URL}/#organization` },
             },
             {
               "@type": "WebPage",
               "@id": `${SITE_URL}/#webpage`,
               url: `${SITE_URL}/`,
-              name: "ORU BOX by BUILDICY — Creative Marketing · Web · AI Automation",
+              name: "ONEBOX by BUILDICY — Digital Growth Team for India & Worldwide",
               description:
-                "Creative digital marketing, custom websites, e-commerce, Instagram Reels, SEO, and AI automation built to turn attention into growth.",
+                "Integrated digital growth subscription: website development, social media management, Reels, SEO, and customer enquiry automation under one team.",
               isPartOf: { "@id": `${SITE_URL}/#website` },
               about: { "@id": `${SITE_URL}/#organization` },
               primaryImageOfPage: {
@@ -834,7 +809,7 @@ export const Route = createFileRoute("/")({
                 width: 1200,
                 height: 630,
               },
-              inLanguage: "en-IN",
+              inLanguage: "en",
             },
             {
               "@type": "BreadcrumbList",
@@ -849,7 +824,7 @@ export const Route = createFileRoute("/")({
             },
             {
               "@type": "ItemList",
-              name: "Live Client Websites Built by ORU BOX by BUILDICY",
+              name: "Live Client Websites Built by ONEBOX by BUILDICY",
               itemListElement: websites.map((site, idx) => ({
                 "@type": "ListItem",
                 position: idx + 1,
@@ -974,16 +949,7 @@ const RAIL_ITEMS_IN = [
   { id: "final-cta", label: "CONTACT" },
 ] as const;
 
-const RAIL_ITEMS_GLOBAL = [
-  { id: "top", label: "TOP" },
-  { id: "work", label: "WORK" },
-  { id: "reels", label: "REELS" },
-  { id: "about", label: "ABOUT" },
-  { id: "services", label: "SERVICES" },
-  { id: "packages", label: "PACKAGES" },
-  { id: "faq", label: "FAQ" },
-  { id: "final-cta", label: "CONTACT" },
-] as const;
+const RAIL_ITEMS_GLOBAL = RAIL_ITEMS_IN;
 
 function Index() {
   const [region, setRegion] = useMarketRegion();
@@ -993,7 +959,7 @@ function Index() {
   const [introSlide, setIntroSlide] = useState(0);
   const [introPaused, setIntroPaused] = useState(false);
   const isGlobal = region === "global";
-  const brandLabel = isGlobal ? "ONEBOX" : "ORU BOX";
+  const brandLabel = "ONEBOX";
   const activeHero = heroByRegion[region];
   const activeIntroSlides = introSlidesByRegion[region];
   const currentIntroSlide = activeIntroSlides[introSlide] ?? activeIntroSlides[0];
@@ -1132,17 +1098,30 @@ function Index() {
     const videos = section.querySelectorAll<HTMLVideoElement>("video[data-reel-video]");
     if (!videos.length) return;
 
+    const ensureReelLoaded = (video: HTMLVideoElement) => {
+      const deferredSrc = video.dataset["src"];
+      if (deferredSrc && !video.getAttribute("src")) {
+        video.setAttribute("src", deferredSrc);
+        video.load();
+      }
+    };
+
+    const tryPlay = (video: HTMLVideoElement) => {
+      video.play().catch(() => {
+        // Retry once metadata/first frame is ready if play() ran before buffer arrived
+        const onReady = () => {
+          video.play().catch(() => {});
+        };
+        video.addEventListener("canplay", onReady, { once: true });
+      });
+    };
+
     const loadObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
-          const video = entry.target as HTMLVideoElement;
-          const deferredSrc = video.dataset["src"];
-          if (deferredSrc && !video.src) {
-            video.src = deferredSrc;
-            video.load();
-          }
-          loadObserver.unobserve(video);
+          ensureReelLoaded(entry.target as HTMLVideoElement);
+          loadObserver.unobserve(entry.target);
         });
       },
       { rootMargin: "320px 0px" },
@@ -1153,18 +1132,14 @@ function Index() {
         entries.forEach((entry) => {
           const video = entry.target as HTMLVideoElement;
           if (entry.isIntersecting) {
-            const deferredSrc = video.dataset["src"];
-            if (deferredSrc && !video.src) {
-              video.src = deferredSrc;
-              video.load();
-            }
-            video.play().catch(() => {});
+            ensureReelLoaded(video);
+            tryPlay(video);
           } else {
             video.pause();
           }
         });
       },
-      { threshold: 0.35 },
+      { threshold: 0.25 },
     );
 
     videos.forEach((video) => {
@@ -1273,8 +1248,14 @@ function Index() {
             <a href="#reels" onClick={closeMenu}>REELS</a>
             <a href="#about" onClick={closeMenu}>ABOUT</a>
             <RegionToggle region={region} onChange={setRegion} compact />
-            <a className="nav-cta" href={isGlobal ? "#final-cta" : "https://wa.me/919150890205?text=Hi%20ORU%20BOX%20by%20BUILDICY%2C%20I%27d%20like%20to%20talk%20to%20your%20team."} target={isGlobal ? undefined : "_blank"} rel={isGlobal ? undefined : "noreferrer"} onClick={closeMenu}>
-              {isGlobal ? "LET'S GET LOUD" : "TALK TO OUR TEAM"} <ArrowUpRight size={17} />
+            <a
+              className="nav-cta"
+              href="https://wa.me/919150890205?text=Hi%20ONEBOX%20by%20BUILDICY%2C%20I%27d%20like%20to%20talk%20to%20your%20team."
+              target="_blank"
+              rel="noreferrer"
+              onClick={closeMenu}
+            >
+              TALK TO OUR TEAM <ArrowUpRight size={17} />
             </a>
           </nav>
 
@@ -1338,7 +1319,7 @@ function Index() {
                 [
                   "hero-title",
                   christmasMode ? "hero-title--xmas" : "",
-                  isGlobal ? "hero-title--global" : "hero-title--orubox",
+                  "hero-title--orubox",
                 ]
                   .filter(Boolean)
                   .join(" ")
@@ -1365,22 +1346,22 @@ function Index() {
                       <ButtonSnowCap />
                       <a
                         className="button button--xmas-primary"
-                        href={isGlobal ? "#work" : "#packages"}
-                        data-cursor={isGlobal ? "VIEW" : "PACKAGES"}
+                        href="#packages"
+                        data-cursor="PACKAGES"
                       >
-                        {isGlobal ? "SEE OUR WORK" : "EXPLORE OUR PACKAGES"} <ArrowRight size={18} />
+                        EXPLORE OUR PACKAGES <ArrowRight size={18} />
                       </a>
                     </span>
                   </MagneticWrap>
                   <MagneticWrap strength={0.2}>
                     <a
                       className="button button--xmas-glass"
-                      href={isGlobal ? "#packages" : "https://wa.me/919150890205?text=Hi%20ORU%20BOX%20by%20BUILDICY%2C%20I%27d%20like%20to%20book%20a%20free%20consultation."}
-                      target={isGlobal ? undefined : "_blank"}
-                      rel={isGlobal ? undefined : "noreferrer"}
-                      data-cursor={isGlobal ? "PRICING" : "BOOK"}
+                      href="https://wa.me/919150890205?text=Hi%20ONEBOX%20by%20BUILDICY%2C%20I%27d%20like%20to%20book%20a%20free%20consultation."
+                      target="_blank"
+                      rel="noreferrer"
+                      data-cursor="BOOK"
                     >
-                      {isGlobal ? "VIEW PACKAGES" : "BOOK A FREE CONSULTATION"} <ArrowUpRight size={16} />
+                      BOOK A FREE CONSULTATION <ArrowUpRight size={16} />
                     </a>
                   </MagneticWrap>
                 </>
@@ -1389,21 +1370,21 @@ function Index() {
                   <MagneticWrap>
                     <a
                       className="button button--pink"
-                      href={isGlobal ? "#work" : "#packages"}
-                      data-cursor={isGlobal ? "VIEW" : "PACKAGES"}
+                      href="#packages"
+                      data-cursor="PACKAGES"
                     >
-                      {isGlobal ? "SEE OUR WORK" : "EXPLORE OUR PACKAGES"} <ArrowRight size={18} />
+                      EXPLORE OUR PACKAGES <ArrowRight size={18} />
                     </a>
                   </MagneticWrap>
                   <MagneticWrap strength={0.2}>
                     <a
                       className="hero-text-cta"
-                      href={isGlobal ? "#packages" : "https://wa.me/919150890205?text=Hi%20ORU%20BOX%20by%20BUILDICY%2C%20I%27d%20like%20to%20book%20a%20free%20consultation."}
-                      target={isGlobal ? undefined : "_blank"}
-                      rel={isGlobal ? undefined : "noreferrer"}
-                      data-cursor={isGlobal ? "PRICING" : "BOOK"}
+                      href="https://wa.me/919150890205?text=Hi%20ONEBOX%20by%20BUILDICY%2C%20I%27d%20like%20to%20book%20a%20free%20consultation."
+                      target="_blank"
+                      rel="noreferrer"
+                      data-cursor="BOOK"
                     >
-                      {isGlobal ? "VIEW PACKAGES" : "BOOK A FREE CONSULTATION"} <ArrowUpRight size={16} />
+                      BOOK A FREE CONSULTATION <ArrowUpRight size={16} />
                     </a>
                   </MagneticWrap>
                 </>
@@ -1415,7 +1396,7 @@ function Index() {
           <span className="scroll-cue__line" aria-hidden="true" />
           <span>SCROLL FOR THE GOOD STUFF</span>
         </a>
-        <span className="hero-index">{isGlobal ? "ONE DEDICATED TEAM. ONEBOX BY BUILDICY." : "INDEPENDENT THINKING. ORU BOX ENERGY."}</span>
+        <span className="hero-index">ONE DEDICATED TEAM. ONEBOX BY BUILDICY.</span>
       </section>
 
       <section className="work-section" id="work">
@@ -1707,23 +1688,14 @@ function Index() {
           <div className="section-heading section-heading--light">
             <div data-reveal="left">
               <p className="eyebrow">
-                <span className="eyebrow__dot eyebrow__dot--pink" />{" "}
-                {isGlobal ? "ONEBOX · THREE SERVICE PILLARS" : "ORU BOX · THREE INTEGRATED SOLUTIONS"}
+                <span className="eyebrow__dot eyebrow__dot--pink" /> ONEBOX · THREE INTEGRATED SOLUTIONS
               </p>
               <h2>
-                {isGlobal ? (
-                  <>ONE TEAM.<br />THREE <span>PILLARS.</span></>
-                ) : (
-                  <>FOUNDATION.<br />PRESENCE. <span>CONVERSION.</span></>
-                )}
+                FOUNDATION.<br />PRESENCE. <span>CONVERSION.</span>
               </h2>
             </div>
             <p className="section-heading__aside" data-reveal="right">
-              {isGlobal ? (
-                <>One dedicated team.<br />One monthly partnership.<br />Zero agency juggling.</>
-              ) : (
-                <>One digital growth subscription.<br />Website, content &amp; enquiries.<br />Managed as one connected system.</>
-              )}
+              One digital growth subscription.<br />Website, content &amp; enquiries.<br />Managed as one connected system.
             </p>
           </div>
 
@@ -1731,7 +1703,7 @@ function Index() {
             {activeServices.map(({ number, icon: Icon, title, details, items, chips, className }, index) => (
               <div key={`${region}-${number}`} data-reveal="scale" data-reveal-delay={String(index)}>
                 <TiltCard maxTilt={6} cursorLabel="EXPLORE" className={`service-card ${className}`}>
-                  <div className="service-card__topline"><span>{number} / {isGlobal ? "PILLAR" : "SOLUTION"}</span><Icon size={28} strokeWidth={1.8} /></div>
+                  <div className="service-card__topline"><span>{number} / SOLUTION</span><Icon size={28} strokeWidth={1.8} /></div>
                   <h3>{title.split("\n").map((line) => <span key={line}>{line}</span>)}</h3>
                   <p>{details}</p>
                   <ul className="service-card__list">
@@ -1750,11 +1722,11 @@ function Index() {
             ))}
           </div>
 
-          {!isGlobal && <OruboxSystemConnector />}
+          <OruboxSystemConnector />
         </div>
       </section>
 
-      {!isGlobal && <OruboxDifferentiationSection />}
+      <OruboxDifferentiationSection />
 
       <section className="packages-section" id="packages">
         <div className="section-shell">
@@ -1762,20 +1734,16 @@ function Index() {
             <div data-reveal="left">
               <p className="eyebrow">
                 <span className="eyebrow__dot eyebrow__dot--pink" />{" "}
-                {isGlobal ? "ONEBOX · OUTSOURCED DIGITAL PARTNERSHIP" : "ORU BOX · INDIA DIGITAL GROWTH SUBSCRIPTION"}
+                {isGlobal ? "ONEBOX · GLOBAL GROWTH PLANS" : "ONEBOX · INDIA GROWTH PLANS"}
               </p>
               <h2>
-                {isGlobal ? (
-                  <>PICK YOUR<br /><span>PARTNERSHIP.</span></>
-                ) : (
-                  <>PICK YOUR<br /><span>GROWTH PLAN.</span></>
-                )}
+                PICK YOUR<br /><span>GROWTH PLAN.</span>
               </h2>
             </div>
             <div className="packages-heading-right" data-reveal="right">
               <p className="section-heading__aside">
                 {isGlobal ? (
-                  <>One dedicated team. Ongoing monthly partnership.<br />International quotes in USD.</>
+                  <>One-time setup + monthly subscription.<br />International scope · Request a quote in USD.</>
                 ) : (
                   <>One-time setup + monthly subscription.<br />Ad spend separate · Request a quote in INR.</>
                 )}
@@ -1795,7 +1763,7 @@ function Index() {
               >
                 <div className="package-card__head">
                   <div className="package-card__topline">
-                    <span>{pkg.number} / {isGlobal ? "PACKAGE" : pkg.name.toUpperCase()}</span>
+                    <span>{pkg.number} / {pkg.name.toUpperCase()}</span>
                     {"badge" in pkg && pkg.badge && <span className="package-badge">{pkg.badge}</span>}
                   </div>
                   <h3>{pkg.positioningName ?? pkg.name}</h3>
@@ -1810,7 +1778,7 @@ function Index() {
                 </div>
 
                 <div className="package-card__group">
-                  <h4>{isGlobal ? "SETUP & LAUNCH" : "ONE-TIME SETUP & LAUNCH"}</h4>
+                  <h4>ONE-TIME SETUP &amp; LAUNCH</h4>
                   <ul>
                     {pkg.setup.map((item) => (
                       <li key={item}><Check size={14} strokeWidth={2.5} /> <span>{item}</span></li>
@@ -1819,7 +1787,7 @@ function Index() {
                 </div>
 
                 <div className="package-card__group">
-                  <h4>{isGlobal ? "MONTHLY RETAINER" : "MONTHLY SUBSCRIPTION"}</h4>
+                  <h4>MONTHLY SUBSCRIPTION</h4>
                   <ul>
                     {pkg.monthly.map((item) => (
                       <li key={item}><Check size={14} strokeWidth={2.5} /> <span>{item}</span></li>
@@ -1836,15 +1804,11 @@ function Index() {
                 <div className="package-card__foot">
                   <a
                     className={pkg.featured ? "button button--pink package-cta" : "button button--black package-cta"}
-                    href={
-                      isGlobal
-                        ? pkg.quoteUrl
-                        : `https://wa.me/919150890205?text=${encodeURIComponent(`Hi ORU BOX by BUILDICY, I'd like a quote for the ${pkg.name} (${pkg.positioningName ?? pkg.name}) package.`)}`
-                    }
+                    href={`https://wa.me/919150890205?text=${encodeURIComponent(`Hi ONEBOX by BUILDICY, I'd like a quote for the ${pkg.name} (${pkg.positioningName ?? pkg.name}) package (${isGlobal ? "Global / USD" : "India / INR"}).`)}`}
                     target="_blank"
                     rel="noreferrer"
                   >
-                    {isGlobal ? "GET QUOTE" : `ENQUIRE · ${pkg.name.toUpperCase()}`} <ArrowUpRight size={17} />
+                    ENQUIRE · {pkg.name.toUpperCase()} <ArrowUpRight size={17} />
                   </a>
                 </div>
               </article>
@@ -1853,12 +1817,10 @@ function Index() {
 
           <div className="package-custom" data-reveal="scale">
             <div className="package-custom__copy">
-              <span className="package-custom__eyebrow">04 / {region === "global" ? "CUSTOM" : "CUSTOMISED PACKAGE"}</span>
+              <span className="package-custom__eyebrow">04 / CUSTOMISED PACKAGE</span>
               <h3>NEED A CUSTOM SCOPE?</h3>
               <p>
-                {region === "global"
-                  ? "Tailored website development, custom content requirements, advanced AI integrations, and bespoke digital solutions."
-                  : "Priority industries plus custom businesses — mix and match website pages, Reels, SEO, ads management, and automation to fit your goals."}
+                Priority industries plus custom businesses — mix and match website pages, Reels, SEO, and automation to fit your goals.
               </p>
             </div>
             <MagneticWrap strength={0.22}>
@@ -1869,14 +1831,14 @@ function Index() {
                 rel="noreferrer"
                 data-cursor="CHAT"
               >
-                {isGlobal ? "GET CUSTOM QUOTE" : "DISCUSS REQUIREMENTS"} <ArrowUpRight size={17} />
+                DISCUSS REQUIREMENTS <ArrowUpRight size={17} />
               </a>
             </MagneticWrap>
           </div>
         </div>
       </section>
 
-      {!isGlobal && <OruboxReportingSection />}
+      <OruboxReportingSection region={region} />
 
       <section className="faq-section" id="faq" aria-labelledby="faq-heading">
         <div className="section-shell">
@@ -1887,7 +1849,7 @@ function Index() {
               <p className="faq-minimal__sub">
                 {isGlobal
                   ? "Quick answers on ONEBOX’s outsourced digital team, three pillars, and monthly partnership model."
-                  : "Quick answers on ORU BOX’s digital services for Indian businesses, INR packages, and growth pillars."}
+                  : "Quick answers on ONEBOX’s digital growth subscription, deliverables, and packages for businesses in India."}
               </p>
             </div>
 
@@ -1943,7 +1905,7 @@ function Index() {
         <div className="final-cta__inner" data-reveal="scale">
           <p className="eyebrow">
             <span className={christmasMode ? "eyebrow__dot eyebrow__dot--gold" : "eyebrow__dot eyebrow__dot--pink"} />{" "}
-            {isGlobal ? "ONEBOX BY BUILDICY" : "ORU BOX BY BUILDICY"}
+            ONEBOX BY BUILDICY
           </p>
           {christmasMode ? (
             <h2 className="final-cta__title--xmas final-cta__title--short">

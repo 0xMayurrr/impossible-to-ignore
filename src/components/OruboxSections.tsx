@@ -14,11 +14,14 @@ import {
   X,
 } from "lucide-react";
 import {
+  ONEBOX_GLOBAL_COMPARISON_ROWS,
+  ONEBOX_GLOBAL_SCOPE_NOTES,
   ORUBOX_COMPARISON_ROWS,
   ORUBOX_DIFFERENTIATION_ROWS,
   ORUBOX_REPORTING_METRICS,
   ORUBOX_SCOPE_NOTES,
 } from "../lib/orubox-data";
+import type { MarketRegion } from "../lib/region";
 
 const METRIC_ICONS = [
   Users,
@@ -29,7 +32,7 @@ const METRIC_ICONS = [
   Target,
 ] as const;
 
-/** Minimal visual workflow showing how the three ORU BOX solutions connect. */
+/** Minimal visual workflow showing how the three ONEBOX solutions connect. */
 export function OruboxSystemConnector() {
   return (
     <div className="orubox-flow" data-reveal="scale" aria-label="How Foundation, Presence and Conversion work together">
@@ -40,7 +43,7 @@ export function OruboxSystemConnector() {
         <div>
           <span className="orubox-flow__num">01</span>
           <strong>Foundation</strong>
-          <small>Website · SEO · GBP</small>
+          <small>Website · SEO · Brand</small>
         </div>
       </div>
 
@@ -55,7 +58,7 @@ export function OruboxSystemConnector() {
         <div>
           <span className="orubox-flow__num">02</span>
           <strong>Presence</strong>
-          <small>Reels · Social · Brand</small>
+          <small>Reels · Social · Content</small>
         </div>
       </div>
 
@@ -70,7 +73,7 @@ export function OruboxSystemConnector() {
         <div>
           <span className="orubox-flow__num">03</span>
           <strong>Conversion</strong>
-          <small>WhatsApp · Leads · Ads</small>
+          <small>WhatsApp · Leads · Growth</small>
         </div>
       </div>
 
@@ -92,11 +95,12 @@ export function OruboxSystemConnector() {
   );
 }
 
-export function OruboxScopeStrip() {
+export function OruboxScopeStrip({ region = "in" }: { region?: MarketRegion }) {
+  const notes = region === "global" ? ONEBOX_GLOBAL_SCOPE_NOTES : ORUBOX_SCOPE_NOTES;
   return (
     <div className="orubox-scope-strip" data-reveal>
       <div className="orubox-scope-strip__grid">
-        {ORUBOX_SCOPE_NOTES.map((note) => (
+        {notes.map((note) => (
           <div className="orubox-scope-strip__item" key={note.label}>
             <strong>{note.label}</strong>
             <p>{note.value}</p>
@@ -107,7 +111,9 @@ export function OruboxScopeStrip() {
   );
 }
 
-export function OruboxPackageComparison() {
+export function OruboxPackageComparison({ region = "in" }: { region?: MarketRegion }) {
+  const isGlobal = region === "global";
+  const rows = isGlobal ? ONEBOX_GLOBAL_COMPARISON_ROWS : ORUBOX_COMPARISON_ROWS;
   return (
     <div className="orubox-compare" data-reveal id="compare">
       <div className="orubox-compare__head">
@@ -116,12 +122,13 @@ export function OruboxPackageComparison() {
             <span className="eyebrow__dot eyebrow__dot--pink" /> SIDE-BY-SIDE COMPARISON
           </p>
           <h3>
-            COMPARE <span>ORU BOX</span> TIERS.
+            COMPARE <span>ONEBOX</span> TIERS.
           </h3>
         </div>
         <p className="orubox-compare__note">
-          *Advertising spend paid to Meta/Google is separate from the management fee and funded
-          directly by the client.
+          {isGlobal
+            ? "*Reels are edited using client-provided footage. Local videography and direct Meta ad spend (budget set by you) are separate."
+            : "*You set your ad budget and pay Meta directly — our team runs and manages the Meta Ads campaigns."}
         </p>
       </div>
 
@@ -136,7 +143,9 @@ export function OruboxPackageComparison() {
               </th>
               <th scope="col" className="orubox-compare__featured">
                 Growth
-                <span className="orubox-compare__sub">Digital Growth · Recommended</span>
+                <span className="orubox-compare__sub">
+                  {isGlobal ? "Digital Growth · Flagship" : "Digital Growth · Recommended"}
+                </span>
               </th>
               <th scope="col">
                 Pro
@@ -145,7 +154,7 @@ export function OruboxPackageComparison() {
             </tr>
           </thead>
           <tbody>
-            {ORUBOX_COMPARISON_ROWS.map((row) => (
+            {rows.map((row) => (
               <tr key={row.feature}>
                 <th scope="row">{row.feature}</th>
                 <td>{row.starter}</td>
@@ -190,7 +199,7 @@ export function OruboxDifferentiationSection() {
               <tr>
                 <th scope="col">Area</th>
                 <th scope="col">Separate Freelancers</th>
-                <th scope="col" className="orubox-diff__brand-col">ORU BOX Team</th>
+                <th scope="col" className="orubox-diff__brand-col">ONEBOX Team</th>
               </tr>
             </thead>
             <tbody>
@@ -220,7 +229,7 @@ export function OruboxDifferentiationSection() {
 }
 
 /** Minimalist horizontal strip for monthly performance tracking. */
-export function OruboxReportingSection() {
+export function OruboxReportingSection({ region = "in" }: { region?: MarketRegion }) {
   return (
     <section
       className="orubox-reporting"
@@ -251,7 +260,11 @@ export function OruboxReportingSection() {
           </div>
 
           <div className="orubox-reporting__foot">
-            <span>Consolidated monthly report included with <strong>Pro</strong>. Metrics depend on active channels &amp; connected analytics.</span>
+            <span>
+              {region === "global"
+                ? "Metric availability depends on active channels, connected analytics, and agreed campaign scope."
+                : <>Consolidated monthly report included with <strong>Pro</strong>. Metrics depend on active channels &amp; connected analytics.</>}
+            </span>
             <a href="#packages" className="orubox-inline-link">
               View Plans <ArrowUpRight size={13} />
             </a>

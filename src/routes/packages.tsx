@@ -10,16 +10,16 @@ import {
   OruboxPackageComparison,
   OruboxScopeStrip,
 } from "../components/OruboxSections";
-import { ORUBOX_PACKAGES } from "../lib/orubox-data";
+import { ONEBOX_GLOBAL_PACKAGES, ORUBOX_PACKAGES } from "../lib/orubox-data";
 
 export const Route = createFileRoute("/packages")({
   head: () => ({
     meta: [
-      { title: "ORU BOX Packages — Digital Growth Subscription Plans for India | BUILDICY" },
+      { title: "ONEBOX Packages — Digital Growth Subscription Plans | BUILDICY" },
       {
         name: "description",
         content:
-          "Compare ORU BOX digital growth subscription packages for Indian businesses: Digital Foundation (Starter), Digital Growth (Recommended), and Digital Scale (Pro) with clear one-time setup and monthly INR pricing.",
+          "Compare ONEBOX digital growth subscription packages for India and worldwide: Digital Foundation (Starter), Digital Growth (Recommended), and Digital Scale (Pro).",
       },
       { name: "robots", content: "noindex,nofollow" },
     ],
@@ -63,79 +63,28 @@ const CLIENT_PACKAGES_BY_REGION: Record<MarketRegion, readonly ClientPackageItem
     monthly: pkg.monthly,
     quoteUrl: pkg.quoteUrl,
   })),
-  global: [
-    {
-      number: "01",
-      name: "Starter",
-      tagline: "Dedicated foundation & monthly social upkeep for growing international businesses.",
-      setupFee: "$399",
-      monthlyFee: "$149",
-      christmasOffer: "+1 Free Reel Boost & Priority Setup",
-      featured: false,
-      setup: [
-        "5-page business website",
-        "Website setup and launch",
-        "Basic SEO",
-      ],
-      monthly: [
-        "4 Reels per month",
-        "Social media management (up to 2 platforms)",
-        "Basic SEO upkeep",
-      ],
-      quoteUrl:
-        "https://wa.me/919150890205?text=Hi%20ONEBOX%20by%20BUILDICY%2C%20I%27d%20like%20to%20go%20with%20the%20Starter%20package%20(%24399%20setup%20%2B%20%24149%2Fmo).",
-    },
-    {
-      number: "02",
-      name: "Growth",
-      tagline: "Our flagship monthly partnership — website, Reels, SEO & lead capture managed as one.",
-      setupFee: "$699",
-      monthlyFee: "$199",
-      christmasOffer: "+2 Free Reel Boosts & 7-Day Priority Launch",
-      featured: true,
-      badge: "FLAGSHIP",
-      setup: [
-        "8-page business website",
-        "WhatsApp chatbot",
-        "Basic lead capture",
-        "Standard SEO",
-      ],
-      monthly: [
-        "8 Reels per month",
-        "Social media management (up to 3 platforms)",
-        "Standard SEO & chatbot upkeep",
-      ],
-      quoteUrl:
-        "https://wa.me/919150890205?text=Hi%20ONEBOX%20by%20BUILDICY%2C%20I%27d%20like%20to%20go%20with%20the%20Growth%20package%20(%24699%20setup%20%2B%20%24199%2Fmo).",
-    },
-    {
-      number: "03",
-      name: "Pro",
-      tagline: "Full outsourced digital partnership with web, content, SEO & agreed automation workflows.",
-      setupFee: "$1,999",
-      monthlyFee: "$299",
-      christmasOffer: "Free Ad Creative Kit & 7-Day Priority Launch",
-      featured: false,
-      setup: [
-        "12+ page business website",
-        "AI chatbot",
-        "Agreed automation workflows",
-        "Advanced SEO",
-      ],
-      monthly: [
-        "12 Reels per month",
-        "Social media management (up to 4 platforms)",
-        "Advanced SEO & automation upkeep",
-      ],
-      quoteUrl:
-        "https://wa.me/919150890205?text=Hi%20ONEBOX%20by%20BUILDICY%2C%20I%27d%20like%20to%20go%20with%20the%20Pro%20package%20(%241%2C999%20setup%20%2B%20%24299%2Fmo).",
-    },
-  ],
+  global: ONEBOX_GLOBAL_PACKAGES.map((pkg) => ({
+    number: pkg.number,
+    name: pkg.name,
+    positioningName: pkg.positioningName,
+    tagline: pkg.tagline,
+    bestFor: pkg.bestFor,
+    solves: pkg.solves,
+    ongoingValue: pkg.ongoingValue,
+    setupFee: pkg.setupFee,
+    monthlyFee: pkg.monthlyFee,
+    christmasOffer: pkg.christmasOffer,
+    featured: pkg.featured,
+    ...(pkg.badge ? { badge: pkg.badge } : {}),
+    setup: pkg.setup,
+    monthly: pkg.monthly,
+    quoteUrl: pkg.quoteUrl,
+  })),
 };
 
 function PackagesPage() {
   const [region, setRegion] = useMarketRegion();
-  const brandLabel = region === "global" ? "ONEBOX" : "ORU BOX";
+  const brandLabel = "ONEBOX";
   const activePackages = CLIENT_PACKAGES_BY_REGION[region];
   const christmasMode = useChristmasMode();
   const logoIconSrc = christmasMode ? "/images/oru-box-icon-xmas.webp" : "/images/oru-box-icon.webp";
@@ -359,16 +308,16 @@ function PackagesPage() {
             ))}
           </div>
 
-          {region === "in" && <OruboxScopeStrip />}
-          {region === "in" && <OruboxPackageComparison />}
+          <OruboxScopeStrip region={region} />
+          <OruboxPackageComparison region={region} />
 
           <div className="package-custom" data-reveal="scale">
             <div className="package-custom__copy">
-              <span className="package-custom__eyebrow">04 / {region === "global" ? "CUSTOM — CUSTOM PRICING" : "CUSTOMISED PACKAGE"}</span>
-              <h3>{region === "global" ? "BESPOKE DIGITAL SOLUTIONS?" : "NEED A CUSTOM SCOPE?"}</h3>
+              <span className="package-custom__eyebrow">04 / CUSTOMISED PACKAGE</span>
+              <h3>NEED A CUSTOM SCOPE?</h3>
               <p>
                 {region === "global"
-                  ? "Tailored website development, custom content requirements, advanced AI integrations, special automation requirements & bespoke digital solutions."
+                  ? "Tailored website development, custom content requirements, advanced AI integrations, and bespoke digital solutions."
                   : "Mix and match extra website pages, Reels volume, SEO, ad management, or custom integrations tailored to your business requirements."}
               </p>
             </div>
@@ -380,21 +329,10 @@ function PackagesPage() {
                 rel="noreferrer"
                 data-cursor="CHAT"
               >
-                {region === "global" ? "GET CUSTOM QUOTE" : "DISCUSS REQUIREMENTS"} <ArrowUpRight size={17} />
+                DISCUSS REQUIREMENTS <ArrowUpRight size={17} />
               </a>
             </MagneticWrap>
           </div>
-
-          {region === "global" && (
-            <div className="packages-policy-strip">
-              <span><strong>Setup fee:</strong> Paid once</span>
-              <span><strong>Monthly fee:</strong> Recurring</span>
-              <span><strong>Reels:</strong> Edited using client-provided footage</span>
-              <span><strong>Local videography:</strong> Separately charged</span>
-              <span><strong>Ad budget &amp; third-party tools/APIs:</strong> Paid separately by client</span>
-              <span><strong>Extra development:</strong> Custom quotation</span>
-            </div>
-          )}
         </div>
       </section>
     </main>

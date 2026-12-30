@@ -20,7 +20,7 @@ import {
 import { supabase } from "../lib/supabase";
 
 export const Route = createFileRoute("/admin")({
-  head: () => ({ meta: [{ title: "Admin — ORU BOX by BUILDICY" }, { name: "robots", content: "noindex,nofollow" }] }),
+  head: () => ({ meta: [{ title: "Admin — ONEBOX by BUILDICY" }, { name: "robots", content: "noindex,nofollow" }] }),
   component: AdminPage,
 });
 
@@ -196,7 +196,7 @@ function AdminPage() {
     return (
       <div style={styles.loginWrap}>
         <div style={styles.loginBox}>
-          <div style={styles.loginLogo}>ORU BOX<span style={{ color: "#f72585" }}>.</span></div>
+          <div style={styles.loginLogo}>ONEBOX<span style={{ color: "#f72585" }}>.</span></div>
           <p style={styles.loginSub}>BY BUILDICY · ADMIN PORTAL</p>
           <div style={styles.inputWrap}>
             <input
@@ -222,7 +222,7 @@ function AdminPage() {
   return (
     <div style={styles.shell}>
       <header style={styles.header}>
-        <span style={styles.headerLogo}>ORU BOX<span style={{ color: "#f72585" }}>.</span> ADMIN</span>
+        <span style={styles.headerLogo}>ONEBOX<span style={{ color: "#f72585" }}>.</span> ADMIN</span>
         <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
           <button onClick={fetchData} style={styles.refreshBtn} title="Refresh data"><RefreshCw size={14} /></button>
           <a href="/" target="_blank" rel="noreferrer" style={styles.viewSiteBtn}>
@@ -261,7 +261,7 @@ function AdminPage() {
             <p style={styles.themeDesc}>
               {christmasMode
                 ? "Showing the Christmas logo, falling snowflakes, twinkling fairy lights, Santa hat, and festive hero frame."
-                : "Showing the standard ORU BOX website with original logos and no seasonal effects."}
+                : "Showing the standard ONEBOX website with original logos and no seasonal effects."}
             </p>
             {themeStatus && <p style={styles.themeStatus}>{themeStatus}</p>}
           </div>

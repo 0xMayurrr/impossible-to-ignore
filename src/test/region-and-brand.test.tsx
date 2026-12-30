@@ -42,7 +42,7 @@ describe("Market region detection & brand switching", () => {
     });
   });
 
-  it("detects India from Asia/Kolkata timezone and renders ORU BOX", async () => {
+  it("detects India from Asia/Kolkata timezone and renders unified ONEBOX", async () => {
     Intl.DateTimeFormat = vi.fn(() => ({
       resolvedOptions: () => ({ timeZone: "Asia/Kolkata" }),
     })) as unknown as typeof Intl.DateTimeFormat;
@@ -52,7 +52,7 @@ describe("Market region detection & brand switching", () => {
     await waitFor(() => {
       expect(screen.getByTestId("active-region").textContent).toBe("in");
     });
-    expect(screen.getByAltText("oru box").getAttribute("src")).toBe("/images/oru-box-wordmark.webp");
+    expect(screen.getByAltText("one box").getAttribute("src")).toBe("/images/one-box-wordmark.webp");
   });
 
   it("detects International from Dubai timezone and renders ONEBOX", async () => {
@@ -94,7 +94,7 @@ describe("Market region detection & brand switching", () => {
     fireEvent.click(screen.getByRole("button", { name: "IN" }));
     expect(screen.getByTestId("active-region").textContent).toBe("in");
     expect(window.localStorage.getItem("buildicy_market_region")).toBe("in");
-    expect(screen.getByAltText("oru box").getAttribute("src")).toBe("/images/oru-box-wordmark.webp");
+    expect(screen.getByAltText("one box").getAttribute("src")).toBe("/images/one-box-wordmark.webp");
 
     fireEvent.click(screen.getByRole("button", { name: "GLOBAL" }));
     expect(screen.getByTestId("active-region").textContent).toBe("global");
@@ -102,11 +102,11 @@ describe("Market region detection & brand switching", () => {
     expect(screen.getByAltText("one box").getAttribute("src")).toBe("/images/one-box-wordmark.webp");
   });
 
-  it("keeps Christmas wordmarks matched across ORU BOX and ONEBOX", () => {
+  it("keeps Christmas ONEBOX wordmark consistent across regions", () => {
     const { rerender } = render(
       <BrandLockup region="in" wordmarkSrc="/images/oru-box-wordmark-xmas.webp" />,
     );
-    expect(screen.getByAltText("oru box").getAttribute("src")).toBe("/images/oru-box-wordmark-xmas.webp");
+    expect(screen.getByAltText("one box").getAttribute("src")).toBe("/images/one-box-wordmark-xmas.webp");
 
     rerender(<BrandLockup region="global" wordmarkSrc="/images/oru-box-wordmark-xmas.webp" />);
     expect(screen.getByAltText("one box").getAttribute("src")).toBe("/images/one-box-wordmark-xmas.webp");

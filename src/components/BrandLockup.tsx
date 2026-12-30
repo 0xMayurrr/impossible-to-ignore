@@ -8,33 +8,31 @@ interface BrandLockupProps {
   onClick?: (e: React.MouseEvent) => void;
 }
 
-function getRegionWordmarkSrc(wordmarkSrc: string, isGlobal: boolean): string {
-  if (!isGlobal) return wordmarkSrc;
+function getOneboxWordmarkSrc(wordmarkSrc: string): string {
   if (wordmarkSrc.includes("xmas")) return "/images/one-box-wordmark-xmas.webp";
   if (wordmarkSrc.endsWith(".webp")) return "/images/one-box-wordmark.webp";
   return "/images/one-box-wordmark.png";
 }
 
 export function BrandLockup({
-  region,
+  region: _region,
   className = "",
   iconSrc = "/images/oru-box-icon.png",
-  wordmarkSrc = "/images/oru-box-wordmark.png",
+  wordmarkSrc = "/images/one-box-wordmark.webp",
   onClick,
 }: BrandLockupProps) {
-  const isGlobal = region === "global";
-  const resolvedWordmarkSrc = getRegionWordmarkSrc(wordmarkSrc, isGlobal);
+  const resolvedWordmarkSrc = getOneboxWordmarkSrc(wordmarkSrc);
   return (
     <div className={`brand-lockup ${className}`.trim()} onClick={onClick}>
       <img
         src={iconSrc}
-        alt={isGlobal ? "ONEBOX logo" : "ORU BOX logo"}
+        alt="ONEBOX logo"
         className="brand-lockup__icon"
       />
       <div className="brand-lockup__text">
         <img
           src={resolvedWordmarkSrc}
-          alt={isGlobal ? "one box" : "oru box"}
+          alt="one box"
           className="brand-lockup__wordmark"
         />
         <span className="brand-lockup__by">
