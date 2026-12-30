@@ -1746,7 +1746,7 @@ h1, h2, h3 {
   z-index: 65;
 }
 
-/* Festive Dynamic Island pill header — keeps EXACT original position & shrink animation */
+/* Festive Dynamic Island pill header â€” keeps EXACT original position & shrink animation */
 .xmas-header {
   background: linear-gradient(180deg, oklch(0.99 0.015 88 / 96%) 0%, oklch(0.975 0.02 78 / 94%) 100%);
   border: 1.5px solid oklch(0.84 0.14 75 / 42%);
@@ -2173,7 +2173,7 @@ h1, h2, h3 {
     drop-shadow(0 2px 10px oklch(0 0 0 / 40%));
 }
 
-/* Hero Christmas dusk twilight overlay — keeps original live background video bright & clearly moving! */
+/* Hero Christmas dusk twilight overlay â€” keeps original live background video bright & clearly moving! */
 .hero--xmas {
   background: var(--ink);
   min-height: min(880px, 92svh);
@@ -2372,4 +2372,505 @@ h1, h2, h3 {
   .package-card__group li { opacity: 1 !important; transform: none !important; }
   .custom-cursor, .grain-overlay, .cursor-aura, .ambient-orb { display: none !important; }
   .hero-bg-video, .hero-copy-block, .final-spark { transform: none !important; }
+}
+
+/* =====================================================================
+ * ORU BOX INDIA — MINIMALIST WORKFLOW, TABULAR DIFF & COMPACT FOOTER
+ * ===================================================================== */
+
+.hero-title.hero-title--orubox {
+  font-size: clamp(2.45rem, 6.2vw, 6.6rem);
+  line-height: 0.92;
+  max-width: 1040px;
+}
+@media (min-width: 1600px) {
+  .hero-title.hero-title--orubox {
+    font-size: 6.8rem;
+  }
+}
+@media (max-width: 760px) {
+  .hero-title.hero-title--orubox {
+    font-size: clamp(2.2rem, 9.2vw, 3.6rem);
+    line-height: 0.95;
+  }
+}
+
+/* Minimal visual working flow strip inside #services */
+.orubox-flow {
+  align-items: center;
+  background: oklch(0.16 0.008 286 / 88%);
+  border: 1px solid oklch(1 0 0 / 16%);
+  color: var(--paper);
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+  margin-top: 20px;
+  padding: 16px 20px;
+}
+.orubox-flow__step {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+  min-width: 0;
+  padding: 8px 10px;
+}
+.orubox-flow__icon {
+  align-items: center;
+  background: oklch(1 0 0 / 8%);
+  border: 1px solid oklch(1 0 0 / 20%);
+  border-radius: 50%;
+  color: var(--acid);
+  display: inline-flex;
+  flex-shrink: 0;
+  height: 36px;
+  justify-content: center;
+  width: 36px;
+}
+.orubox-flow__step--result .orubox-flow__icon {
+  background: var(--hot-pink);
+  border-color: var(--hot-pink);
+  color: var(--ink);
+}
+.orubox-flow__num {
+  color: oklch(0.86 0.01 98 / 55%);
+  display: block;
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  line-height: 1;
+}
+.orubox-flow__step strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.28rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  line-height: 1.05;
+  margin-top: 2px;
+  text-transform: uppercase;
+}
+.orubox-flow__step small {
+  color: oklch(0.92 0.008 98 / 68%);
+  display: block;
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  margin-top: 2px;
+  white-space: nowrap;
+}
+.orubox-flow__arrow {
+  color: var(--acid);
+  display: inline-flex;
+  justify-content: center;
+  opacity: 0.85;
+}
+
+/* Package context & ongoing value */
+.package-context {
+  border-top: 1px solid var(--line-ink);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 14px;
+  padding-top: 12px;
+}
+.package-card--featured .package-context {
+  border-top-color: oklch(1 0 0 / 16%);
+}
+.package-context p {
+  font-size: 12px;
+  line-height: 1.45;
+  margin: 0;
+  opacity: 0.88;
+}
+.package-ongoing-value {
+  background: oklch(0.13 0.006 286 / 6%);
+  border-left: 2.5px solid var(--ink);
+  font-size: 11.5px;
+  line-height: 1.48;
+  margin: 0;
+  padding: 9px 11px;
+}
+.package-card--featured .package-ongoing-value {
+  background: oklch(1 0 0 / 7%);
+  border-left-color: var(--hot-pink);
+  color: oklch(0.95 0.008 98 / 92%);
+}
+
+/* Scope & exclusions strip on /packages */
+.orubox-scope-strip {
+  background: var(--paper-muted);
+  border: 1.5px solid var(--ink);
+  margin-top: 22px;
+  padding: 18px 22px;
+}
+.orubox-scope-strip__grid {
+  display: grid;
+  gap: 16px 22px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.orubox-scope-strip__item strong {
+  display: block;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+.orubox-scope-strip__item p {
+  color: oklch(0.36 0.01 286);
+  font-size: 12px;
+  line-height: 1.48;
+  margin: 0;
+}
+.orubox-inline-link {
+  align-items: center;
+  border-bottom: 1.5px solid var(--ink);
+  color: var(--ink);
+  display: inline-flex;
+  font-size: 10px;
+  font-weight: 800;
+  gap: 5px;
+  letter-spacing: 0.1em;
+  padding-bottom: 2px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.orubox-inline-link:hover {
+  border-color: var(--amber-ink);
+  color: var(--amber-ink);
+}
+
+/* Side-by-side comparison table on /packages */
+.orubox-compare {
+  margin-top: 38px;
+}
+.orubox-compare__head {
+  align-items: flex-end;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 28px;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.orubox-compare__head .eyebrow {
+  margin-bottom: 8px;
+}
+.orubox-compare__head h3 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.2vw, 3rem);
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  line-height: 0.9;
+  margin: 0;
+  text-transform: uppercase;
+}
+.orubox-compare__head h3 span {
+  color: var(--amber-ink);
+}
+.orubox-compare__note {
+  color: oklch(0.4 0.01 286);
+  font-size: 11.5px;
+  line-height: 1.45;
+  margin: 0;
+  max-width: 380px;
+}
+.orubox-compare__scroll {
+  border: 1.5px solid var(--ink);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.orubox-compare__table {
+  background: var(--paper);
+  border-collapse: collapse;
+  min-width: 640px;
+  width: 100%;
+}
+.orubox-compare__table th,
+.orubox-compare__table td {
+  border-bottom: 1px solid var(--line-ink);
+  font-size: 13px;
+  padding: 13px 16px;
+  text-align: left;
+  vertical-align: top;
+}
+.orubox-compare__table thead th {
+  background: var(--paper-muted);
+  border-bottom: 1.5px solid var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.orubox-compare__table tbody th {
+  font-size: 12.5px;
+  font-weight: 700;
+  width: 28%;
+}
+.orubox-compare__sub {
+  color: oklch(0.4 0.01 286);
+  display: block;
+  font-family: var(--font-body);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  margin-top: 4px;
+}
+.orubox-compare__table .orubox-compare__featured {
+  background: var(--ink);
+  border-color: oklch(1 0 0 / 12%);
+  color: var(--paper);
+}
+.orubox-compare__table thead .orubox-compare__featured {
+  background: var(--ink);
+  color: var(--hot-pink);
+}
+.orubox-compare__table thead .orubox-compare__featured .orubox-compare__sub {
+  color: oklch(0.92 0.01 98 / 76%);
+}
+.orubox-compare__table tbody tr:last-child th,
+.orubox-compare__table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Tabular Differentiation Section (compact title, crisp table) */
+.orubox-diff {
+  background: var(--ink);
+  border-top: 1px solid oklch(1 0 0 / 10%);
+  color: var(--paper);
+  padding: clamp(64px, 7.5vw, 108px) 0;
+}
+.orubox-diff__head {
+  margin-bottom: 30px;
+}
+.orubox-diff__head h2 {
+  font-size: clamp(2.8rem, 6vw, 5.6rem);
+  line-height: 0.86;
+}
+.orubox-diff__table-wrap {
+  border: 1.5px solid oklch(1 0 0 / 18%);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.orubox-diff__table {
+  border-collapse: collapse;
+  min-width: 600px;
+  width: 100%;
+}
+.orubox-diff__table thead th {
+  background: oklch(0.18 0.008 286);
+  border-bottom: 1.5px solid oklch(1 0 0 / 18%);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  padding: 14px 18px;
+  text-align: left;
+  text-transform: uppercase;
+}
+.orubox-diff__table thead th.orubox-diff__brand-col {
+  background: var(--acid);
+  color: var(--ink);
+}
+.orubox-diff__table tbody tr {
+  border-bottom: 1px solid oklch(1 0 0 / 10%);
+}
+.orubox-diff__table tbody tr:last-child {
+  border-bottom: 0;
+}
+.orubox-diff__table tbody th {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  padding: 14px 18px;
+  text-align: left;
+  text-transform: uppercase;
+  vertical-align: top;
+  width: 24%;
+}
+.orubox-diff__old-cell,
+.orubox-diff__new-cell {
+  font-size: 12.5px;
+  line-height: 1.45;
+  padding: 14px 18px;
+  vertical-align: top;
+  width: 38%;
+}
+.orubox-diff__old-cell > span,
+.orubox-diff__new-cell > span {
+  align-items: flex-start;
+  display: inline-flex;
+  gap: 8px;
+}
+.orubox-diff__old-cell {
+  color: oklch(0.84 0.008 98 / 72%);
+}
+.orubox-diff__old-cell svg {
+  color: oklch(0.66 0.18 25);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.orubox-diff__new-cell {
+  background: oklch(0.2 0.012 286 / 70%);
+  border-left: 1px solid oklch(0.91 0.19 108 / 26%);
+  color: var(--paper);
+  font-weight: 600;
+}
+.orubox-diff__new-cell svg {
+  color: var(--acid);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* Minimalist Performance Reporting Strip */
+.orubox-reporting {
+  background: var(--paper-muted);
+  border-bottom: 1px solid var(--line-ink);
+  padding: clamp(32px, 4vw, 48px) 0;
+}
+.orubox-reporting__bar {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.orubox-reporting__title .eyebrow {
+  margin-bottom: 6px;
+}
+.orubox-reporting__title h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3vw, 2.6rem);
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  line-height: 0.95;
+  margin: 0;
+  text-transform: uppercase;
+}
+.orubox-reporting__title h2 span {
+  color: var(--amber-ink);
+}
+.orubox-reporting__metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.orubox-metric-pill {
+  align-items: center;
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+  color: var(--ink);
+  display: inline-flex;
+  font-size: 11.5px;
+  font-weight: 700;
+  gap: 7px;
+  padding: 8px 13px;
+}
+.orubox-metric-pill svg {
+  color: var(--amber-ink);
+  flex-shrink: 0;
+}
+.orubox-reporting__foot {
+  align-items: center;
+  border-top: 1px solid var(--line-ink);
+  color: oklch(0.4 0.01 286);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 11.5px;
+  gap: 10px 20px;
+  justify-content: space-between;
+  padding-top: 12px;
+}
+
+/* Minimal, shorter CTA & Footer */
+.final-cta--minimal {
+  padding: clamp(52px, 6.5vw, 84px) 4.5vw;
+}
+.final-cta--minimal .eyebrow {
+  margin-bottom: 14px;
+}
+.final-cta__title--short {
+  font-size: clamp(3rem, 6.8vw, 6.2rem) !important;
+  line-height: 0.88 !important;
+}
+.final-cta--minimal .final-cta__bottom {
+  align-items: center;
+  gap: 18px 28px;
+  margin-top: 24px;
+}
+.final-cta--minimal .final-cta__bottom p {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.final-cta--minimal .final-cta__tree-wrap {
+  height: min(320px, 92%);
+  width: min(320px, 34vw);
+}
+.site-footer--minimal {
+  padding: 18px clamp(4.5vw, 6vw, 80px);
+}
+.site-footer--minimal .brand-lockup--footer .brand-lockup__icon {
+  height: 44px;
+}
+.site-footer--minimal .brand-lockup--footer .brand-lockup__wordmark {
+  height: 22px;
+}
+.site-footer--minimal .brand-lockup--footer .brand-lockup__by {
+  font-size: 9px;
+}
+.site-footer--minimal .brand-lockup--footer .brand-lockup__by-logo {
+  height: 12px;
+}
+.footer-phone-inline {
+  align-items: center;
+  color: var(--acid);
+  display: inline-flex;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
+  gap: 7px;
+  letter-spacing: 0.04em;
+}
+.site-footer--xmas .footer-phone-inline {
+  color: #f5a60a;
+}
+.footer-phone-inline:hover {
+  color: var(--hot-pink);
+}
+
+/* Responsive adjustments */
+@media (max-width: 1080px) {
+  .orubox-flow {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .orubox-flow__arrow {
+    display: none;
+  }
+  .orubox-scope-strip__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .orubox-flow {
+    grid-template-columns: 1fr;
+  }
+  .orubox-scope-strip__grid {
+    grid-template-columns: 1fr;
+  }
+  .final-cta--minimal {
+    padding: 46px 21px 52px;
+  }
+  .final-cta--minimal .final-cta__tree-wrap {
+    height: 180px;
+    opacity: 0.45;
+    width: 180px;
+  }
+  .site-footer--minimal {
+    align-items: center;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    padding: 16px 21px;
+  }
 }

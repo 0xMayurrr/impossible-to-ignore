@@ -86,28 +86,28 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "theme-color", content: "#141416" },
       { name: "color-scheme", content: "light" },
       { name: "format-detection", content: "telephone=yes" },
-      { title: "ORU BOX by BUILDICY — Creative Marketing · Web · AI Automation" },
+      { title: "ORU BOX by BUILDICY — Your Business's Digital Growth Team" },
       {
         name: "description",
         content:
-          "Creative digital marketing, web development, Instagram Reels, SEO, and AI automation for businesses ready to stand out.",
+          "ORU BOX is an integrated digital growth subscription for businesses in India: website development, social media management, Reels, SEO, ads management, and enquiry automation under one team.",
       },
       {
         name: "keywords",
         content:
-          "ORU BOX, BUILDICY, creative marketing, web development, AI automation, digital marketing agency, Reels, Meta Ads, SEO",
+          "ORU BOX, BUILDICY, digital growth subscription, digital marketing services for businesses in India, website development, social media management, business growth solutions, website and marketing services",
       },
       { name: "author", content: "ORU BOX by BUILDICY" },
       { name: "application-name", content: "ORU BOX by BUILDICY" },
       { name: "apple-mobile-web-app-title", content: "ORU BOX" },
       {
         property: "og:title",
-        content: "ORU BOX by BUILDICY — Creative Marketing · Web · AI Automation",
+        content: "ORU BOX by BUILDICY — Your Business's Digital Growth Team",
       },
       {
         property: "og:description",
         content:
-          "Digital marketing, websites, viral Reels, and intelligent AI workflows with a creative point of view.",
+          "One dedicated digital growth team to manage your website, content, marketing and customer enquiries — all under one subscription.",
       },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "ORU BOX by BUILDICY" },
@@ -118,17 +118,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:image:height", content: "630" },
       {
         property: "og:image:alt",
-        content: "ORU BOX by BUILDICY — Creative Marketing · Web · AI Automation",
+        content: "ORU BOX by BUILDICY — Your Business's Digital Growth Team",
       },
       { name: "twitter:card", content: "summary_large_image" },
       {
         name: "twitter:title",
-        content: "ORU BOX by BUILDICY — Creative Marketing · Web · AI Automation",
+        content: "ORU BOX by BUILDICY — Your Business's Digital Growth Team",
       },
       {
         name: "twitter:description",
         content:
-          "Digital marketing, custom websites, Reels, and AI automation built to make your brand impossible to ignore.",
+          "One dedicated digital growth team for website development, social media management, Reels, SEO, and customer enquiries in India.",
       },
       { name: "twitter:image", content: `${SITE_URL}/og-image.png` },
     ],

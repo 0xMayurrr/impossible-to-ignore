@@ -6,11 +6,21 @@ import { SnowfallCanvas } from "../components/ChristmasEffects";
 import { useChristmasMode } from "../lib/theme-settings";
 import { useMarketRegion, type MarketRegion } from "../lib/region";
 import { BrandLockup, RegionToggle } from "../components/BrandLockup";
+import {
+  OruboxPackageComparison,
+  OruboxScopeStrip,
+} from "../components/OruboxSections";
+import { ORUBOX_PACKAGES } from "../lib/orubox-data";
 
 export const Route = createFileRoute("/packages")({
   head: () => ({
     meta: [
-      { title: "Packages — ORU BOX / ONEBOX by BUILDICY" },
+      { title: "ORU BOX Packages — Digital Growth Subscription Plans for India | BUILDICY" },
+      {
+        name: "description",
+        content:
+          "Compare ORU BOX digital growth subscription packages for Indian businesses: Digital Foundation (Starter), Digital Growth (Recommended), and Digital Scale (Pro) with clear one-time setup and monthly INR pricing.",
+      },
       { name: "robots", content: "noindex,nofollow" },
     ],
   }),
@@ -20,7 +30,11 @@ export const Route = createFileRoute("/packages")({
 interface ClientPackageItem {
   number: string;
   name: string;
+  positioningName?: string;
   tagline: string;
+  bestFor?: string;
+  solves?: string;
+  ongoingValue?: string;
   setupFee: string;
   monthlyFee: string;
   christmasOffer: string;
@@ -32,87 +46,23 @@ interface ClientPackageItem {
 }
 
 const CLIENT_PACKAGES_BY_REGION: Record<MarketRegion, readonly ClientPackageItem[]> = {
-  in: [
-    {
-      number: "01",
-      name: "Starter",
-      tagline: "Digital foundation & social launch for Indian startups and growing businesses.",
-      setupFee: "₹17,999",
-      monthlyFee: "₹8,999",
-      christmasOffer: "+1 Free Reel Views Boost & Priority Setup",
-      featured: false,
-      setup: [
-        "5-page custom website",
-        "Domain + hosting (Year 1 included)",
-        "FAQ chatbot setup",
-        "Basic Google Business Profile + social setup",
-        "Basic SEO setup (keywords, on-page, speed)",
-      ],
-      monthly: [
-        "4 Reels / month (shoot, edit, post)",
-        "1 Free Reel Views Boost",
-        "Basic local SEO",
-        "Posting & page management",
-        "Basic chatbot maintenance",
-        "1 website edit / month",
-      ],
-      quoteUrl:
-        "https://wa.me/919150890205?text=Hi%20ORU%20BOX%20by%20BUILDICY%2C%20I%27d%20like%20to%20go%20with%20the%20Starter%20package%20(%E2%82%B917%2C999%20setup%20%2B%20%E2%82%B98%2C999%2Fmo).",
-    },
-    {
-      number: "02",
-      name: "Growth",
-      tagline: "Our most popular mix of website, Reels, SEO & ads management for scaling brands.",
-      setupFee: "₹23,999",
-      monthlyFee: "₹11,999",
-      christmasOffer: "+2 Free Reel Boosts & 7-Day Priority Launch",
-      featured: true,
-      badge: "MOST POPULAR",
-      setup: [
-        "8-page custom website",
-        "Domain + hosting (Year 1 included)",
-        "WhatsApp chatbot setup",
-        "Full Google Business Profile + social setup",
-        "Standard SEO setup (keywords, on-page, speed)",
-      ],
-      monthly: [
-        "8 Reels / month (shoot, edit, post)",
-        "Boosting / ads management included",
-        "Local SEO + 2 blogs / month",
-        "Posting & page management",
-        "Standard chatbot maintenance",
-        "2 website edits / month",
-      ],
-      quoteUrl:
-        "https://wa.me/919150890205?text=Hi%20ORU%20BOX%20by%20BUILDICY%2C%20I%27d%20like%20to%20go%20with%20the%20Growth%20package%20(%E2%82%B923%2C999%20setup%20%2B%20%E2%82%B911%2C999%2Fmo).",
-    },
-    {
-      number: "03",
-      name: "Pro",
-      tagline: "Complete web, content, branding kit & SEO package for growing businesses.",
-      setupFee: "₹27,999",
-      monthlyFee: "₹13,999",
-      christmasOffer: "Free Ad Creative Kit & 7-Day Priority Launch",
-      featured: false,
-      setup: [
-        "12+ page custom website",
-        "Domain + hosting (Year 1 included)",
-        "WhatsApp bot + lead capture setup",
-        "Full Google Business Profile + social + branding kit",
-        "Advanced SEO setup (keywords, on-page, speed)",
-      ],
-      monthly: [
-        "12 Reels / month (shoot, edit, post)",
-        "Boosting / ads management + monthly report",
-        "Full SEO + 4 blogs / month",
-        "Posting & page management",
-        "Advanced chatbot maintenance",
-        "4 website edits / month",
-      ],
-      quoteUrl:
-        "https://wa.me/919150890205?text=Hi%20ORU%20BOX%20by%20BUILDICY%2C%20I%27d%20like%20to%20go%20with%20the%20Pro%20package%20(%E2%82%B927%2C999%20setup%20%2B%20%E2%82%B913%2C999%2Fmo).",
-    },
-  ],
+  in: ORUBOX_PACKAGES.map((pkg) => ({
+    number: pkg.number,
+    name: pkg.name,
+    positioningName: pkg.positioningName,
+    tagline: pkg.tagline,
+    bestFor: pkg.bestFor,
+    solves: pkg.solves,
+    ongoingValue: pkg.ongoingValue,
+    setupFee: pkg.setupFee,
+    monthlyFee: pkg.monthlyFee,
+    christmasOffer: pkg.christmasOffer,
+    featured: pkg.featured,
+    ...(pkg.badge ? { badge: pkg.badge } : {}),
+    setup: pkg.setup,
+    monthly: pkg.monthly,
+    quoteUrl: pkg.quoteUrl,
+  })),
   global: [
     {
       number: "01",
@@ -227,7 +177,7 @@ function PackagesPage() {
       window.removeEventListener("scroll", revealAllInView);
       observer.disconnect();
     };
-  }, []);
+  }, [region]);
 
   return (
     <main className="page-shell" style={{ background: "var(--paper)" }}>
@@ -275,7 +225,7 @@ function PackagesPage() {
                 {region === "global" ? (
                   <>Your outsourced digital department.<br />One-time setup + ongoing monthly partnership.</>
                 ) : (
-                  <>Digital services for Indian businesses.<br />One-time setup + monthly retainer in INR.</>
+                  <>Your business&apos;s digital growth team.<br />One-time setup fee + monthly subscription in INR.<br />Ad spend billed separately.</>
                 )}
               </p>
               <RegionToggle region={region} onChange={setRegion} />
@@ -285,19 +235,29 @@ function PackagesPage() {
           <div className="package-grid">
             {activePackages.map((pkg, idx) => (
               <article
-                className={pkg.featured ? "package-card package-card--featured package-card--festive" : "package-card package-card--festive"}
-                key={pkg.name}
+                className={
+                  [
+                    "package-card",
+                    pkg.featured ? "package-card--featured" : "",
+                    christmasMode ? "package-card--festive" : "",
+                  ]
+                    .filter(Boolean)
+                    .join(" ")
+                }
+                key={`${region}-${pkg.name}`}
                 data-reveal="scale"
                 data-reveal-delay={String(idx)}
-                data-cursor="SELECT"
+                data-cursor={pkg.featured ? "RECOMMENDED" : "SELECT"}
               >
-                <img
-                  src="/images/santa-hat.png"
-                  alt=""
-                  aria-hidden="true"
-                  className="package-santa-hat"
-                />
-                {pkg.featured && (
+                {christmasMode && (
+                  <img
+                    src="/images/santa-hat.png"
+                    alt=""
+                    aria-hidden="true"
+                    className="package-santa-hat"
+                  />
+                )}
+                {christmasMode && pkg.featured && (
                   <>
                     <div className="package-card__wrap" aria-hidden="true">
                       <span className="package-ribbon package-ribbon--a" />
@@ -313,19 +273,23 @@ function PackagesPage() {
                 )}
                 <div className="package-card__head" style={{ position: "relative", zIndex: 2 }}>
                   <div className="package-card__topline">
-                    <span>{pkg.number} / PACKAGE</span>
+                    <span>{pkg.number} / {region === "global" ? "PACKAGE" : pkg.name.toUpperCase()}</span>
                     {"badge" in pkg && pkg.badge && <span className="package-badge">{pkg.badge}</span>}
                   </div>
-                  <h3>{pkg.name}</h3>
+                  <h3>{pkg.positioningName ?? pkg.name}</h3>
                   <p className="package-card__tagline">{pkg.tagline}</p>
 
                   <div className="packages-pricing-row">
                     <div>
-                      <span className="packages-pricing-label">SETUP FEE</span>
+                      <span className="packages-pricing-label">
+                        {region === "global" ? "SETUP FEE" : "ONE-TIME SETUP"}
+                      </span>
                       <strong className="packages-pricing-value">{pkg.setupFee}</strong>
                     </div>
                     <div>
-                      <span className="packages-pricing-label">MONTHLY RETAINER</span>
+                      <span className="packages-pricing-label">
+                        {region === "global" ? "MONTHLY RETAINER" : "MONTHLY SUBSCRIPTION"}
+                      </span>
                       <strong
                         className={
                           pkg.featured
@@ -338,14 +302,23 @@ function PackagesPage() {
                       </strong>
                     </div>
                   </div>
-                  <div className="package-xmas-offer">
-                    <span>CHRISTMAS OFFER</span>
-                    <strong>{pkg.christmasOffer}</strong>
-                  </div>
+                  {christmasMode && (
+                    <div className="package-xmas-offer">
+                      <span>CHRISTMAS OFFER</span>
+                      <strong>{pkg.christmasOffer}</strong>
+                    </div>
+                  )}
+
+                  {pkg.bestFor && (
+                    <div className="package-context">
+                      <p><strong>Best for:</strong> {pkg.bestFor}</p>
+                      {pkg.solves && <p><strong>Solves:</strong> {pkg.solves}</p>}
+                    </div>
+                  )}
                 </div>
 
                 <div className="package-card__group">
-                  <h4>SETUP &amp; LAUNCH</h4>
+                  <h4>{region === "global" ? "SETUP & LAUNCH" : "ONE-TIME SETUP & LAUNCH"}</h4>
                   <ul>
                     {pkg.setup.map((item) => (
                       <li key={item}>
@@ -356,7 +329,7 @@ function PackagesPage() {
                 </div>
 
                 <div className="package-card__group">
-                  <h4>MONTHLY RETAINER</h4>
+                  <h4>{region === "global" ? "MONTHLY RETAINER" : "MONTHLY SUBSCRIPTION DELIVERABLES"}</h4>
                   <ul>
                     {pkg.monthly.map((item) => (
                       <li key={item}>
@@ -366,6 +339,12 @@ function PackagesPage() {
                   </ul>
                 </div>
 
+                {pkg.ongoingValue && (
+                  <p className="package-ongoing-value">
+                    <strong>Ongoing value:</strong> {pkg.ongoingValue}
+                  </p>
+                )}
+
                 <div className="package-card__foot">
                   <a
                     className={pkg.featured ? "button button--pink package-cta" : "button button--black package-cta"}
@@ -373,12 +352,15 @@ function PackagesPage() {
                     target="_blank"
                     rel="noreferrer"
                   >
-                    CHOOSE {pkg.name.toUpperCase()} <ArrowUpRight size={17} />
+                    {region === "global" ? `CHOOSE ${pkg.name.toUpperCase()}` : `CHOOSE ${pkg.name.toUpperCase()}`} <ArrowUpRight size={17} />
                   </a>
                 </div>
               </article>
             ))}
           </div>
+
+          {region === "in" && <OruboxScopeStrip />}
+          {region === "in" && <OruboxPackageComparison />}
 
           <div className="package-custom" data-reveal="scale">
             <div className="package-custom__copy">
@@ -387,7 +369,7 @@ function PackagesPage() {
               <p>
                 {region === "global"
                   ? "Tailored website development, custom content requirements, advanced AI integrations, special automation requirements & bespoke digital solutions."
-                  : "Mix and match website pages, monthly reels, Meta ads, SEO, and AI automation built specifically for your business goals."}
+                  : "Mix and match extra website pages, Reels volume, SEO, ad management, or custom integrations tailored to your business requirements."}
               </p>
             </div>
             <MagneticWrap strength={0.22}>
@@ -398,7 +380,7 @@ function PackagesPage() {
                 rel="noreferrer"
                 data-cursor="CHAT"
               >
-                GET CUSTOM QUOTE <ArrowUpRight size={17} />
+                {region === "global" ? "GET CUSTOM QUOTE" : "DISCUSS REQUIREMENTS"} <ArrowUpRight size={17} />
               </a>
             </MagneticWrap>
           </div>

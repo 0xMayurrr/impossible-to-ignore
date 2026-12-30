@@ -4,6 +4,16 @@ import type { AdminProject, AdminReel } from "../lib/admin-store";
 import { useChristmasMode } from "../lib/theme-settings";
 import { useMarketRegion, type MarketRegion } from "../lib/region";
 import { BrandLockup, RegionToggle } from "../components/BrandLockup";
+import {
+  OruboxDifferentiationSection,
+  OruboxReportingSection,
+  OruboxSystemConnector,
+} from "../components/OruboxSections";
+import {
+  ORUBOX_FAQS,
+  ORUBOX_PACKAGES,
+  ORUBOX_PRIORITY_INDUSTRIES,
+} from "../lib/orubox-data";
 
 const SUPABASE_URL = "https://vjoidsvqghfviiqluhcq.supabase.co";
 const SUPABASE_KEY = "sb_publishable_ej0zYqQqayLZA-cKafW2hQ_Wh81NmwT";
@@ -198,9 +208,15 @@ const servicesByRegion: Record<MarketRegion, readonly ServicePillar[]> = {
       icon: Layers,
       title: "Digital\nFoundation",
       details:
-        "Clear websites, landing pages, and brand identity built for Indian businesses, startups, and SMEs ready to look credible online.",
-      items: ["Website development", "Landing pages", "Branding"],
-      chips: ["WEBSITES", "LANDING PAGES", "BRANDING"],
+        "Credible websites, landing pages, ongoing upkeep, SEO fundamentals, and Google visibility so buyers trust you on first search.",
+      items: [
+        "Website development",
+        "Landing pages",
+        "Website maintenance",
+        "SEO foundations",
+        "Google Business Profile optimisation",
+      ],
+      chips: ["WEBSITES", "SEO", "GOOGLE PROFILE"],
       className: "service-card--yellow",
     },
     {
@@ -208,19 +224,31 @@ const servicesByRegion: Record<MarketRegion, readonly ServicePillar[]> = {
       icon: Megaphone,
       title: "Digital\nPresence",
       details:
-        "Consistent social media, Reels, and creative design that keep your brand active, approachable, and easy to remember.",
-      items: ["Social media management", "Reels and content creation", "Graphic design"],
-      chips: ["SOCIAL MEDIA", "REELS", "GRAPHIC DESIGN"],
+        "Consistent short-form video, social management, and creative strategy that keep your business active and memorable every month.",
+      items: [
+        "Short-form video production",
+        "Reels editing",
+        "Social media management",
+        "Monthly content strategy",
+        "Branding and creative services",
+      ],
+      chips: ["REELS", "SOCIAL MEDIA", "BRANDING"],
       className: "service-card--pink",
     },
     {
       number: "03",
       icon: TrendingUp,
-      title: "Digital\nGrowth",
+      title: "Digital\nConversion",
       details:
-        "Practical SEO, digital strategy, and website optimisation focused on turning online attention into steady enquiries.",
-      items: ["SEO", "Digital strategy", "Website optimisation"],
-      chips: ["SEO", "STRATEGY", "OPTIMISATION"],
+        "Connected enquiry tools and campaign management that turn online attention into WhatsApp chats and qualified customer leads.",
+      items: [
+        "WhatsApp integration",
+        "AI-powered enquiry assistance",
+        "Lead capture",
+        "Advertising campaign management",
+        "Performance optimisation",
+      ],
+      chips: ["WHATSAPP", "LEAD CAPTURE", "ADS MGMT"],
       className: "service-card--paper",
     },
   ],
@@ -280,11 +308,11 @@ const heroByRegion: Record<
   }
 > = {
   in: {
-    line1: "YOUR DIGITAL",
-    highlight: "GROWTH",
-    afterHighlight: "PARTNER.",
-    ariaLabel: "Your Digital Growth Partner.",
-    sub: "We help businesses build a powerful digital presence through creative solutions, technology and consistent execution.",
+    line1: "MORE THAN JUST",
+    highlight: "AN",
+    afterHighlight: "AGENCY.",
+    ariaLabel: "More than just an agency.",
+    sub: "Website, content, marketing & enquiries — one team, one subscription.",
     badge: "INDIA · ORU BOX BY BUILDICY",
   },
   global: {
@@ -303,19 +331,19 @@ const introSlidesByRegion: Record<
 > = {
   in: [
     {
-      line1: "Built for India.",
-      line2: "Made to grow with you.",
-      body: "We partner with Indian businesses, startups, SMEs, and growing brands to build a sharper, more consistent digital presence.",
+      line1: "Your digital",
+      line2: "growth team.",
+      body: "ORU BOX is an integrated digital growth subscription for Indian businesses. Get website, social media, Reels, SEO, advertising management, and enquiry automation coordinated under one roof.",
     },
     {
-      line1: "Zero templates.",
-      line2: "Built to own the feed.",
-      body: "Every website, reel, and campaign is crafted from scratch to stop the scroll and support real business enquiries.",
+      line1: "Zero vendor",
+      line2: "juggling.",
+      body: "Instead of managing separate freelancers for web, video, SEO, and ads, one dedicated team keeps your website and marketing working together every month.",
     },
     {
-      line1: "One partner.",
-      line2: "Consistent execution.",
-      body: "Digital foundation, daily presence, and steady growth handled under one roof — approachable, creative, and built for the Indian market.",
+      line1: "One plan.",
+      line2: "Steady execution.",
+      body: "Predictable INR subscription pricing, clear monthly deliverables, and one point of contact — built for startups, SMEs, and growing brands across India.",
     },
   ],
   global: [
@@ -342,7 +370,13 @@ const packagesByRegion: Record<
   readonly {
     number: string;
     name: string;
+    positioningName?: string;
     tagline: string;
+    bestFor?: string;
+    solves?: string;
+    ongoingValue?: string;
+    setupFee?: string;
+    monthlyFee?: string;
     featured: boolean;
     badge?: string;
     setup: readonly string[];
@@ -350,75 +384,22 @@ const packagesByRegion: Record<
     quoteUrl: string;
   }[]
 > = {
-  in: [
-    {
-      number: "01",
-      name: "Starter",
-      tagline: "Digital foundation & social launch for Indian startups and growing businesses.",
-      featured: false,
-      setup: [
-        "5-page custom website",
-        "Domain + hosting (Year 1 included)",
-        "FAQ chatbot setup",
-        "Basic Google Business Profile & social setup",
-        "Basic SEO setup (keywords, on-page, speed)",
-      ],
-      monthly: [
-        "4 Reels / month (shoot, edit, post)",
-        "1 Free Reel Views Boost",
-        "Basic local SEO",
-        "Posting & page management",
-        "Basic chatbot maintenance",
-        "1 website edit / month",
-      ],
-      quoteUrl: "https://wa.me/919150890205?text=Hi%20ORU%20BOX%20by%20BUILDICY%2C%20I%27d%20like%20a%20quote%20for%20the%20Starter%20package.",
-    },
-    {
-      number: "02",
-      name: "Growth",
-      tagline: "Our most popular mix of website, Reels, SEO & ads management for scaling brands.",
-      featured: true,
-      badge: "MOST POPULAR",
-      setup: [
-        "8-page custom website",
-        "Domain + hosting (Year 1 included)",
-        "WhatsApp chatbot setup",
-        "Full Google Business Profile & social setup",
-        "Standard SEO setup (keywords, on-page, speed)",
-      ],
-      monthly: [
-        "8 Reels / month (shoot, edit, post)",
-        "Boosting & ads management included",
-        "Local SEO + 2 blogs / month",
-        "Posting & page management",
-        "Standard chatbot maintenance",
-        "2 website edits / month",
-      ],
-      quoteUrl: "https://wa.me/919150890205?text=Hi%20ORU%20BOX%20by%20BUILDICY%2C%20I%27d%20like%20a%20quote%20for%20the%20Growth%20package.",
-    },
-    {
-      number: "03",
-      name: "Pro",
-      tagline: "Complete web, content, branding kit & SEO package for growing businesses.",
-      featured: false,
-      setup: [
-        "12+ page custom website",
-        "Domain + hosting (Year 1 included)",
-        "WhatsApp bot + lead capture setup",
-        "Full Google Business & social + branding kit",
-        "Advanced SEO setup (keywords, on-page, speed)",
-      ],
-      monthly: [
-        "12 Reels / month (shoot, edit, post)",
-        "Boosting & ads management + monthly report",
-        "Full SEO + 4 blogs / month",
-        "Posting & page management",
-        "Advanced chatbot maintenance",
-        "4 website edits / month",
-      ],
-      quoteUrl: "https://wa.me/919150890205?text=Hi%20ORU%20BOX%20by%20BUILDICY%2C%20I%27d%20like%20a%20quote%20for%20the%20Pro%20package.",
-    },
-  ],
+  in: ORUBOX_PACKAGES.map((pkg) => ({
+    number: pkg.number,
+    name: pkg.name,
+    positioningName: pkg.positioningName,
+    tagline: pkg.tagline,
+    bestFor: pkg.bestFor,
+    solves: pkg.solves,
+    ongoingValue: pkg.ongoingValue,
+    setupFee: pkg.setupFee,
+    monthlyFee: pkg.monthlyFee,
+    featured: pkg.featured,
+    ...(pkg.badge ? { badge: pkg.badge } : {}),
+    setup: pkg.setup,
+    monthly: pkg.monthly,
+    quoteUrl: pkg.quoteUrl,
+  })),
   global: [
     {
       number: "01",
@@ -508,37 +489,20 @@ const SEO_KEYWORDS = [
   "ORU BOX",
   "ORU BOX by BUILDICY",
   "BUILDICY",
-  "creative digital marketing agency",
-  "digital marketing agency India",
-  "web development agency",
-  "custom website design",
-  "e-commerce website development",
-  "React web development",
-  "high-converting landing pages",
-  "Instagram Reels production",
-  "viral Reels agency",
-  "social media marketing agency",
+  "digital growth subscription",
+  "digital marketing services for businesses in India",
+  "website development",
   "social media management",
-  "Meta Ads agency",
-  "Facebook and Instagram Ads",
-  "performance marketing",
-  "lead generation agency",
-  "SEO agency India",
+  "business growth solutions",
+  "website and marketing services",
+  "custom website design",
+  "Instagram Reels production",
   "local SEO services",
-  "technical SEO optimization",
-  "Google Business Profile optimization",
-  "AI automation agency",
-  "AI agents for business",
+  "Google Business Profile optimisation",
   "WhatsApp chatbot setup",
-  "FAQ chatbot automation",
-  "intelligent business workflows",
-  "branding and creative direction",
-  "restaurant website design",
-  "fashion e-commerce agency",
-  "real estate digital marketing",
-  "hospitality marketing",
-  "fitness brand marketing",
-  "content creation agency",
+  "lead capture",
+  "ads campaign management",
+  "branding and creative services",
 ].join(", ");
 
 const faqs = [
@@ -585,14 +549,16 @@ const capabilitiesByRegion: Record<MarketRegion, readonly string[]> = {
   in: [
     "WEBSITE DEVELOPMENT",
     "LANDING PAGES",
-    "BRANDING",
+    "WEBSITE MAINTENANCE",
+    "SEO FOUNDATIONS",
+    "GOOGLE BUSINESS PROFILE",
+    "SHORT-FORM VIDEO & REELS",
     "SOCIAL MEDIA MANAGEMENT",
-    "REELS & CONTENT CREATION",
-    "GRAPHIC DESIGN",
-    "SEO & LOCAL SEO",
-    "DIGITAL STRATEGY",
-    "WEBSITE OPTIMISATION",
-    "WHATSAPP CHATBOTS",
+    "CONTENT STRATEGY",
+    "BRANDING & CREATIVE",
+    "WHATSAPP INTEGRATION",
+    "AI ENQUIRY ASSISTANCE",
+    "ADS MANAGEMENT",
   ],
   global: [
     "WEBSITE DEVELOPMENT",
@@ -622,32 +588,7 @@ const industries = [
 ] as const;
 
 const faqsByRegion: Record<MarketRegion, readonly { q: string; a: string }[]> = {
-  in: [
-    {
-      q: "What services does ORU BOX by BUILDICY offer?",
-      a: "We organise our work into three core pillars under one roof: Digital Foundation (website development, landing pages, and branding), Digital Presence (social media management, Reels and content creation, and graphic design), and Digital Growth (SEO, digital strategy, and website optimisation) — plus chatbot and ads support inside our growth packages.",
-    },
-    {
-      q: "How much does a website or digital marketing package cost?",
-      a: "We offer three INR-priced tiers — Starter (5-page custom website, FAQ chatbot, basic SEO, and 4 Reels/month), Growth (8-page website, WhatsApp chatbot, ads management, local SEO + blogs, and 8 Reels/month), and Pro (12+ page website, lead-capture bot, branding kit, full SEO, and 12 Reels/month) — plus custom scopes. Call or WhatsApp +91 91508 90205 for a quote.",
-    },
-    {
-      q: "Do you handle Instagram Reels shooting, editing, posting, and Meta Ads?",
-      a: "Yes. Every monthly retainer covers end-to-end social media production — concept planning, shooting, high-retention editing, posting, page management, and boosting or Meta Ads campaigns designed to turn views into qualified leads and store visits.",
-    },
-    {
-      q: "How can AI automation and WhatsApp chatbots help my business?",
-      a: "Our AI agents and WhatsApp chatbots answer customer questions 24/7, qualify leads instantly, capture enquiries directly from Instagram or your website, and automate repetitive follow-ups so your team spends less time replying manually and closes more sales.",
-    },
-    {
-      q: "Are your websites mobile-friendly, fast, and SEO-optimized?",
-      a: "Every website we build is custom-coded with zero templates, mobile-first responsive layouts, compressed WebP media, clean semantic HTML, structured JSON-LD schema, on-page keyword targeting, and technical speed optimization to help your brand rank organically on Google.",
-    },
-    {
-      q: "Which industries and businesses do you work with?",
-      a: "Our live client portfolio spans fashion and e-commerce, confectionery manufacturing, travel and hospitality, restaurants and nightlife, food brands, real estate and construction, education, automotive, events, and fitness studios across India and beyond.",
-    },
-  ],
+  in: ORUBOX_FAQS,
   global: [
     {
       q: "What services does ONEBOX by BUILDICY offer?",
@@ -677,7 +618,7 @@ const faqsByRegion: Record<MarketRegion, readonly { q: string; a: string }[]> = 
 };
 
 const industriesByRegion: Record<MarketRegion, readonly string[]> = {
-  in: industries,
+  in: [...ORUBOX_PRIORITY_INDUSTRIES],
   global: [
     "Real Estate Agencies (Dubai, UAE)",
     "Travel & Hospitality",
@@ -695,16 +636,16 @@ const industriesByRegion: Record<MarketRegion, readonly string[]> = {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "ORU BOX by BUILDICY — Creative Marketing · Web · AI Automation" },
+      { title: "ORU BOX by BUILDICY — Your Business's Digital Growth Team" },
       {
         name: "description",
         content:
-          "ORU BOX by BUILDICY is a creative digital marketing, web development & AI automation agency helping brands rank on Google and grow with Meta Ads, Reels & chatbots.",
+          "ORU BOX by BUILDICY is a digital growth subscription offering digital marketing services for businesses in India — website development, social media management, Reels, SEO, and customer enquiry automation under one team.",
       },
       { name: "keywords", content: SEO_KEYWORDS },
       { name: "author", content: "ORU BOX by BUILDICY" },
       { name: "publisher", content: "BUILDICY" },
-      { name: "category", content: "Digital Marketing, Web Development & AI Automation" },
+      { name: "category", content: "Digital Growth Subscription, Website and Marketing Services" },
       { name: "coverage", content: "India, Worldwide" },
       { name: "distribution", content: "global" },
       { name: "rating", content: "general" },
@@ -715,12 +656,12 @@ export const Route = createFileRoute("/")({
       },
       {
         property: "og:title",
-        content: "ORU BOX by BUILDICY — Creative Marketing, Web Development & AI Automation",
+        content: "ORU BOX by BUILDICY — Your Business's Digital Growth Team",
       },
       {
         property: "og:description",
         content:
-          "Make your business impossible to ignore. High-converting websites, viral Instagram Reels, Meta Ads, local SEO, and AI chatbots built for real growth.",
+          "One dedicated digital growth team to manage your website, content, marketing and customer enquiries — all under one subscription.",
       },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "ORU BOX by BUILDICY" },
@@ -733,22 +674,22 @@ export const Route = createFileRoute("/")({
       { property: "og:image:height", content: "630" },
       {
         property: "og:image:alt",
-        content: "ORU BOX by BUILDICY — Creative Marketing, Web & AI Automation",
+        content: "ORU BOX by BUILDICY — Your Business's Digital Growth Team",
       },
       { name: "twitter:card", content: "summary_large_image" },
       {
         name: "twitter:title",
-        content: "ORU BOX by BUILDICY — Creative Marketing · Web · AI Automation",
+        content: "ORU BOX by BUILDICY — Your Business's Digital Growth Team",
       },
       {
         name: "twitter:description",
         content:
-          "Creative digital marketing, custom websites, Reels production, SEO, and AI automation for brands ready to stand out.",
+          "Digital growth subscription for businesses in India: website development, Reels, social media management, SEO, and enquiry automation under one team.",
       },
       { name: "twitter:image", content: `${SITE_URL}/og-image.png` },
       {
         name: "twitter:image:alt",
-        content: "ORU BOX by BUILDICY — Make your business impossible to ignore",
+        content: "ORU BOX by BUILDICY — Your Business's Digital Growth Team",
       },
     ],
     links: [
@@ -918,7 +859,7 @@ export const Route = createFileRoute("/")({
             },
             {
               "@type": "FAQPage",
-              mainEntity: faqs.map((item) => ({
+              mainEntity: ORUBOX_FAQS.map((item) => ({
                 "@type": "Question",
                 name: item.q,
                 acceptedAnswer: {
@@ -1009,9 +950,31 @@ function JellyText({ text, highlight = false }: { text: string; highlight?: bool
   );
 }
 
-const SECTION_IDS = ["top", "work", "reels", "about", "services", "packages", "faq", "final-cta"] as const;
+const SECTION_IDS = [
+  "top",
+  "work",
+  "reels",
+  "about",
+  "services",
+  "why-orubox",
+  "packages",
+  "reporting",
+  "faq",
+  "final-cta",
+] as const;
 
-const RAIL_ITEMS = [
+const RAIL_ITEMS_IN = [
+  { id: "top", label: "TOP" },
+  { id: "work", label: "WORK" },
+  { id: "reels", label: "REELS" },
+  { id: "services", label: "SOLUTIONS" },
+  { id: "why-orubox", label: "WHY US" },
+  { id: "packages", label: "PACKAGES" },
+  { id: "faq", label: "FAQ" },
+  { id: "final-cta", label: "CONTACT" },
+] as const;
+
+const RAIL_ITEMS_GLOBAL = [
   { id: "top", label: "TOP" },
   { id: "work", label: "WORK" },
   { id: "reels", label: "REELS" },
@@ -1121,7 +1084,7 @@ function Index() {
       window.removeEventListener("resize", revealInView);
       observer.disconnect();
     };
-  }, [adminProjects, adminReels]);
+  }, [adminProjects, adminReels, region]);
 
   // Keep hero background video playing immediately when visible (respects Data Saver / reduced motion)
   useEffect(() => {
@@ -1275,7 +1238,7 @@ function Index() {
       <GrainOverlay />
       {christmasMode && <SnowfallCanvas />}
       <CustomCursor />
-      <ScrollRail items={RAIL_ITEMS} activeId={activeSection} />
+      <ScrollRail items={isGlobal ? RAIL_ITEMS_GLOBAL : RAIL_ITEMS_IN} activeId={activeSection} />
       <div className="scroll-progress" aria-hidden="true" />
       <header
         className={
@@ -1310,8 +1273,8 @@ function Index() {
             <a href="#reels" onClick={closeMenu}>REELS</a>
             <a href="#about" onClick={closeMenu}>ABOUT</a>
             <RegionToggle region={region} onChange={setRegion} compact />
-            <a className="nav-cta" href="#final-cta" onClick={closeMenu}>
-              LET&apos;S GET LOUD <ArrowUpRight size={17} />
+            <a className="nav-cta" href={isGlobal ? "#final-cta" : "https://wa.me/919150890205?text=Hi%20ORU%20BOX%20by%20BUILDICY%2C%20I%27d%20like%20to%20talk%20to%20your%20team."} target={isGlobal ? undefined : "_blank"} rel={isGlobal ? undefined : "noreferrer"} onClick={closeMenu}>
+              {isGlobal ? "LET'S GET LOUD" : "TALK TO OUR TEAM"} <ArrowUpRight size={17} />
             </a>
           </nav>
 
@@ -1375,7 +1338,7 @@ function Index() {
                 [
                   "hero-title",
                   christmasMode ? "hero-title--xmas" : "",
-                  isGlobal ? "hero-title--global" : "",
+                  isGlobal ? "hero-title--global" : "hero-title--orubox",
                 ]
                   .filter(Boolean)
                   .join(" ")
@@ -1400,27 +1363,47 @@ function Index() {
                   <MagneticWrap>
                     <span className="xmas-cta-wrap">
                       <ButtonSnowCap />
-                      <a className="button button--xmas-primary" href="#work" data-cursor="VIEW">
-                        SEE OUR WORK <ArrowRight size={18} />
+                      <a
+                        className="button button--xmas-primary"
+                        href={isGlobal ? "#work" : "#packages"}
+                        data-cursor={isGlobal ? "VIEW" : "PACKAGES"}
+                      >
+                        {isGlobal ? "SEE OUR WORK" : "EXPLORE OUR PACKAGES"} <ArrowRight size={18} />
                       </a>
                     </span>
                   </MagneticWrap>
                   <MagneticWrap strength={0.2}>
-                    <a className="button button--xmas-glass" href="#packages" data-cursor="PRICING">
-                      VIEW PACKAGES <ArrowUpRight size={16} />
+                    <a
+                      className="button button--xmas-glass"
+                      href={isGlobal ? "#packages" : "https://wa.me/919150890205?text=Hi%20ORU%20BOX%20by%20BUILDICY%2C%20I%27d%20like%20to%20book%20a%20free%20consultation."}
+                      target={isGlobal ? undefined : "_blank"}
+                      rel={isGlobal ? undefined : "noreferrer"}
+                      data-cursor={isGlobal ? "PRICING" : "BOOK"}
+                    >
+                      {isGlobal ? "VIEW PACKAGES" : "BOOK A FREE CONSULTATION"} <ArrowUpRight size={16} />
                     </a>
                   </MagneticWrap>
                 </>
               ) : (
                 <>
                   <MagneticWrap>
-                    <a className="button button--pink" href="#work" data-cursor="VIEW">
-                      SEE OUR WORK <ArrowRight size={18} />
+                    <a
+                      className="button button--pink"
+                      href={isGlobal ? "#work" : "#packages"}
+                      data-cursor={isGlobal ? "VIEW" : "PACKAGES"}
+                    >
+                      {isGlobal ? "SEE OUR WORK" : "EXPLORE OUR PACKAGES"} <ArrowRight size={18} />
                     </a>
                   </MagneticWrap>
                   <MagneticWrap strength={0.2}>
-                    <a className="hero-text-cta" href="#packages" data-cursor="PRICING">
-                      VIEW PACKAGES <ArrowUpRight size={16} />
+                    <a
+                      className="hero-text-cta"
+                      href={isGlobal ? "#packages" : "https://wa.me/919150890205?text=Hi%20ORU%20BOX%20by%20BUILDICY%2C%20I%27d%20like%20to%20book%20a%20free%20consultation."}
+                      target={isGlobal ? undefined : "_blank"}
+                      rel={isGlobal ? undefined : "noreferrer"}
+                      data-cursor={isGlobal ? "PRICING" : "BOOK"}
+                    >
+                      {isGlobal ? "VIEW PACKAGES" : "BOOK A FREE CONSULTATION"} <ArrowUpRight size={16} />
                     </a>
                   </MagneticWrap>
                 </>
@@ -1725,13 +1708,13 @@ function Index() {
             <div data-reveal="left">
               <p className="eyebrow">
                 <span className="eyebrow__dot eyebrow__dot--pink" />{" "}
-                {isGlobal ? "ONEBOX · THREE SERVICE PILLARS" : "ORU BOX · THREE GROWTH PILLARS"}
+                {isGlobal ? "ONEBOX · THREE SERVICE PILLARS" : "ORU BOX · THREE INTEGRATED SOLUTIONS"}
               </p>
               <h2>
                 {isGlobal ? (
                   <>ONE TEAM.<br />THREE <span>PILLARS.</span></>
                 ) : (
-                  <>THREE PILLARS.<br />REAL <span>GROWTH.</span></>
+                  <>FOUNDATION.<br />PRESENCE. <span>CONVERSION.</span></>
                 )}
               </h2>
             </div>
@@ -1739,7 +1722,7 @@ function Index() {
               {isGlobal ? (
                 <>One dedicated team.<br />One monthly partnership.<br />Zero agency juggling.</>
               ) : (
-                <>For Indian businesses, startups &amp; SMEs.<br />Creative solutions.<br />Consistent execution.</>
+                <>One digital growth subscription.<br />Website, content &amp; enquiries.<br />Managed as one connected system.</>
               )}
             </p>
           </div>
@@ -1748,7 +1731,7 @@ function Index() {
             {activeServices.map(({ number, icon: Icon, title, details, items, chips, className }, index) => (
               <div key={`${region}-${number}`} data-reveal="scale" data-reveal-delay={String(index)}>
                 <TiltCard maxTilt={6} cursorLabel="EXPLORE" className={`service-card ${className}`}>
-                  <div className="service-card__topline"><span>{number} / PILLAR</span><Icon size={28} strokeWidth={1.8} /></div>
+                  <div className="service-card__topline"><span>{number} / {isGlobal ? "PILLAR" : "SOLUTION"}</span><Icon size={28} strokeWidth={1.8} /></div>
                   <h3>{title.split("\n").map((line) => <span key={line}>{line}</span>)}</h3>
                   <p>{details}</p>
                   <ul className="service-card__list">
@@ -1766,8 +1749,12 @@ function Index() {
               </div>
             ))}
           </div>
+
+          {!isGlobal && <OruboxSystemConnector />}
         </div>
       </section>
+
+      {!isGlobal && <OruboxDifferentiationSection />}
 
       <section className="packages-section" id="packages">
         <div className="section-shell">
@@ -1775,13 +1762,13 @@ function Index() {
             <div data-reveal="left">
               <p className="eyebrow">
                 <span className="eyebrow__dot eyebrow__dot--pink" />{" "}
-                {isGlobal ? "ONEBOX · OUTSOURCED DIGITAL PARTNERSHIP" : "ORU BOX · INDIA DIGITAL PACKAGES"}
+                {isGlobal ? "ONEBOX · OUTSOURCED DIGITAL PARTNERSHIP" : "ORU BOX · INDIA DIGITAL GROWTH SUBSCRIPTION"}
               </p>
               <h2>
                 {isGlobal ? (
                   <>PICK YOUR<br /><span>PARTNERSHIP.</span></>
                 ) : (
-                  <>PICK YOUR<br /><span>GROWTH TIER.</span></>
+                  <>PICK YOUR<br /><span>GROWTH PLAN.</span></>
                 )}
               </h2>
             </div>
@@ -1790,7 +1777,7 @@ function Index() {
                 {isGlobal ? (
                   <>One dedicated team. Ongoing monthly partnership.<br />International quotes in USD.</>
                 ) : (
-                  <>Digital services for Indian businesses.<br />Setup + monthly retainer · Quoted in INR.</>
+                  <>One-time setup + monthly subscription.<br />Ad spend separate · Request a quote in INR.</>
                 )}
               </p>
               <RegionToggle region={region} onChange={setRegion} />
@@ -1801,22 +1788,29 @@ function Index() {
             {activePackages.map((pkg, index) => (
               <article
                 className={pkg.featured ? "package-card package-card--featured" : "package-card"}
-                key={pkg.name}
+                key={`${region}-${pkg.name}`}
                 data-reveal="scale"
                 data-reveal-delay={String(index)}
-                data-cursor="QUOTE"
+                data-cursor={pkg.featured ? "RECOMMENDED" : "QUOTE"}
               >
                 <div className="package-card__head">
                   <div className="package-card__topline">
-                    <span>{pkg.number} / PACKAGE</span>
+                    <span>{pkg.number} / {isGlobal ? "PACKAGE" : pkg.name.toUpperCase()}</span>
                     {"badge" in pkg && pkg.badge && <span className="package-badge">{pkg.badge}</span>}
                   </div>
-                  <h3>{pkg.name}</h3>
+                  <h3>{pkg.positioningName ?? pkg.name}</h3>
                   <p className="package-card__tagline">{pkg.tagline}</p>
+
+                  {pkg.bestFor && (
+                    <div className="package-context">
+                      <p><strong>Best for:</strong> {pkg.bestFor}</p>
+                      {pkg.solves && <p><strong>Solves:</strong> {pkg.solves}</p>}
+                    </div>
+                  )}
                 </div>
 
                 <div className="package-card__group">
-                  <h4>SETUP &amp; LAUNCH</h4>
+                  <h4>{isGlobal ? "SETUP & LAUNCH" : "ONE-TIME SETUP & LAUNCH"}</h4>
                   <ul>
                     {pkg.setup.map((item) => (
                       <li key={item}><Check size={14} strokeWidth={2.5} /> <span>{item}</span></li>
@@ -1825,7 +1819,7 @@ function Index() {
                 </div>
 
                 <div className="package-card__group">
-                  <h4>MONTHLY RETAINER</h4>
+                  <h4>{isGlobal ? "MONTHLY RETAINER" : "MONTHLY SUBSCRIPTION"}</h4>
                   <ul>
                     {pkg.monthly.map((item) => (
                       <li key={item}><Check size={14} strokeWidth={2.5} /> <span>{item}</span></li>
@@ -1833,14 +1827,24 @@ function Index() {
                   </ul>
                 </div>
 
+                {pkg.ongoingValue && (
+                  <p className="package-ongoing-value">
+                    <strong>Ongoing value:</strong> {pkg.ongoingValue}
+                  </p>
+                )}
+
                 <div className="package-card__foot">
                   <a
                     className={pkg.featured ? "button button--pink package-cta" : "button button--black package-cta"}
-                    href={pkg.quoteUrl}
+                    href={
+                      isGlobal
+                        ? pkg.quoteUrl
+                        : `https://wa.me/919150890205?text=${encodeURIComponent(`Hi ORU BOX by BUILDICY, I'd like a quote for the ${pkg.name} (${pkg.positioningName ?? pkg.name}) package.`)}`
+                    }
                     target="_blank"
                     rel="noreferrer"
                   >
-                    GET QUOTE <ArrowUpRight size={17} />
+                    {isGlobal ? "GET QUOTE" : `ENQUIRE · ${pkg.name.toUpperCase()}`} <ArrowUpRight size={17} />
                   </a>
                 </div>
               </article>
@@ -1854,23 +1858,25 @@ function Index() {
               <p>
                 {region === "global"
                   ? "Tailored website development, custom content requirements, advanced AI integrations, and bespoke digital solutions."
-                  : "Mix and match website pages, monthly reels, Meta ads, SEO, and AI automation built specifically for your business goals."}
+                  : "Priority industries plus custom businesses — mix and match website pages, Reels, SEO, ads management, and automation to fit your goals."}
               </p>
             </div>
             <MagneticWrap strength={0.22}>
               <a
                 className="button button--black package-custom__cta"
-                href={`https://wa.me/919150890205?text=Hi%20${encodeURIComponent(brandLabel)}%20by%20BUILDICY%2C%20I%27d%20like%20a%20customised%20package%20quote.`}
+                href={`https://wa.me/919150890205?text=Hi%20${encodeURIComponent(brandLabel)}%20by%20BUILDICY%2C%20I%27d%20like%20to%20discuss%20a%20custom%20package%20for%20my%20business.`}
                 target="_blank"
                 rel="noreferrer"
                 data-cursor="CHAT"
               >
-                GET CUSTOM QUOTE <ArrowUpRight size={17} />
+                {isGlobal ? "GET CUSTOM QUOTE" : "DISCUSS REQUIREMENTS"} <ArrowUpRight size={17} />
               </a>
             </MagneticWrap>
           </div>
         </div>
       </section>
+
+      {!isGlobal && <OruboxReportingSection />}
 
       <section className="faq-section" id="faq" aria-labelledby="faq-heading">
         <div className="section-shell">
@@ -1904,14 +1910,14 @@ function Index() {
               {activeCapabilities.join(" · ")}
             </p>
             <p className="faq-meta-line">
-              <strong>Industries</strong>
+              <strong>{isGlobal ? "Industries" : "Priority Industries & Custom"}</strong>
               {activeIndustries.join(" · ")}
             </p>
           </div>
         </div>
       </section>
 
-      <section className={christmasMode ? "final-cta final-cta--xmas" : "final-cta"} id="final-cta">
+      <section className={christmasMode ? "final-cta final-cta--xmas final-cta--minimal" : "final-cta final-cta--minimal"} id="final-cta">
         {christmasMode ? (
           <>
             <FooterCornerLights />
@@ -1929,56 +1935,29 @@ function Index() {
               <span className="final-cta__star-spark" />
             </div>
             <div className="final-cta__floor-glow" aria-hidden="true" />
-            <span className="final-cta__flake final-cta__flake--one" aria-hidden="true">❄</span>
-            <span className="final-cta__flake final-cta__flake--two" aria-hidden="true">❅</span>
-            <span className="final-cta__flake final-cta__flake--three" aria-hidden="true">❄</span>
           </>
         ) : (
-          <>
-            <div className="ambient-orb ambient-orb--amber" style={{ left: "10%", top: "18%" }} aria-hidden="true" />
-            <div className="ambient-orb ambient-orb--acid" style={{ right: "8%", bottom: "8%" }} aria-hidden="true" />
-          </>
+          <div className="ambient-orb ambient-orb--amber" style={{ right: "8%", bottom: "8%" }} aria-hidden="true" />
         )}
         <CursorAura color="amber" />
         <div className="final-cta__inner" data-reveal="scale">
           <p className="eyebrow">
             <span className={christmasMode ? "eyebrow__dot eyebrow__dot--gold" : "eyebrow__dot eyebrow__dot--pink"} />{" "}
-            {isGlobal ? "PARTNER WITH ONEBOX" : "WORK WITH ORU BOX"}
+            {isGlobal ? "ONEBOX BY BUILDICY" : "ORU BOX BY BUILDICY"}
           </p>
           {christmasMode ? (
-            <h2 className="final-cta__title--xmas">
-              <span className="final-cta__hat-line">
-                <SantaHat className="final-cta__santa-hat" />
-                LET&apos;S MAKE
-              </span>
-              <br />
-              SOMETHING
-              <br />
-              <span className="final-cta__accent-xmas">IMPOSSIBLE</span>
-              <br />
-              TO IGNORE<span className="final-cta__period-xmas">.</span>
+            <h2 className="final-cta__title--xmas final-cta__title--short">
+              READY TO <span className="final-cta__accent-xmas">GROW</span><span className="final-cta__period-xmas">?</span>
             </h2>
           ) : (
-            <h2>LET&apos;S MAKE<br />SOMETHING <span>IMPOSSIBLE</span><br />TO IGNORE<span className="final-cta__period">.</span></h2>
+            <h2 className="final-cta__title--short">
+              READY TO <span>GROW</span><span className="final-cta__period">?</span>
+            </h2>
           )}
           <div className="final-cta__bottom">
-            {christmasMode ? (
-              <p className="final-cta__sub-xmas">
-                {isGlobal ? (
-                  <>READY FOR ONE DEDICATED TEAM?<br />GET A <span className="final-cta__quote-word">PARTNERSHIP</span> QUOTE.</>
-                ) : (
-                  <>READY TO GROW YOUR BUSINESS?<br />GET A <span className="final-cta__quote-word">QUOTE</span> IN INR.</>
-                )}
-              </p>
-            ) : (
-              <p>
-                {isGlobal ? (
-                  <>READY FOR ONE DEDICATED TEAM?<br />START YOUR MONTHLY PARTNERSHIP.</>
-                ) : (
-                  <>GOT A PROJECT IN MIND?<br />GET A QUOTE IN INR.</>
-                )}
-              </p>
-            )}
+            <p className={christmasMode ? "final-cta__sub-xmas" : undefined}>
+              {isGlobal ? "One dedicated team. Start today." : "One team for web, content & enquiries."}
+            </p>
             <div className="final-cta__actions">
               <MagneticWrap>
                 <a
@@ -1986,32 +1965,26 @@ function Index() {
                   href="tel:+919150890205"
                   data-cursor="CALL"
                 >
-                  <Phone size={17} /> GET QUOTE · 9150890205 {christmasMode && <ArrowRight size={17} />}
+                  <Phone size={16} /> 9150890205
                 </a>
               </MagneticWrap>
               <MagneticWrap strength={0.22}>
                 <a
                   className={christmasMode ? "button button--footer-whatsapp" : "button button--outline-light"}
-                  href="https://wa.me/919150890205"
+                  href={`https://wa.me/919150890205?text=Hi%20${encodeURIComponent(brandLabel)}%20by%20BUILDICY%2C%20I%27d%20like%20to%20talk%20to%20your%20team.`}
                   target="_blank"
                   rel="noreferrer"
                   data-cursor="CHAT"
                 >
-                  {christmasMode && <MessageCircle size={17} />} WHATSAPP US <ArrowUpRight size={17} />
+                  <MessageCircle size={16} /> WHATSAPP <ArrowUpRight size={15} />
                 </a>
               </MagneticWrap>
             </div>
           </div>
-          {!christmasMode && (
-            <>
-              <span className="final-spark final-spark--one" aria-hidden="true">✳</span>
-              <span className="final-spark final-spark--two" aria-hidden="true">✴</span>
-            </>
-          )}
         </div>
       </section>
 
-      <footer className={christmasMode ? "site-footer site-footer--xmas" : "site-footer"}>
+      <footer className={christmasMode ? "site-footer site-footer--xmas site-footer--minimal" : "site-footer site-footer--minimal"}>
         <a className="brand-lockup-link" href="#top" aria-label={`${brandLabel} by BUILDICY, back to top`}>
           <BrandLockup
             region={region}
@@ -2020,13 +1993,10 @@ function Index() {
             className="brand-lockup--dark brand-lockup--footer"
           />
         </a>
-        <div className="footer-contact">
-          <span>WORK WITH US / GET A QUOTE</span>
-          <a href="tel:+919150890205">
-            <Phone size={13} /> +91 91508 90205
-          </a>
-        </div>
-        <a className="footer-up" href="#top">BACK TO THE TOP <ArrowUpRight size={16} /></a>
+        <a className="footer-phone-inline" href="tel:+919150890205">
+          <Phone size={13} /> +91 91508 90205
+        </a>
+        <a className="footer-up" href="#top">TOP <ArrowUpRight size={14} /></a>
       </footer>
     </main>
   );
